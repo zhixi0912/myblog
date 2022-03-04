@@ -10,7 +10,7 @@
     <article v-html="contentList.content"></article>
     <h3>网友回复：</h3>
     <ul>
-      <li v-for="item in contentList.replies">
+      <li v-for="item in contentList.replies" :key="item">
         <p>
           评论者：{{item.author.loginname}}　　
           评论于：{{$utils.goodTime(item.create_at)}}</p>

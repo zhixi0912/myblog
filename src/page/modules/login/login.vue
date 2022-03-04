@@ -1,17 +1,16 @@
 <template>
   <el-form :model="ruleForm2" status-icon :rules="rules2" ref="ruleForm2" label-width="0" class="demo-ruleForm">
     <el-form-item  prop="age">
-      <el-input placeholder="请输入手机号" v-model.number="ruleForm2.age">
-        <template slot="prepend"><i class="fa fa-mobile" style="font-size: 18px;" aria-hidden="true"></i></template>
+      <el-input placeholder="请输入帐号" v-model.number="ruleForm2.age">
+        <template slot="prepend"><i class="fa fa-user" aria-hidden="true"></i></template>
       </el-input>
     </el-form-item>
-    <el-form-item label="" prop="pass">
-      <el-input placeholder="请输入短信验证码" v-model="ruleForm2.pass" auto-complete="off">
+    <el-form-item prop="pass">
+      <el-input placeholder="请输入密码" v-model="ruleForm2.pass" auto-complete="off">
         <template slot="prepend"><i class="fa fa-unlock-alt" aria-hidden="true"></i></template>
-        <el-button slot="append">获取验证码</el-button>
       </el-input>
     </el-form-item>
-    <el-form-item label="" prop="pass" v-if="false">
+    <el-form-item label="" prop="pass" >
       <el-input placeholder="请输入图片验证码" v-model="ruleForm2.pass" auto-complete="off">
         <template slot="prepend"><i class="fa fa-unlock-alt" aria-hidden="true"></i></template>
         <el-button slot="append">A68G</el-button>
@@ -25,11 +24,11 @@
 
 <script>
     export default {
-      name: "mobile-login",
+      name: "login",
       data() {
         var checkAge = (rule, value, callback) => {
           if (!value) {
-            return callback(new Error('年龄不能为空'));
+            return callback(new Error('帐号不能为空'));
           }
           setTimeout(() => {
             if (!Number.isInteger(value)) {
@@ -70,9 +69,6 @@
             pass: [
               { validator: validatePass, trigger: 'blur' }
             ],
-            checkPass: [
-              { validator: validatePass2, trigger: 'blur' }
-            ],
             age: [
               { validator: checkAge, trigger: 'blur' }
             ]
@@ -95,7 +91,7 @@
 </script>
 
 <style scoped>
-  .sub-btn{
-    width: 100%;
-  }
+.sub-btn{
+  width: 100%;
+}
 </style>

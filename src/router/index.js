@@ -26,7 +26,7 @@ export default new Router({
     {
       path: '/home',
       title:'首页',
-      name: 'home',
+      // name: 'home',
       component: Home,
       children:[
           {
@@ -34,18 +34,6 @@ export default new Router({
             name:'modulesIndex',
             component:ModulesIndex,
             title:'主页',
-          },
-          {
-            path:'/login',
-            name:'login',
-            component:Login,
-            title:'登录',
-          },
-          {
-            path:'/register',
-            name:'register',
-            component:Register,
-            title:'注册',
           },
           {
             path:'/about',
@@ -71,8 +59,28 @@ export default new Router({
             component:Details,
             title:'详情',
           },
-        ]
-    }
+        ],
+    },
+    {
+      path: '/login',
+      title:'登录',
+      name: 'logins',
+      component: Login,
+      children:[
+        {
+          path:'/',
+          name:'login',
+          component:Login,
+          title:'登录',
+        },
+        {
+          path:'/register',
+          name:'register',
+          component:Register,
+          title:'注册',
+        },
+      ]
+    },
     // {
     //   path: '/page/index',
     //   title:'主页',

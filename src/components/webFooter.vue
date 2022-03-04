@@ -4,12 +4,9 @@
       <div class="foot-nav">
         <div class="l-logo"></div>
         <div class="r-nav">
-          <a class="el-button el-button--text" href="">我是1</a>|
-          <a class="el-button el-button--text" href="">我是2</a>|
-          <a class="el-button el-button--text" href="">我是3</a>|
-          <a class="el-button el-button--text" href="">我是4</a>|
-          <a class="el-button el-button--text" href="">我是5</a>
-
+          <router-link v-for="(item,index) in navList" :key="index" :to="item.path">
+            <el-button type="text">{{item.name}}</el-button>
+          </router-link>
         </div>
       </div>
       <el-row>
@@ -21,7 +18,29 @@
 
 <script>
     export default {
-        name: "webFooter"
+        name: "webFooter",
+        data(){
+          return{
+            navList: [
+              {
+                path: '/home',
+                name: '首页',
+              },
+              {
+                path: '/about',
+                name: '关于',
+              },
+              {
+                path: '/server',
+                name: '服务',
+              },
+              {
+                path: '/web',
+                name: '网站',
+              }
+            ]
+          }
+        }
     }
 </script>
 

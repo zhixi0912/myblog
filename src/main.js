@@ -7,9 +7,13 @@ import 'animate.css'
 import 'font-awesome/css/font-awesome.css'
 import Vue from 'vue'
 import VueFullPage from 'vue-fullpage.js'
+import ECharts from 'vue-echarts'
 import App from './App'
 import router from './router'
 import store from './store'
+
+
+
 // 引用API文件
 import axios from './api/index.js'
 import utils from './utils/index.js'
@@ -26,6 +30,7 @@ Vue.prototype.$axios = axios
 Vue.prototype.$utils = utils
 Vue.component('Header',Header);
 Vue.component('Footer',Footer);
+Vue.component('v-chart',ECharts);
 // Vue.component('AudioBox',AudioBox);
 
 /* eslint-disable no-new */
