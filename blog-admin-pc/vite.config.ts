@@ -19,7 +19,7 @@ export default defineConfig(({mode}) => {
       // host: '0.0.0.0',
       // port: Number(env.VITE_APP_PORT),
       host: '127.0.0.1',
-      port: 8080,
+      port: 8090,
       open: true, // 运行自动打开浏览器
       proxy: {
         [env.VITE_APP_BASE_API]: {
