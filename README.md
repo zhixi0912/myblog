@@ -10,7 +10,7 @@
 #### 安装教程
 
 1.  npm install
-2.  xxxx
+2.  npm run dev
 3.  xxxx
 
 #### 使用说明
