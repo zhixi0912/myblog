@@ -4,14 +4,14 @@
 计划中的个人博客项目
 
 #### 软件架构
-软件架构说明测试test
+软件架构说明
 
 
 #### 安装教程
 
 1.  npm install
 2.  npm run dev
-3.  xxxx
+3.  xxxx test
 
 #### 使用说明
 
