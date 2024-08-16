@@ -1,203 +1,168 @@
+<script setup lang="ts">
+import Motion from "./utils/motion";
+import { useRouter } from "vue-router";
+import { message } from "@/utils/message";
+import { loginRules } from "./utils/rule";
+import { useNav } from "@/layout/hooks/useNav";
+import type { FormInstance } from "element-plus";
+import { useLayout } from "@/layout/hooks/useLayout";
+import { useUserStoreHook } from "@/store/modules/user";
+import { initRouter, getTopMenu } from "@/router/utils";
+import { bg, avatar, illustration } from "./utils/static";
+import { useRenderIcon } from "@/components/ReIcon/src/hooks";
+import { ref, reactive, toRaw, onMounted, onBeforeUnmount } from "vue";
+import { useDataThemeChange } from "@/layout/hooks/useDataThemeChange";
+
+import dayIcon from "@/assets/svg/day.svg?component";
+import darkIcon from "@/assets/svg/dark.svg?component";
+import Lock from "@iconify-icons/ri/lock-fill";
+import User from "@iconify-icons/ri/user-3-fill";
+
+defineOptions({
+  name: "Login"
+});
+const router = useRouter();
+const loading = ref(false);
+const ruleFormRef = ref<FormInstance>();
+
+const { initStorage } = useLayout();
+initStorage();
+
+const { dataTheme, overallStyle, dataThemeChange } = useDataThemeChange();
+dataThemeChange(overallStyle.value);
+const { title } = useNav();
+
+const ruleForm = reactive({
+  username: "admin",
+  password: "admin123"
+});
+
+const onLogin = async (formEl: FormInstance | undefined) => {
+  if (!formEl) return;
+  await formEl.validate((valid, fields) => {
+    if (valid) {
+      loading.value = true;
+      useUserStoreHook()
+        .loginByUsername({ username: ruleForm.username, password: "admin123" })
+        .then(res => {
+          if (res.success) {
+            // 获取后端路由
+            return initRouter().then(() => {
+              router.push(getTopMenu(true).path).then(() => {
+                message("登录成功", { type: "success" });
+              });
+            });
+          } else {
+            message("登录失败", { type: "error" });
+          }
+        })
+        .finally(() => (loading.value = false));
+    }
+  });
+};
+
+/** 使用公共函数，避免`removeEventListener`失效 */
+function onkeypress({ code }: KeyboardEvent) {
+  if (["Enter", "NumpadEnter"].includes(code)) {
+    onLogin(ruleFormRef.value);
+  }
+}
+
+onMounted(() => {
+  window.document.addEventListener("keypress", onkeypress);
+});
+
+onBeforeUnmount(() => {
+  window.document.removeEventListener("keypress", onkeypress);
+});
+</script>
+
 <template>
-  <div class="login-container">
-    <div class="login-box">
-      <el-card class="box-card">
-        <template #header>
-          <div class="card-header">
-            <!-- <div class="logo-box">
-              <img :src="logo" class="login-logo" />
-            </div> -->
-            <span>后台管理系统</span>
-          </div>
-        </template>
+  <div class="select-none">
+    <img :src="bg" class="wave" />
+    <div class="flex-c absolute right-5 top-3">
+      <!-- 主题 -->
+      <el-switch
+        v-model="dataTheme"
+        inline-prompt
+        :active-icon="dayIcon"
+        :inactive-icon="darkIcon"
+        @change="dataThemeChange"
+      />
+    </div>
+    <div class="login-container">
+      <div class="img">
+        <component :is="toRaw(illustration)" />
+      </div>
+      <div class="login-box">
         <div class="login-form">
+          <avatar class="avatar" />
+          <Motion>
+            <h2 class="outline-none">{{ title }}</h2>
+          </Motion>
+
           <el-form
             ref="ruleFormRef"
             :model="ruleForm"
-            status-icon
-            :rules="rules"
-            class="demo-ruleForm"
-            @submit.native.prevent
+            :rules="loginRules"
+            size="large"
           >
-            <el-form-item prop="userName">
-              <el-input v-model="ruleForm.userName" autocomplete="off" placeholder="请输入用户名">
-                <template #prefix>
-                  <el-icon class="el-input__icon">
-                    <i class="fa fa-user"></i>
-                  </el-icon>
-                </template>
-              </el-input>
-            </el-form-item>
-            <el-form-item prop="userPassword">
-              <el-input
-                v-model="ruleForm.userPassword"
-                type="password"
-                autocomplete="off"
-                placeholder="请输入密码"
+            <Motion :delay="100">
+              <el-form-item
+                :rules="[
+                  {
+                    required: true,
+                    message: '请输入账号',
+                    trigger: 'blur'
+                  }
+                ]"
+                prop="username"
               >
-                <template #prefix>
-                  <el-icon class="el-input__icon">
-                    <i class="fa fa-lock"></i>
-                  </el-icon>
-                </template>
-              </el-input>
-            </el-form-item>
-            <!-- <el-form-item prop="userVerifycode">
-              <el-input v-model="ruleForm.userVerifycode">
-                <template #prefix>
-                  <el-icon class="el-input__icon">
-                    <i class="fa fa-barcode"></i>
-                  </el-icon>
-                </template>
-                <template #append>
-                  <el-tooltip
-                    class="box-item"
-                    effect="light"
-                    content="点击刷新验证码"
-                    placement="top-start"
-                  >
-                    <el-button>
-                      <el-icon class="el-input__icon">
-                        <i class="fa fa-address-card"></i>
-                      </el-icon>
-                    </el-button>
-                  </el-tooltip>
-                </template>
-              </el-input>
-            </el-form-item> -->
-            <el-form-item>
-              <el-button type="primary" class="sub-btn" @click="submitForm(ruleFormRef)" native-type="submit"
-                >登录</el-button
+                <el-input
+                  v-model="ruleForm.username"
+                  clearable
+                  placeholder="账号"
+                  :prefix-icon="useRenderIcon(User)"
+                />
+              </el-form-item>
+            </Motion>
+
+            <Motion :delay="150">
+              <el-form-item prop="password">
+                <el-input
+                  v-model="ruleForm.password"
+                  clearable
+                  show-password
+                  placeholder="密码"
+                  :prefix-icon="useRenderIcon(Lock)"
+                />
+              </el-form-item>
+            </Motion>
+
+            <Motion :delay="250">
+              <el-button
+                class="w-full mt-4"
+                size="default"
+                type="primary"
+                :loading="loading"
+                @click="onLogin(ruleFormRef)"
               >
-            </el-form-item>
+                登录
+              </el-button>
+            </Motion>
           </el-form>
         </div>
-      </el-card>
+      </div>
     </div>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive, ref, toRefs } from 'vue'
-import type { FormInstance } from 'element-plus'
-import { ElNotification } from 'element-plus'
-import storage from '@/utils/storage'
-import router from '@/router';
-import { login } from '@/api/user'
-
-// const state = reactive({
-//   logo: new URL(`../../assets/logo.svg`, import.meta.url).href
-// })
-// const { logo } = toRefs(state);
-const ruleFormRef = ref<FormInstance>()
-const ruleForm = reactive({
-  userName: '',
-  userPassword: '',
-  userVerifycode: '',
-})
-
-const validateName = (rule: any, value: any, callback: any) => {
-  if (value === '') {
-    callback(new Error('请输入用户名！'))
-  } else {
-    callback()
-  }
-}
-const validatePass = (rule: any, value: any, callback: any) => {
-  if (value === '') {
-    callback(new Error('请输入密码！'))
-  } else {
-    callback()
-  }
-}
-
-const validateCode = (rule: any, value: any, callback: any) => {
-  if (value === '') {
-    callback(new Error('请输入验证码！'))
-  } else {
-    callback()
-  }
-}
-
-const rules = reactive({
-  userName: [{ validator: validateName, trigger: 'blur' }],
-  userPassword: [{ validator: validatePass, trigger: 'blur' }],
-  userVerifycode: [{ validator: validateCode, trigger: 'blur' }]
-})
-
-const submitForm = (formEl: FormInstance | undefined) => {
-  if (!formEl) return
-  formEl.validate((valid) => {
-    if (valid) {
-      const data = {
-        username: ruleForm.userName,
-        password: ruleForm.userPassword
-      }
-      login(data)
-      .then(res => {
-        if (res.data) {
-          storage.ss.set('token', res.data.token)
-          msgOpen('登录成功！', 'success')
-          router.push({
-            path: '/dashboard'
-          })
-        } else {
-          msgOpen('登录失败', 'error')
-        }
-      })
-      .catch(err =>{
-        msgOpen(err.msg, 'error')
-      })
-    } else {
-      console.log('用户名或密码错误！')
-      return false
-    }
-  })
-}
-
-const msgOpen = (msg, msgType) => {
-  ElNotification({
-    // title: msgType,
-    message: msg,
-    type: msgType
-  })
-}
-</script>
+<style scoped>
+@import url("@/style/login.css");
+</style>
 
 <style lang="scss" scoped>
-.login-container {
-  /* background-color: bisque; */
-  background-image: url('@/assets/login-bg1.jpg');
-  background-position: 0 center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  min-height: 100%;
-  width: 100%;
-  overflow: hidden;
-  .login-box {
-    width: 400px;
-    margin: 0 auto;
-    margin-top: calc(100vh / 2 - 150px);
-    .card-header {
-      text-align: center;
-      font-size: 38px;
-      position: relative;
-      .logo-box {
-        position: absolute;
-        left: 50%;
-        top: -50px;
-        .login-logo {
-          width: 60px;
-          height: 60px;
-        }
-      }
-    }
-    .login-form {
-      padding: 0 30px;
-      .sub-btn {
-        width: 100%;
-      }
-    }
-  }
+:deep(.el-input-group__append, .el-input-group__prepend) {
+  padding: 0;
 }
 </style>
