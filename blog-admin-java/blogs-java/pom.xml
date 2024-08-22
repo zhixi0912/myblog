@@ -7,7 +7,7 @@
     <artifactId>spring-boot-starter-parent</artifactId>
     <version>2.6.1</version>
   </parent>
-<!--  引用上级-->
+
   <groupId>com.blogs</groupId>
   <artifactId>blogs-java</artifactId>
   <version>1.0-SNAPSHOT</version>
