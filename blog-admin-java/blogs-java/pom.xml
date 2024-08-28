@@ -8,6 +8,7 @@
     <version>2.6.1</version>
   </parent>
 <!--添加控制器-->
+<!--添加控制器-->
   <groupId>com.blogs</groupId>
   <artifactId>blogs-java</artifactId>
   <version>1.0-SNAPSHOT</version>
