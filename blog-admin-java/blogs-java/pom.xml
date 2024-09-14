@@ -9,10 +9,6 @@
   </parent>
 <!--添加控制器-->
 <!--添加控制器-->
-<!--添加控制器-->
-<!--添加控制器-->
-<!--添加控制器-->
-<!--添加控制器-->
   <groupId>com.blogs</groupId>
   <artifactId>blogs-java</artifactId>
   <version>1.0-SNAPSHOT</version>
