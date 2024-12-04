@@ -5,7 +5,6 @@ import javax.xml.ws.RequestWrapper;
 /**
  * Hello world!
  *
- *
  */
 @RequestWrapper
 public class App
