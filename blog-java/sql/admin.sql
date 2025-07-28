@@ -1,5 +1,5 @@
 /*
- Navicat Premium Data Transfer
+ Navicat Premium Data Transfer (utf8mb4/utf8mb4_unicode_ci)
 
  Source Server         : mysql
  Source Server Type    : MySQL
@@ -33,5 +33,6 @@ CREATE TABLE `admin`  (
   `create_time` datetime NOT NULL ON UPDATE CURRENT_TIMESTAMP COMMENT '创建时间',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+INSERT INTO `admin` VALUES (1, 'admin', '123456', '管理员', 'https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png', '13966668888', '13966668888@java.com', '启用', '2025-7-28 12:00:00');
 
 SET FOREIGN_KEY_CHECKS = 1;
