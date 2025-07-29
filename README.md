@@ -38,4 +38,5 @@
 
 # springboot技术论坛 https://forum.springdoc.cn/
 # springboot开发文档 https://learnku.com/docs/springboot-like-laravel
-# 博客资料 https://coderlaoluo.feishu.cn/wiki/KWHRw2IO9iBLXXkOeMGc6bienTh
+# 博客资料 https://javaxm.cn/free/qinggexb2024.html
+# 教程 https://www.bilibili.com/video/BV1uZAoeGEqM?spm_id_from=333.788.videopod.sections&vd_source=b8f57d66e5bb7047dca088cb7ab5bf25

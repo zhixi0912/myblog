@@ -1,14 +1,6 @@
 # web服务配置
 server:
   port:8080
-# 给项目添加前缀，这个可以加也可以不加
-servlet:
-  context-path:/demo
-
-spring:
-# 项目名称
-application:
-  name:SpringBoot-Demo
 
 # 数据库配置
 datasource:
