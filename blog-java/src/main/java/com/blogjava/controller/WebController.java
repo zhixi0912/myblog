@@ -10,7 +10,7 @@ import java.util.HashMap;
 public class WebController {
   @GetMapping("/hello")
   public Result hello() {
-    int a = 1/0;
+    int a = 1 / 0;
     HashMap<Object, Object> map = new HashMap<>();
     map.put("name", "hello world");
     return Result.success(map);
