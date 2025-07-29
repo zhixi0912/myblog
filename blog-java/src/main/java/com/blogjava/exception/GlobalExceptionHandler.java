@@ -16,8 +16,15 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler(Exception.class)
   @ResponseBody
-  public Result handleException(Exception e){
+  public Result error(Exception e){
     logs.error("系统异常！", e);
     return Result.error("系统异常");
+  }
+
+  @ExceptionHandler(CustomerException.class)
+  @ResponseBody
+  public Result customerError(CustomerException e){
+    logs.error("自定义错误！", e);
+    return Result.error(e.getCode(), e.getMessage());
   }
 }
