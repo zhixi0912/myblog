@@ -3,6 +3,8 @@ package com.blogjava.service;
 import com.blogjava.entity.Admin;
 import com.blogjava.exception.CustomerException;
 import com.blogjava.mapper.AdminMapper;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 
@@ -23,5 +25,11 @@ public class AdminService {
 
   public List<Admin> selectAll(){
     return adminMapper.selectAll();
+  }
+
+  public PageInfo<Admin> selectPage(Integer pageNum, Integer pageSize) {
+    PageHelper.startPage(pageNum, pageSize);
+    List<Admin> list = adminMapper.selectAll();
+    return PageInfo.of(list);
   }
 }
