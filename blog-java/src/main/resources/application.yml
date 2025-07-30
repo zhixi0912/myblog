@@ -1,31 +1,17 @@
 # web服务配置
 server:
-  port:8080
-
-# 数据库配置
-datasource:
-  driver-class-name:com.mysql.cj.jdbc.Driver
-  url:jdbc:mysql://127.0.0.1:3306/demo?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&autoReconnect=true&allowMultiQueries=true
-  username:root
-  password:qwer1234
+  port: 8080
 
 
-# mybatis
-#mybatis-plus:
-#global-config:
-#  db-config:
-#    # 主键ID类型
-#    id-type:none
-#    # 逻辑删除字段名称
-#    # logic-delete-field: deleted
-#    # 逻辑删除-删除值
-#    logic-delete-value:1
-#    # 逻辑删除-未删除值
-#    logic-not-delete-value:0
-#configuration:
-#  map-underscore-to-camel-case:true
-#  cache-enabled:false
-#  call-setters-on-nulls:true
-#  jdbc-type-for-null:'null'
-#  # 这个配置会将执行的sql打印出来，在开发或测试的时候可以用
-#  log-impl:org.apache.ibatis.logging.stdout.StdOutImpl
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 'root'
+    url: jdbc:mysql://localhost:3306/myblog?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&autoReconnect=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml  # classpath=resources
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true # 将数据库中的以下划线连接的字段名转换成驼峰形式
