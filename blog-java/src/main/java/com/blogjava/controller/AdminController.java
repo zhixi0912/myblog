@@ -13,6 +13,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/admin")
 public class AdminController {
+
   @Resource
   AdminService adminService;
 
@@ -21,4 +22,5 @@ public class AdminController {
     List<Admin> adminList = adminService.selectAll();
     return Result.success(adminList);
   }
+
 }
