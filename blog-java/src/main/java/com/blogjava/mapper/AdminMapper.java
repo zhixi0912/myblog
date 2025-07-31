@@ -5,5 +5,5 @@ import com.blogjava.entity.Admin;
 import java.util.List;
 
 public interface AdminMapper {
-  List<Admin> selectAll(String admin);
+  List<Admin> selectAll(Admin admin);
 }
