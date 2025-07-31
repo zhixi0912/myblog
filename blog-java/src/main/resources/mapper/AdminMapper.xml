@@ -11,12 +11,12 @@
     </where>
     order by id desc
   </select>
+<!--  #{} 中的值必须与entity中的getter和setter中的值保持一致，而不是与数据库中一样-->
   <insert id="insert">
     insert into `admin` (username, password, nickname, avatar_url, tel, email, status, create_time)
-    values(#{username}, #{password}, #{nickname}, #{avatar_url}, #{tel}, #{email}, #{status}, #{create_time})
+    values(#{username}, #{password}, #{nickname}, #{avatarUrl}, #{tel}, #{email}, #{status}, #{createTime})
   </insert>
 </mapper>
-
 
 
 
