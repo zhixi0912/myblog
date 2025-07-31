@@ -11,6 +11,10 @@
     </where>
     order by id desc
   </select>
+  <insert id="insert">
+    insert into `admin` (username, password, nickname, avatar_url, tel, email, status, create_time)
+    values(#{username}, #{password}, #{nickname}, #{avatar_url}, #{tel}, #{email}, #{status}, #{create_time})
+  </insert>
 </mapper>
 
 

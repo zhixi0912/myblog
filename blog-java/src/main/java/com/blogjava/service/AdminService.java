@@ -1,6 +1,8 @@
 package com.blogjava.service;
 
+import cn.hutool.core.util.StrUtil;
 import com.blogjava.entity.Admin;
+import com.blogjava.exception.CustomerException;
 import com.blogjava.mapper.AdminMapper;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
@@ -14,6 +16,16 @@ public class AdminService {
   @Resource
   AdminMapper adminMapper;
 
+  public void create(Admin admin) {
+    Admin dbAdmin = adminMapper.selectByUsername(admin.getUsername());
+    if (dbAdmin != null) {
+      throw new CustomerException("帐号重复！");
+    }
+    if (StrUtil.isBlank(admin.getPassword())) {
+      admin.setPassword("123456");
+    }
+    adminMapper.insert(admin);
+  }
 
   public List<Admin> selectAll(){
     return adminMapper.selectAll(null);
@@ -24,4 +36,6 @@ public class AdminService {
     List<Admin> list = adminMapper.selectAll(admin);
     return PageInfo.of(list);
   }
+
+
 }

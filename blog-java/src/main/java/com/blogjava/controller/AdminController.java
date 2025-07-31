@@ -6,10 +6,7 @@ import com.blogjava.service.AdminService;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import jakarta.annotation.Resource;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -19,6 +16,12 @@ public class AdminController {
 
   @Resource
   AdminService adminService;
+
+  @PostMapping("/create")
+  public Result create(@RequestBody Admin admin) { //@RequestBody 接收前端传来的json参数
+    adminService.create(admin);
+    return Result.success();
+  }
 
   @GetMapping("/selectAll")
   public Result selectAll(){
