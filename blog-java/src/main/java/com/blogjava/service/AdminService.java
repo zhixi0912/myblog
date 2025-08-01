@@ -37,6 +37,12 @@ public class AdminService {
     adminMapper.deleteById(id);
   }
 
+  public void deleteBatch(List<Admin> list) {
+    for (Admin admin : list) {
+      this.deleteById(admin.getId());
+    }
+  }
+
   public List<Admin> selectAll(){
     return adminMapper.selectAll(null);
   }
