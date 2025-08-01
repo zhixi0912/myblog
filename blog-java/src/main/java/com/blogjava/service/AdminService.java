@@ -27,6 +27,12 @@ public class AdminService {
     adminMapper.insert(admin);
   }
 
+
+  public void update(Admin admin) {
+    adminMapper.updateById(admin);
+  }
+
+
   public List<Admin> selectAll(){
     return adminMapper.selectAll(null);
   }
@@ -36,6 +42,7 @@ public class AdminService {
     List<Admin> list = adminMapper.selectAll(admin);
     return PageInfo.of(list);
   }
+
 
 
 }

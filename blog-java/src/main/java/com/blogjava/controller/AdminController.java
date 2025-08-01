@@ -23,6 +23,12 @@ public class AdminController {
     return Result.success();
   }
 
+  @PutMapping("/update")
+  public Result update(@RequestBody Admin admin) { //@RequestBody 接收前端传来的json参数
+    adminService.update(admin);
+    return Result.success();
+  }
+
   @GetMapping("/selectAll")
   public Result selectAll(){
     List<Admin> adminList = adminService.selectAll();
