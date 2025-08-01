@@ -66,6 +66,9 @@ public class AdminController {
     writer.addHeaderAlias("email", "邮箱");
     writer.addHeaderAlias("status", "状态");
     writer.addHeaderAlias("create_time", "create_time");
+
+    //默认的未添加alias的属性也会写出，如果想只写出加了别名的字段，可以调用此方法排除之
+    writer.setOnlyAlias(true);
 //    4,写出数据到Writer
 
     writer.write(list);
