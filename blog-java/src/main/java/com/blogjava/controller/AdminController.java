@@ -1,5 +1,6 @@
 package com.blogjava.controller;
 
+import cn.hutool.poi.excel.ExcelReader;
 import cn.hutool.poi.excel.ExcelUtil;
 import cn.hutool.poi.excel.ExcelWriter;
 import com.blogjava.common.Result;
@@ -10,7 +11,9 @@ import jakarta.annotation.Resource;
 import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.InputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -52,6 +55,9 @@ public class AdminController {
     return Result.success(adminList);
   }
 
+  /**
+   * 批量导出
+   */
   @GetMapping("/export")
   public void export(HttpServletResponse response) throws Exception {
 //    1,拿到所有数据
@@ -65,7 +71,7 @@ public class AdminController {
     writer.addHeaderAlias("tel", "电话");
     writer.addHeaderAlias("email", "邮箱");
     writer.addHeaderAlias("status", "状态");
-    writer.addHeaderAlias("create_time", "create_time");
+    writer.addHeaderAlias("创建时间", "create_time");
 
     //默认的未添加alias的属性也会写出，如果想只写出加了别名的字段，可以调用此方法排除之
     writer.setOnlyAlias(true);
@@ -81,6 +87,29 @@ public class AdminController {
     writer.flush(os);
     writer.close();
     os.close();
+  }
+
+
+  @PostMapping("/import")
+  public Result importExcel(@RequestParam("file") MultipartFile file) throws Exception {
+    // 1,拿到输入流构建reader
+    InputStream inputStream = file.getInputStream();
+    ExcelReader reader = ExcelUtil.getReader(inputStream);
+    // 2,通过Reader读取excel里边的数据
+    reader.addHeaderAlias("用户名", "username");
+    reader.addHeaderAlias("昵称", "nickname");
+    reader.addHeaderAlias("用户头像", "avatar_url");
+    reader.addHeaderAlias("电话", "tel");
+    reader.addHeaderAlias("邮箱", "email");
+    reader.addHeaderAlias("状态", "status");
+    reader.addHeaderAlias("创建时间", "create_time");
+
+    List<Admin> list = reader.readAll(Admin.class);
+    // 3,将数据写到数据库
+    for (Admin admin : list) {
+      adminService.create(admin);
+    }
+    return Result.success();
   }
 
   /**
