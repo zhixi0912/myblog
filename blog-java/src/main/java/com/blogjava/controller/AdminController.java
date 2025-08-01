@@ -67,11 +67,11 @@ public class AdminController {
 //    3,设置中文表头
     writer.addHeaderAlias("username", "用户名");
     writer.addHeaderAlias("nickname", "昵称");
-    writer.addHeaderAlias("avatar_url", "用户头像");
+    writer.addHeaderAlias("avatarUrl", "用户头像");
     writer.addHeaderAlias("tel", "电话");
     writer.addHeaderAlias("email", "邮箱");
     writer.addHeaderAlias("status", "状态");
-    writer.addHeaderAlias("创建时间", "create_time");
+//    writer.addHeaderAlias("createTime", "创建时间");
 
     //默认的未添加alias的属性也会写出，如果想只写出加了别名的字段，可以调用此方法排除之
     writer.setOnlyAlias(true);
@@ -98,11 +98,11 @@ public class AdminController {
     // 2,通过Reader读取excel里边的数据
     reader.addHeaderAlias("用户名", "username");
     reader.addHeaderAlias("昵称", "nickname");
-    reader.addHeaderAlias("用户头像", "avatar_url");
+    reader.addHeaderAlias("用户头像", "avatarUrl");
     reader.addHeaderAlias("电话", "tel");
     reader.addHeaderAlias("邮箱", "email");
     reader.addHeaderAlias("状态", "status");
-    reader.addHeaderAlias("创建时间", "create_time");
+//    reader.addHeaderAlias("创建时间", "createTime");
 
     List<Admin> list = reader.readAll(Admin.class);
     // 3,将数据写到数据库
