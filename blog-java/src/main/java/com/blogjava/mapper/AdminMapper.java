@@ -1,6 +1,7 @@
 package com.blogjava.mapper;
 
 import com.blogjava.entity.Admin;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
@@ -14,4 +15,7 @@ public interface AdminMapper {
   Admin selectByUsername(String username);
 
   void updateById(Admin admin);
+
+  @Delete("delete from `admin` where id = #{id}")
+  void deleteById(Integer id);
 }

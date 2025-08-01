@@ -29,6 +29,12 @@ public class AdminController {
     return Result.success();
   }
 
+  @DeleteMapping("/delete/{id}")
+  public Result delete(@PathVariable Integer id) { //@PathVariable 接收前端传来的路径参数
+    adminService.deleteById(id);
+    return Result.success();
+  }
+
   @GetMapping("/selectAll")
   public Result selectAll(){
     List<Admin> adminList = adminService.selectAll();

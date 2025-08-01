@@ -33,6 +33,10 @@ public class AdminService {
   }
 
 
+  public void deleteById(Integer id) {
+    adminMapper.deleteById(id);
+  }
+
   public List<Admin> selectAll(){
     return adminMapper.selectAll(null);
   }
