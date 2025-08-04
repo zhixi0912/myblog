@@ -1,6 +1,7 @@
 package com.blogjava.service;
 
 import cn.hutool.core.util.StrUtil;
+import com.blogjava.entity.Account;
 import com.blogjava.entity.Admin;
 import com.blogjava.exception.CustomerException;
 import com.blogjava.mapper.AdminMapper;
@@ -55,12 +56,12 @@ public class AdminService {
   }
 
 
-  public Admin login(Admin admin) {
-    Admin dbAdmin = adminMapper.selectByUsername(admin.getUsername());
+  public Admin login(Account account) {
+    Admin dbAdmin = adminMapper.selectByUsername(account.getUsername());
     if (dbAdmin == null) {
       throw new CustomerException("帐号不存在");
     }
-    if (!dbAdmin.getPassword().equals(admin.getPassword())) {
+    if (!dbAdmin.getPassword().equals(account.getPassword())) {
       throw new CustomerException("帐号或密码错误");
     }
     return dbAdmin;

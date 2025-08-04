@@ -1,6 +1,7 @@
 package com.blogjava.service;
 
 import cn.hutool.core.util.StrUtil;
+import com.blogjava.entity.Account;
 import com.blogjava.entity.User;
 import com.blogjava.exception.CustomerException;
 import com.blogjava.mapper.UserMapper;
@@ -55,12 +56,12 @@ public class UserService {
   }
 
 
-  public User login(User user) {
-    User dbUser = userMapper.selectByUsername(user.getUsername());
+  public User login(Account account) {
+    User dbUser = userMapper.selectByUsername(account.getUsername());
     if (dbUser == null) {
       throw new CustomerException("帐号不存在");
     }
-    if (!dbUser.getPassword().equals(user.getPassword())) {
+    if (!dbUser.getPassword().equals(account.getPassword())) {
       throw new CustomerException("帐号或密码错误");
     }
     return dbUser;

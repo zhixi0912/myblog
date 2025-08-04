@@ -1,6 +1,7 @@
 package com.blogjava.controller;
 
 import com.blogjava.common.Result;
+import com.blogjava.entity.Account;
 import com.blogjava.entity.Admin;
 import com.blogjava.entity.User;
 import com.blogjava.service.AdminService;
@@ -30,9 +31,15 @@ public class WebController {
   }
 
   @PostMapping("/login")
-  public Result login(@RequestBody Admin admin) {
-    Admin dbAdmin = adminService.login(admin);
-    return Result.success(dbAdmin);
+  public Result login(@RequestBody Account account) {
+    Account dbAccount = null;
+    if ("ADMIN".equals(account.getRole())) {
+      dbAccount = adminService.login(account);
+    } else {
+      dbAccount = userService.login(account);
+    }
+
+    return Result.success(dbAccount);
   }
 
   @PostMapping("/register")

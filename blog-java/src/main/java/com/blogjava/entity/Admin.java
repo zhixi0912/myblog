@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 /**
  * 管理员信息
  */
-public class Admin {
+public class Admin extends Account {
   private Integer id;
   private String username;
   private String password;
