@@ -54,5 +54,14 @@ public class AdminService {
   }
 
 
-
+  public Admin login(Admin admin) {
+    Admin dbAdmin = adminMapper.selectByUsername(admin.getUsername());
+    if (dbAdmin == null) {
+      throw new CustomerException("帐号不存在");
+    }
+    if (!dbAdmin.getPassword().equals(admin.getPassword())) {
+      throw new CustomerException("帐号或密码错误");
+    }
+    return dbAdmin;
+  }
 }
