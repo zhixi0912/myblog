@@ -15,7 +15,7 @@
 <!--  #{} 中的值必须与entity中的getter和setter中的值保持一致，而不是与数据库中一样-->
   <insert id="insert">
     insert into `user` (username, password, role, nickname, avatar_url, tel, email, status, create_time)
-    values(#{username}, #{password}, #{nickname}, #{avatarUrl}, #{tel}, #{email}, #{status}, #{createTime})
+    values(#{username}, #{password}, #{role}, #{nickname}, #{avatarUrl}, #{tel}, #{email}, #{status}, #{createTime})
   </insert>
 
   <update id="updateById">

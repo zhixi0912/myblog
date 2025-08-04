@@ -2,8 +2,9 @@ package com.blogjava.controller;
 
 import com.blogjava.common.Result;
 import com.blogjava.entity.Admin;
-import com.blogjava.mapper.AdminMapper;
+import com.blogjava.entity.User;
 import com.blogjava.service.AdminService;
+import com.blogjava.service.UserService;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,6 +18,8 @@ public class WebController {
 
   @Resource
   AdminService adminService;
+  @Resource
+  UserService userService;
 
   @GetMapping("/")
   public Result hello() {
@@ -30,6 +33,12 @@ public class WebController {
   public Result login(@RequestBody Admin admin) {
     Admin dbAdmin = adminService.login(admin);
     return Result.success(dbAdmin);
+  }
+
+  @PostMapping("/register")
+  public Result register(@RequestBody User user) {
+    userService.register(user);
+    return Result.success();
   }
 
 }

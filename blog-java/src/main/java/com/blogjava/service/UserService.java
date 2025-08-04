@@ -24,6 +24,7 @@ public class UserService {
     if (StrUtil.isBlank(user.getPassword())) {
       user.setPassword("123456");
     }
+//    user.setRole("user");
     userMapper.insert(user);
   }
 
@@ -63,5 +64,9 @@ public class UserService {
       throw new CustomerException("帐号或密码错误");
     }
     return dbUser;
+  }
+
+  public void register(User user) {
+    this.create(user);
   }
 }
