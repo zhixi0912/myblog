@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.blogjava.mapper.UserMapper">
+
+  <select id="selectAll" resultType="com.blogjava.entity.User">
+    select * from `user`
+    <where>
+      <if test="username != null">name like concat('%', #{username}, '%')</if>
+      <if test="nickname != null">name like concat('%', #{nickname}, '%')</if>
+    </where>
+    order by id desc
+  </select>
+<!--  #{} 中的值必须与entity中的getter和setter中的值保持一致，而不是与数据库中一样-->
+  <insert id="insert">
+    insert into `user` (username, password, role, nickname, avatar_url, tel, email, status, create_time)
+    values(#{username}, #{password}, #{nickname}, #{avatarUrl}, #{tel}, #{email}, #{status}, #{createTime})
+  </insert>
+
+  <update id="updateById">
+    update `user` set username = #{username}, role = #{role}, nickname = #{nickname}, avatar_url = #{avatarUrl}, tel = #{tel}, email = #{email}, status = #{status}, create_time = #{createTime}
+    where id = #{id}
+  </update>
+</mapper>
+
+
+
+
+
+
+
+
+<!-- https://mybatis.org/mybatis-3/zh_CN/getting-started.html   探究已映射的 SQL 语句 -->

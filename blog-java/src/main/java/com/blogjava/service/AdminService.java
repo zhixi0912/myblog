@@ -24,6 +24,7 @@ public class AdminService {
     if (StrUtil.isBlank(admin.getPassword())) {
       admin.setPassword("123456");
     }
+//    admin.setRole("ADMIN");
     adminMapper.insert(admin);
   }
 

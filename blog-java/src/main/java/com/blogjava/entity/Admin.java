@@ -9,6 +9,7 @@ public class Admin {
   private Integer id;
   private String username;
   private String password;
+  private String role;
   private String nickname;
   private String avatarUrl;
   private String tel;
@@ -86,5 +87,13 @@ public class Admin {
 
   public void setCreateTime(LocalDateTime createTime) {
     this.createTime = createTime;
+  }
+
+  public String getRole() {
+    return role;
+  }
+
+  public void setRole(String role) {
+    this.role = role;
   }
 }
