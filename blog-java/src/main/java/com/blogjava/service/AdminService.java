@@ -46,11 +46,18 @@ public class AdminService {
     }
   }
 
+  public Admin selectById(String id) {
+    return adminMapper.selectById(id);
+  }
+
   public List<Admin> selectAll(){
     return adminMapper.selectAll(null);
   }
 
   public PageInfo<Admin> selectPage(Integer pageNum, Integer pageSize, Admin admin) {
+//    Account currentUser = TokenUtils.getCurrentUser();
+
+    // 开启分布查询
     PageHelper.startPage(pageNum, pageSize);
     List<Admin> list = adminMapper.selectAll(admin);
     return PageInfo.of(list);
@@ -66,8 +73,10 @@ public class AdminService {
       throw new CustomerException("帐号或密码错误");
     }
     // 创建TOKEN
-    String token = TokenUtils.createToken(dbAdmin.getId() + "-", dbAdmin.getPassword());
+    String token = TokenUtils.createToken(dbAdmin.getId() + "-" + "ADMIN", dbAdmin.getPassword());
     dbAdmin.setToken(token);
     return dbAdmin;
   }
+
+
 }

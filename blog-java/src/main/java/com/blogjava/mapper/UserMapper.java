@@ -7,6 +7,8 @@ import org.apache.ibatis.annotations.Select;
 import java.util.List;
 
 public interface UserMapper {
+
+
   List<User> selectAll(User user);
 
   void insert(User user);
@@ -19,5 +21,6 @@ public interface UserMapper {
   @Delete("delete from `user` where id = #{id}")
   void deleteById(Integer id);
 
-
+  @Select("select * from `user` where id = #{id}")
+  User selectById(String id);
 }

@@ -1,19 +1,65 @@
 package utils;
 
+import cn.hutool.core.util.StrUtil;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
-import org.apache.commons.lang3.time.DateUtils;
+import com.blogjava.entity.Account;
+import com.blogjava.service.AdminService;
+import com.blogjava.service.UserService;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.Resource;
+import jakarta.servlet.http.HttpServletRequest;
+import cn.hutool.core.date.DateUtil;
+import org.springframework.stereotype.Component;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 import java.util.Date;
-
+@Component
 public class TokenUtils {
+  @Resource
+  AdminService adminService;
+  @Resource
+  UserService userService;
+
+  static AdminService staticAdminService;
+  static UserService staticUserService;
+
+  // springboot工程启动会加载这段代码
+  @PostConstruct
+  public void init() {
+    staticAdminService = adminService;
+    staticUserService = userService;
+  }
+
+
   /**
    *  生成TOKEN
-   * @param data
-   * @param sign
-   * @return
    */
   public static String createToken(String data, String sign) {
-    return JWT.create().withAudience(data).withExpiresAt(DateUtils.addDays(new Date(), 1)).sign(Algorithm.HMAC256(sign));
+    return JWT.create().withAudience(data).withExpiresAt(DateUtil.offsetDay(new Date(), 1)).sign(Algorithm.HMAC256(sign));
+  }
+
+  /**
+   * 获取当前登录的用户信息
+   */
+  public  static Account getCurrentUser() {
+
+    HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
+    String token = request.getHeader("token");
+    if (StrUtil.isBlank(token)) {
+      token = request.getParameter("token");
+    }
+    String audience = JWT.decode(token).getAudience().get(0);
+    String[] split = audience.split("-");
+    String userId = split[0];
+    String role = split[1];
+    // 根据token解析出来的userid去对应的表查询用户信息
+    if ("ADMIN".equals(role)) {
+      return staticAdminService.selectById(userId);
+    } else if ("USER".equals(role)) {
+      return staticUserService.selectById(userId);
+    }
+    return null;
   }
 }

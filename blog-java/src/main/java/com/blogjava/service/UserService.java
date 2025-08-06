@@ -9,6 +9,7 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
+import utils.TokenUtils;
 
 import java.util.List;
 
@@ -45,6 +46,10 @@ public class UserService {
     }
   }
 
+  public User selectById(String id) {
+    return userMapper.selectById(id);
+  }
+
   public List<User> selectAll(){
     return userMapper.selectAll(null);
   }
@@ -64,10 +69,15 @@ public class UserService {
     if (!dbUser.getPassword().equals(account.getPassword())) {
       throw new CustomerException("帐号或密码错误");
     }
+    // 创建TOKEN
+    String token = TokenUtils.createToken(dbUser.getId() + "-" + "USER", dbUser.getPassword());
+    dbUser.setToken(token);
     return dbUser;
   }
 
   public void register(User user) {
     this.create(user);
   }
+
+
 }
