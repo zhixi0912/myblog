@@ -25,7 +25,7 @@ public class UserService {
     if (StrUtil.isBlank(user.getPassword())) {
       user.setPassword("123456");
     }
-//    user.setRole("user");
+    user.setRole("USER");
     userMapper.insert(user);
   }
 

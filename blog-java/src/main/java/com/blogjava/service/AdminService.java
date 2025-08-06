@@ -9,6 +9,7 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
+import utils.TokenUtils;
 
 import java.util.List;
 
@@ -64,6 +65,9 @@ public class AdminService {
     if (!dbAdmin.getPassword().equals(account.getPassword())) {
       throw new CustomerException("帐号或密码错误");
     }
+    // 创建TOKEN
+    String token = TokenUtils.createToken(dbAdmin.getId() + "-", dbAdmin.getPassword());
+    dbAdmin.setToken(token);
     return dbAdmin;
   }
 }
