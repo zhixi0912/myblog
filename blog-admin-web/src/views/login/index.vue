@@ -264,7 +264,7 @@ function checkCapslock(event: KeyboardEvent) {
 }
 
 onMounted(() => {
-  getCaptcha();
+//  getCaptcha();
 });
 </script>
 
