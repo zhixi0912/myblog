@@ -80,4 +80,9 @@ public class UserService {
   }
 
 
+  public void updatePassword(Account account) {
+    if (!account.getNewPassword().equals(account.getNew2Password())) {
+      throw new CustomerException("500", "您两次输入的密码不一致");
+    }
+  }
 }

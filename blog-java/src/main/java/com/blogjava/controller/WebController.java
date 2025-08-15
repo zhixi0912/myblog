@@ -48,4 +48,15 @@ public class WebController {
     return Result.success();
   }
 
+  @PostMapping("/updatePassword")
+  public Result updatePassword(@RequestBody Account account) {
+//    System.out.println(account);
+    if ("ADMIN".equals(account.getRole())) {
+      adminService.updatePassword(account);
+    }
+    if ("USER".equals(account.getRole())) {
+      userService.updatePassword(account);
+    }
+    return Result.success();
+  }
 }
