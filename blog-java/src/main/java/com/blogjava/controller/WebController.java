@@ -50,7 +50,8 @@ public class WebController {
 
   @PostMapping("/updatePassword")
   public Result updatePassword(@RequestBody Account account) {
-//    System.out.println(account); https://www.bilibili.com/video/BV1ddPxeNEN4/?spm_id_from=333.1387.favlist.content.click&vd_source=b8f57d66e5bb7047dca088cb7ab5bf25
+//    System.out.println(account);
+//    https://www.bilibili.com/video/BV1ddPxeNEN4/?spm_id_from=333.1387.favlist.content.click&vd_source=b8f57d66e5bb7047dca088cb7ab5bf25
     if ("ADMIN".equals(account.getRole())) {
       adminService.updatePassword(account);
     }

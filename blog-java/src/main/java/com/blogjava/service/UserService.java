@@ -2,6 +2,7 @@ package com.blogjava.service;
 
 import cn.hutool.core.util.StrUtil;
 import com.blogjava.entity.Account;
+import com.blogjava.entity.Admin;
 import com.blogjava.entity.User;
 import com.blogjava.exception.CustomerException;
 import com.blogjava.mapper.UserMapper;
@@ -81,8 +82,19 @@ public class UserService {
 
 
   public void updatePassword(Account account) {
+    // 先判断新密码和确认密码是否一致
     if (!account.getNewPassword().equals(account.getNew2Password())) {
       throw new CustomerException("500", "您两次输入的密码不一致");
     }
+    // 校检一下原密码是否正确
+    Account currentUser = TokenUtils.getCurrentUser();
+    if (!account.getPassword().equals(currentUser.getPassword())) {
+      throw new CustomerException("500", "原密码输入错误");
+    }
+    //开始更新密码
+    User user = userMapper.selectById(currentUser.getId().toString());
+    user.setPassword(account.getNewPassword());
+    userMapper.updateById(user);
   }
+
 }

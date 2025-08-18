@@ -1,5 +1,6 @@
 package utils;
 
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.StrUtil;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
@@ -9,12 +10,12 @@ import com.blogjava.service.UserService;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
-import cn.hutool.core.date.DateUtil;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 import java.util.Date;
+
 @Component
 public class TokenUtils {
   @Resource
@@ -37,7 +38,9 @@ public class TokenUtils {
    *  生成TOKEN
    */
   public static String createToken(String data, String sign) {
-    return JWT.create().withAudience(data).withExpiresAt(DateUtil.offsetDay(new Date(), 1)).sign(Algorithm.HMAC256(sign));
+    return JWT.create().withAudience(data) // 将userId-role保存到token里边，作为载荷
+            .withExpiresAt(DateUtil.offsetDay(new Date(), 1))   // 1天后token过期
+            .sign(Algorithm.HMAC256(sign));   //以password 作为 token的密钥，HMAC256算法加密
   }
 
   /**
@@ -56,6 +59,7 @@ public class TokenUtils {
     String role = split[1];
     // 根据token解析出来的userid去对应的表查询用户信息
     if ("ADMIN".equals(role)) {
+      System.out.println("currentUser---->" + userId);
       return staticAdminService.selectById(userId);
     } else if ("USER".equals(role)) {
       return staticUserService.selectById(userId);
