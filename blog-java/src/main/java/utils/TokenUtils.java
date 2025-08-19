@@ -5,6 +5,8 @@ import cn.hutool.core.util.StrUtil;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.blogjava.entity.Account;
+import com.blogjava.entity.Admin;
+import com.blogjava.entity.User;
 import com.blogjava.service.AdminService;
 import com.blogjava.service.UserService;
 import jakarta.annotation.PostConstruct;
@@ -29,6 +31,12 @@ public class TokenUtils {
   // springboot工程启动会加载这段代码
   @PostConstruct
   public void init() {
+    // 验证非静态字段是否被注入
+    if (userService == null) {
+      System.err.println("[TokenUtils] 警告：userService 未被注入！");
+    } else {
+      System.out.println("[TokenUtils] userService 注入成功：" + userService);
+    }
     staticAdminService = adminService;
     staticUserService = userService;
   }
@@ -59,7 +67,6 @@ public class TokenUtils {
     String role = split[1];
     // 根据token解析出来的userid去对应的表查询用户信息
     if ("ADMIN".equals(role)) {
-      System.out.println("currentUser---->" + userId);
       return staticAdminService.selectById(userId);
     } else if ("USER".equals(role)) {
       return staticUserService.selectById(userId);
