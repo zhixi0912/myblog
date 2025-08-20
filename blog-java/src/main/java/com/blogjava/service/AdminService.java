@@ -19,6 +19,10 @@ public class AdminService {
   AdminMapper adminMapper;
 
   public void create(Admin admin) {
+    Account currentUser = TokenUtils.getCurrentUser();
+    if ("USER".equals(currentUser.getRole())) {
+      throw new CustomerException("500", "您的角色暂无权限该操作");
+    }
     Admin dbAdmin = adminMapper.selectByUsername(admin.getUsername());
     if (dbAdmin != null) {
       throw new CustomerException("帐号重复！");
@@ -32,31 +36,54 @@ public class AdminService {
 
 
   public void update(Admin admin) {
+    Account currentUser = TokenUtils.getCurrentUser();
+    if ("USER".equals(currentUser.getRole())) {
+      throw new CustomerException("500", "您的角色暂无权限该操作");
+    }
     adminMapper.updateById(admin);
   }
 
 
   public void deleteById(Integer id) {
+    Account currentUser = TokenUtils.getCurrentUser();
+    if ("USER".equals(currentUser.getRole())) {
+      throw new CustomerException("500", "您的角色暂无权限该操作");
+    }
     adminMapper.deleteById(id);
   }
 
   public void deleteBatch(List<Admin> list) {
+    Account currentUser = TokenUtils.getCurrentUser();
+    if ("USER".equals(currentUser.getRole())) {
+      throw new CustomerException("500", "您的角色暂无权限该操作");
+    }
     for (Admin admin : list) {
       this.deleteById(admin.getId());
     }
   }
 
   public Admin selectById(String id) {
+    Account currentUser = TokenUtils.getCurrentUser();
+    if ("USER".equals(currentUser.getRole())) {
+      throw new CustomerException("500", "您的角色暂无权限该操作");
+    }
     return adminMapper.selectById(id);
   }
 
   public List<Admin> selectAll(){
+    Account currentUser = TokenUtils.getCurrentUser();
+    if ("USER".equals(currentUser.getRole())) {
+      throw new CustomerException("500", "您的角色暂无权限该操作");
+    }
     return adminMapper.selectAll(null);
   }
 
   public PageInfo<Admin> selectPage(Integer pageNum, Integer pageSize, Admin admin) {
 //    Account currentUser = TokenUtils.getCurrentUser();
-
+    Account currentUser = TokenUtils.getCurrentUser();
+    if ("USER".equals(currentUser.getRole())) {
+      throw new CustomerException("500", "您的角色暂无权限该操作");
+    }
     // 开启分布查询
     PageHelper.startPage(pageNum, pageSize);
     List<Admin> list = adminMapper.selectAll(admin);

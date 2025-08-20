@@ -1,7 +1,10 @@
 package com.blogjava.service;
 
+import com.blogjava.entity.Account;
 import com.blogjava.entity.Notice;
+import com.blogjava.exception.CustomerException;
 import com.blogjava.mapper.NoticeMapper;
+import com.blogjava.utils.TokenUtils;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import jakarta.annotation.Resource;
@@ -15,20 +18,36 @@ public class NoticeService {
   NoticeMapper noticeMapper;
 
   public void create(Notice notice) {
+    Account currentUser = TokenUtils.getCurrentUser();
+    if ("USER".equals(currentUser.getRole())) {
+      throw new CustomerException("500", "您的角色暂无权限该操作");
+    }
     noticeMapper.insert(notice);
   }
 
 
   public void update(Notice notice) {
+    Account currentUser = TokenUtils.getCurrentUser();
+    if ("USER".equals(currentUser.getRole())) {
+      throw new CustomerException("500", "您的角色暂无权限该操作");
+    }
     noticeMapper.updateById(notice);
   }
 
 
   public void deleteById(Integer id) {
+    Account currentUser = TokenUtils.getCurrentUser();
+    if ("USER".equals(currentUser.getRole())) {
+      throw new CustomerException("500", "您的角色暂无权限该操作");
+    }
     noticeMapper.deleteById(id);
   }
 
   public void deleteBatch(List<Notice> list) {
+    Account currentUser = TokenUtils.getCurrentUser();
+    if ("USER".equals(currentUser.getRole())) {
+      throw new CustomerException("500", "您的角色暂无权限该操作");
+    }
     for (Notice notice : list) {
       this.deleteById(notice.getId());
     }
