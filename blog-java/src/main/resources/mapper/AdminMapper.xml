@@ -19,7 +19,18 @@
   </insert>
 
   <update id="updateById">
-    update `admin` set username = #{username}, role = #{role}, nickname = #{nickname}, avatar_url = #{avatarUrl}, tel = #{tel}, email = #{email}, status = #{status}, create_time = #{createTime}
+<!--    update `admin` set username = #{username}, role = #{role}, nickname = #{nickname}, avatar_url = #{avatarUrl}, tel = #{tel}, email = #{email}, status = #{status}, create_time = #{createTime}-->
+    update `admin`
+    <set>
+      <if test="username != null">username = #{username},</if>
+      <if test="role != null">role = #{role},</if>
+      <if test="nickname != null">nickname = #{nickname},</if>
+      <if test="avatarUrl != null">avatar_url = #{avatarUrl},</if>
+      <if test="tel != null">tel = #{tel},</if>
+      <if test="email != null">email = #{email},</if>
+      <if test="status != null">status = #{status},</if>
+      <if test="password != null and password.trim() != ''">password = #{password},</if>
+    </set>
     where id = #{id}
   </update>
 </mapper>

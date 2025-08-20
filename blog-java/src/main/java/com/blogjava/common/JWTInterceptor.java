@@ -62,7 +62,7 @@ public class JWTInterceptor implements HandlerInterceptor {
       JWTVerifier jwtVerifier = JWT.require(Algorithm.HMAC256(account.getPassword())).build();
       jwtVerifier.verify(token);
     } catch (Exception e) {
-      throw new CustomerException("401", "您无权限操作");
+      throw new CustomerException("401", "您无权限操作3");
     }
     return true;
   }
