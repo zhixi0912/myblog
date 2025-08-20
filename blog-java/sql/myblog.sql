@@ -54,4 +54,16 @@ CREATE TABLE `user`  (
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户' ROW_FORMAT = Dynamic;
 
+-- ----------------------------
+-- Table structure for notice
+-- ----------------------------
+CREATE TABLE `notice` (
+  `id` int NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '公告标题',
+  `content` text COLLATE utf8mb4_unicode_ci COMMENT '公告内容',
+  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='系统公告';
+
+
 SET FOREIGN_KEY_CHECKS = 1;
