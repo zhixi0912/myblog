@@ -15,7 +15,7 @@ import lombok.Setter;
  * 管理员表
  * </p>
  *
- * @author 蒾酒
+ * @author 知兮
  * @since 2024-03-07
  */
 @Getter

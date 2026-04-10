@@ -27,7 +27,7 @@ public class CodeGenerator {
                 //全局配置----------------------------------------------------------------------------------------
                 .globalConfig(builder -> {
                     builder
-                            .author("蒾酒")//TODO 修改为自己名称
+                            .author("知兮")//TODO 修改为自己名称
                             .outputDir(System.getProperty("user.dir") + "\\src\\main\\java")// 输出路径(写到java目录)
                             .enableSwagger() //开启swagger，会自动添加swagger相关注解
                             .commentDate("yyyy-MM-dd");//日期格式

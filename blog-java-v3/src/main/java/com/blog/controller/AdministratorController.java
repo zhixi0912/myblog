@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
  * 管理员表 前端控制器
  * </p>
  *
- * @author 蒾酒
+ * @author 知兮
  * @since 2024-03-07
  */
 @RestController

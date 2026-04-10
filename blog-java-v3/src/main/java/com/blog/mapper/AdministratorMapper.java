@@ -8,7 +8,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  * 管理员表 Mapper 接口
  * </p>
  *
- * @author 蒾酒
+ * @author 知兮
  * @since 2024-03-07
  */
 public interface AdministratorMapper extends BaseMapper<Administrator> {

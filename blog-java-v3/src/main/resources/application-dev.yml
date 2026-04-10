@@ -99,7 +99,7 @@ springdoc:
   api-docs:
     path: /v3/api-docs
   group-configs:
-    - group: '蒾酒'
+    - group: '知兮'
       paths-to-match: '/**'
       #生成文档所需的扫包路径，一般为启动类目录
       packages-to-scan: com.blog

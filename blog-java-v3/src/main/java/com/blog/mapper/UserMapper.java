@@ -9,7 +9,7 @@ import org.apache.ibatis.annotations.Mapper;
  * 用户表 Mapper 接口
  * </p>
  *
- * @author 蒾酒
+ * @author 知兮
  * @since 2024-02-03
  */
 @Mapper

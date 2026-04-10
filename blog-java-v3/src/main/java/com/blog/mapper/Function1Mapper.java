@@ -12,7 +12,7 @@ import java.util.List;
  * 系统一级功能表 Mapper 接口
  * </p>
  *
- * @author 蒾酒
+ * @author 知兮
  * @since 2024-02-21
  */
 public interface Function1Mapper extends BaseMapper<Function1> {

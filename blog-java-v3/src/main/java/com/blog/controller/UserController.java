@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
  * 用户表 前端控制器
  * </p>
  *
- * @author 蒾酒
+ * @author 知兮
  * @since 2024-02-03
  */
 @RestController

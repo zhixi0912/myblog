@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
  * 管理员表 服务实现类
  * </p>
  *
- * @author 蒾酒
+ * @author 知兮
  * @since 2024-03-07
  */
 @Service

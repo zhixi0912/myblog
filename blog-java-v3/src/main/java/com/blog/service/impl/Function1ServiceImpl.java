@@ -17,7 +17,7 @@ import java.util.List;
  * 系统一级功能表 服务实现类
  * </p>
  *
- * @author 蒾酒
+ * @author 知兮
  * @since 2024-02-21
  */
 @Service

@@ -16,7 +16,7 @@ import java.util.List;
  * 商户功能关系表 前端控制器
  * </p>
  *
- * @author 蒾酒
+ * @author 知兮
  * @since 2024-03-07
  */
 @RestController
