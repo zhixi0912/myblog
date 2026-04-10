@@ -5,20 +5,22 @@
     <!-- 通用查询映射结果 -->
     <resultMap id="BaseResultMap" type="com.blog.entity.User">
         <id column="id" property="id" />
-        <result column="user_name" property="userName" />
+        <result column="username" property="userName" />
         <result column="password" property="password" />
-        <result column="user_account" property="userAccount" />
+        <result column="nickname" property="userAccount" />
         <result column="user_role" property="userRole" />
         <result column="avatar" property="avatar" />
         <result column="create_time" property="createTime" />
         <result column="update_time" property="updateTime" />
-        <result column="is_delete" property="isDelete" />
+        <result column="last_login_time" property="isDelete" />
+        <result column="last_login_ip" property="isDelete" />
         <result column="gender" property="gender" />
+        <result column="status" property="gender" />
     </resultMap>
 
 <!--    根据账号密码查询用户-->
     <select id="selectUserByNameAndPassword" resultMap="BaseResultMap">
-        SELECT * FROM user WHERE user_account = #{userAccount} AND password = #{password}
+        SELECT * FROM admin WHERE user_account = #{userAccount} AND password = #{password}
     </select>
 </mapper>
 
