@@ -7,10 +7,10 @@ spring:
   datasource:
     #druid数据源配置
     druid:
-      url: jdbc:mysql://localhost/build?serverTimezone=UTC&useUnicode=true&characterEncoding=utf-8&useSSL=false
+      url: jdbc:mysql://localhost/blog_system?serverTimezone=UTC&useUnicode=true&characterEncoding=utf-8&useSSL=false
       driver-class-name: com.mysql.cj.jdbc.Driver
       username: root
-      password: abc4k321
+      password: 1234qwerasdf
       # 初始化连接池大小
       initialSize: 5
       # 最小连接数
