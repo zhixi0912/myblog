@@ -5,7 +5,11 @@ import viteConfig from './vite.config'
 
 export default mergeConfig(
   viteConfig,
-  defineConfig({
+  defineConfig(
+    optimizeDeps: {
+      exclude: ['cytoscape', 'mermaid'] 
+    },
+    {
     test: {
       environment: 'jsdom',
       exclude: [...configDefaults.exclude, 'e2e/*'],

@@ -41,7 +41,12 @@ export default defineConfig({
     css: {
         preprocessorOptions: {
             scss: {
-                additionalData: '@import \'@/assets/styles/abstracts/_variables.scss\';'
+                additionalData: `
+                    @use "sass:color";
+                    @use "@/assets/styles/abstracts/_variables.scss" as *;
+                `,
+                // 👇 关闭 Sass 弃用警告（关键！）
+                silenceDeprecations: ['import', 'color-functions', 'global-builtin', 'legacy-js-api'],
             },
             less: {
                 modifyVars: {
