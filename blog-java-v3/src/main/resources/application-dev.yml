@@ -2,7 +2,7 @@ server:
   port: 8080
 spring:
   application:
-    name: mijiu-app
+    name: blog-app
 
   datasource:
     #druid数据源配置
@@ -102,7 +102,7 @@ springdoc:
     - group: '蒾酒'
       paths-to-match: '/**'
       #生成文档所需的扫包路径，一般为启动类目录
-      packages-to-scan: com.mijiu
+      packages-to-scan: com.blog
 
 
 #knife4j配置
@@ -131,7 +131,7 @@ aliyun:
   #    access-key-id: LTAI5t7Kt1Ez3cge3safasf #密钥id
   #    access-key-secret: on45H8Wasfasfasfasasfsa #密钥secret
   #    endpoint: oss-cn-chengdu.aliyuncs.com #endpoint地域节点
-  #    bucket-name: mijiu-test   #存储桶名称
+  #    bucket-name: blog-test   #存储桶名称
 
   sms:
     access-key-id: LTAI5t7Kt1Ez3cge3aCAF9Ei

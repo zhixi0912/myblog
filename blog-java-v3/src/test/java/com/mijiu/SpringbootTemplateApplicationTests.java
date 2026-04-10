@@ -1,4 +1,4 @@
-package com.mijiu;
+package com.blog;
 
 import com.alibaba.druid.pool.DruidDataSource;
 import org.junit.jupiter.api.Test;

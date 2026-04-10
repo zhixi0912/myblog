@@ -1,4 +1,4 @@
-package com.mijiu.service;
+package com.blog.service;
 
 public class UserServiceTest {
 }

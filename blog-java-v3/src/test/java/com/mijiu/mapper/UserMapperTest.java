@@ -1,8 +1,9 @@
-package com.mijiu.mapper;
+package com.blog.mapper;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.mijiu.entity.User;
+import com.blog.entity.User;
+import com.blog.mapper.UserMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

@@ -1,5 +1,5 @@
 // This file is auto-generated, don't edit it. Thanks.
-package com.mijiu;
+package com.blog;
 
 import com.alibaba.fastjson.JSON;
 import com.aliyun.dysmsapi20170525.Client;

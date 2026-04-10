@@ -12,29 +12,29 @@
 ## 主流框架及组件
 #### - mybatis-plus（既保留mybatis完整功能又提供附加增强功能、sql执行拦截器、单表通用业务mapper、代码生成器、分页插件等）
 >- generator（代码生成器组件）提供示例代码以及注释，简单配置即可快速生成entity、mapper、service（serviceImpl)、controller层代码结构框架到对应目录下。
->- 整合教程：https://mijiu.blog.csdn.net/article/details/135734561
+>- 整合教程：https://blog.blog.csdn.net/article/details/135734561
 
 #### - alibaba druid（数据库连接池）
 >- 后台面板sql执行监控辅助定位慢sql
 ![输入图片说明](src/main/resources/static/57cc5431ccb6eae800ef8d250d059b3.png)
->- 整合教程：https://mijiu.blog.csdn.net/article/details/135738692
+>- 整合教程：https://blog.blog.csdn.net/article/details/135738692
 
 #### - spring mvc（开发Java Web应用程序的MVC框架，提供灵活的控制器和视图管理机制）
->- 基础拦截器链设计 相关文档：https://mijiu.blog.csdn.net/article/details/136143401
->- 跨域问题解决 相关文档：https://mijiu.blog.csdn.net/article/details/136334332 
->- 解决swagger接口文档访问被拦截器拦截问题 相关文档 https://mijiu.blog.csdn.net/article/details/140411208
+>- 基础拦截器链设计 相关文档：https://blog.blog.csdn.net/article/details/136143401
+>- 跨域问题解决 相关文档：https://blog.blog.csdn.net/article/details/136334332 
+>- 解决swagger接口文档访问被拦截器拦截问题 相关文档 https://blog.blog.csdn.net/article/details/140411208
 
 #### - spring validation(注解化参数校验)
 >- 提供接口参数校验示例
->- 使用教程：https://mijiu.blog.csdn.net/article/details/136180252
+>- 使用教程：https://blog.blog.csdn.net/article/details/136180252
 
 #### - spring aop（面向切面编程、抽取横切逻辑）
->- 提供aop实现统计接口的调用次数代码示例 相关文档：https://mijiu.blog.csdn.net/article/details/135855344
->- 提供aop实现防重复提交代码示例 相关文档：https://mijiu.blog.csdn.net/article/details/137483835
+>- 提供aop实现统计接口的调用次数代码示例 相关文档：https://blog.blog.csdn.net/article/details/135855344
+>- 提供aop实现防重复提交代码示例 相关文档：https://blog.blog.csdn.net/article/details/137483835
 #### - spring 事务(声明式事务、编程式事务)
 >- 提供声明式事务业务示例代码
 >- 提供编程式事务业务示例代码
->- 使用教程：https://mijiu.blog.csdn.net/article/details/135659962
+>- 使用教程：https://blog.blog.csdn.net/article/details/135659962
 
 
 
@@ -44,7 +44,7 @@
 #### - redis非关系型内存数据库
 >- 缓存热点数据高性能读写
 >- 中间件辅助实现业务功能(时间窗口接口限流、防重复提交)
->- 整合教程：https://mijiu.blog.csdn.net/article/details/136067550
+>- 整合教程：https://blog.blog.csdn.net/article/details/136067550
 #### - 阿里云OSS对象存储
 >- 静态资源托管
 >- 高性能、高并发、高可用、分散服务器带宽压力、高安全
@@ -81,7 +81,7 @@
 #### - knife4j(基于Swagger实现的Java文档库，提供了强大的接口文档生成和管理，支持在线调试和接口测试)
 >- 提供简单的控制器类添加文档注解示例
 ![输入图片说明](src/main/resources/static/10913a19cb50902dc16bfe38be958a1.png)
->- 整合教程：https://mijiu.blog.csdn.net/article/details/135761392
+>- 整合教程：https://blog.blog.csdn.net/article/details/135761392
 
 ## 起步业务功能
 #### - 用户账密、短信登录/注册
