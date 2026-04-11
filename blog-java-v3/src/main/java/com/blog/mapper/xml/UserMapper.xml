@@ -20,7 +20,7 @@
 
 <!--    根据账号密码查询用户-->
     <select id="selectUserByNameAndPassword" resultMap="BaseResultMap">
-        SELECT * FROM admin WHERE user_account = #{userAccount} AND password = #{password}
+        SELECT * FROM user WHERE user_account = #{userAccount} AND password = #{password}
     </select>
 </mapper>
 
