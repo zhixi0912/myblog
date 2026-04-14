@@ -33,25 +33,37 @@ public class User implements Serializable {
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
-    @ApiModelProperty("用户昵称")
-    @TableField("user_name")
-    private String userName;
+    @ApiModelProperty("用户名")
+    @TableField("username")
+    private String username;
 
     @ApiModelProperty("密码")
     @TableField("password")
     private String password;
 
-    @ApiModelProperty("账号")
-    @TableField("user_account")
-    private String userAccount;
-
-    @ApiModelProperty("用户角色：user / admin")
-    @TableField("user_role")
-    private String userRole;
+    @ApiModelProperty("昵称")
+    @TableField("nickname")
+    private String nickname;
 
     @ApiModelProperty("头像")
     @TableField("avatar")
     private String avatar;
+
+    @ApiModelProperty("手机号")
+    @TableField("phone")
+    private String phone;
+
+    @ApiModelProperty("邮箱")
+    @TableField("email")
+    private String email;
+
+    @ApiModelProperty("个人简介")
+    @TableField("intro")
+    private String intro;
+
+    @ApiModelProperty("管理员类型 1-超级管理员 2-普通管理员")
+    @TableField("admin_type")
+    private Integer adminType;
 
     @ApiModelProperty("创建时间")
     @TableField("create_time")
@@ -61,20 +73,15 @@ public class User implements Serializable {
     @TableField("update_time")
     private LocalDateTime updateTime;
 
-    @ApiModelProperty("逻辑删除：1删除/0存在")
-    @TableField("is_delete")
-    private Boolean isDelete;
-
-    @ApiModelProperty("性别")
-    @TableField("gender")
-    private Boolean gender;
-
-    @ApiModelProperty("状态：1正常0禁用")
+    @ApiModelProperty("状态：1-正常 0-禁用")
     @TableField("status")
-    private Boolean status;
+    private Integer status;
 
+    @ApiModelProperty("最后登录时间")
+    @TableField("last_login_time")
+    private LocalDateTime lastLoginTime;
 
-    @ApiModelProperty("手机号")
-    @TableField("phone")
-    private String phone;
+    @ApiModelProperty("最后登录IP")
+    @TableField("last_login_ip")
+    private String lastLoginIp;
 }

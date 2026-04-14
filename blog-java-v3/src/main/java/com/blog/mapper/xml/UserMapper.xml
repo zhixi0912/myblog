@@ -5,22 +5,27 @@
     <!-- 通用查询映射结果 -->
     <resultMap id="BaseResultMap" type="com.blog.entity.User">
         <id column="id" property="id" />
-        <result column="username" property="userName" />
+        <result column="username" property="username" />
         <result column="password" property="password" />
-        <result column="nickname" property="userAccount" />
-        <result column="user_role" property="userRole" />
+        <result column="nickname" property="nickname" />
         <result column="avatar" property="avatar" />
+        <result column="phone" property="phone" />
+        <result column="email" property="email" />
+        <result column="intro" property="intro" />
+        <result column="admin_type" property="adminType" />
         <result column="create_time" property="createTime" />
         <result column="update_time" property="updateTime" />
-        <result column="last_login_time" property="isDelete" />
-        <result column="last_login_ip" property="isDelete" />
-        <result column="gender" property="gender" />
-        <result column="status" property="gender" />
+        <result column="status" property="status" />
+        <result column="last_login_time" property="lastLoginTime" />
+        <result column="last_login_ip" property="lastLoginIp" />
     </resultMap>
 
 <!--    根据账号密码查询用户-->
     <select id="selectUserByNameAndPassword" resultMap="BaseResultMap">
-        SELECT * FROM admin WHERE user_account = #{userAccount} AND password = #{password}
+        SELECT id, username, password, nickname, avatar, phone, email, intro, admin_type, create_time, update_time, status, last_login_time, last_login_ip,
+        FROM admin
+        WHERE username = #{username}
+          AND password = #{password};
     </select>
 </mapper>
 
