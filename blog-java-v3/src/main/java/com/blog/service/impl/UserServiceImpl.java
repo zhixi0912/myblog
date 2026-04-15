@@ -59,10 +59,10 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         }
         // 判断用户是否存在
         User loginUser = new LambdaQueryChainWrapper<>(userMapper)
-                .select(User::getId, User::getUserAccount, User::getPassword,
-                        User::getUserName, User::getUserRole,
+                .select(User::getId, User::getNickname, User::getPassword,
+                        User::getUsername, User::getAdminType,
                         User::getAvatar, User::getStatus)
-                .eq(User::getUserAccount, userLoginDTO.getUserAccount())
+                .eq(User::getNickname, userLoginDTO.getUserAccount())
                 .one();
         if (loginUser == null) {
             throw new AccountNotFoundException(ResultEnum.USER_NOT_EXIST);
@@ -74,16 +74,16 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
             throw new PasswordErrorException(ResultEnum.USER_PASSWORD_ERROR);
         }
         // 判断用户状态是否正常
-        if (!loginUser.getStatus()) {
+        if (loginUser.getStatus() == 0) {
             throw new AccountForbiddenException(ResultEnum.USER_ACCOUNT_FORBIDDEN);
         }
         // 生成token
         String token = jwtUtils.generateToken(Map.of("userId", loginUser.getId(),
-                        "userRole", loginUser.getUserRole()),
+                        "userRole", loginUser.getAdminType()),
                 "user");
         //构建响应对象
         return UserLoginVO.builder()
-                .userName(loginUser.getUserName())
+                .userName(loginUser.getUsername())
                 .avatar(loginUser.getAvatar())
                 .token(token)
                 .build();
@@ -114,22 +114,22 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
             throw new CaptchaErrorException(ResultEnum.AUTH_CODE_ERROR);
         }
         //判断用户是否被禁用
-        if (!loginUser.getStatus()) {
+        if (loginUser.getStatus() == 0) {
             throw new AccountForbiddenException(ResultEnum.USER_ACCOUNT_FORBIDDEN);
         }
         log.info("手机号 {} 用户登录成功", userSmsLoginDTO.getPhone());
 
         return UserLoginVO.builder()
                 .token(jwtUtils.generateToken(Map.of("userId", loginUser.getId()), "user"))
-                .userName(loginUser.getUserName())
+                .userName(loginUser.getUsername())
                 .build();
     }
 
     private User register(String phone) {
         User user = new User();
         user.setPhone(phone);
-        user.setUserName(phone);
-        user.setStatus(true);
+        user.getUsername();
+        user.setStatus(1);
         if (userMapper.insert(user) < 1) {
             log.error("手机号 {} 用户注册失败！", phone);
             throw new AccountRegisterFailException(ResultEnum.USER_REGISTER_FAIL);
