@@ -1,7 +1,5 @@
 package com.blog.mapper;
 
-import com.blog.entity.AdminWechat;
-
 /**
 * @author jiangchuan
 * @description 针对表【admin_wechat(管理员微信关联表)】的数据库操作Mapper

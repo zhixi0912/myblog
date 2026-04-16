@@ -72,6 +72,8 @@ public class LoginController {
             groups.add(LoginDTO.PasswordLogin.class);
         } else if ("wechat".equals(dto.getType())) {
             groups.add(LoginDTO.WechatLogin.class);
+        } else if ("sms".equals(dto.getType())) { // 预留短信登录
+            groups.add(LoginDTO.SmsLogin.class);
         }
 
         ValidatorFactory factory = Validation.buildDefaultValidatorFactory();

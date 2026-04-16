@@ -7,16 +7,17 @@
     <resultMap id="BaseResultMap" type="com.blog.entity.AdminWechat">
             <id property="id" column="id" />
             <result property="adminId" column="admin_id" />
+            <result property="userId" column="user_id" />
             <result property="openid" column="openid" />
             <result property="unionid" column="unionid" />
-            <result property="bindTime" column="bind_time" />
+            <result property="nickname" column="nickname" />
+            <result property="avatar" column="avatar" />
             <result property="createTime" column="create_time" />
-            <result property="updateTime" column="update_time" />
     </resultMap>
 
     <sql id="Base_Column_List">
-        id,admin_id,openid,unionid,bind_time,create_time,
-        update_time
+        id,admin_id,user_id,openid,unionid,nickname,
+        avatar,create_time
     </sql>
 
     <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
@@ -32,30 +33,32 @@
     </delete>
     <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.blog.entity.AdminWechat" useGeneratedKeys="true">
         insert into admin_wechat
-        ( id,admin_id,openid,unionid,bind_time,create_time,
-        update_time)
-        values (#{id},#{adminId},#{openid},#{unionid},#{bindTime},#{createTime},
-        #{updateTime})
+        ( id,admin_id,user_id,openid,unionid,nickname,
+        avatar,create_time)
+        values (#{id},#{adminId},#{userId},#{openid},#{unionid},#{nickname},
+        #{avatar},#{createTime})
     </insert>
     <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.blog.entity.AdminWechat" useGeneratedKeys="true">
         insert into admin_wechat
         <trim prefix="(" suffix=")" suffixOverrides=",">
                 <if test="id != null">id,</if>
                 <if test="adminId != null">admin_id,</if>
+                <if test="userId != null">user_id,</if>
                 <if test="openid != null">openid,</if>
                 <if test="unionid != null">unionid,</if>
-                <if test="bindTime != null">bind_time,</if>
+                <if test="nickname != null">nickname,</if>
+                <if test="avatar != null">avatar,</if>
                 <if test="createTime != null">create_time,</if>
-                <if test="updateTime != null">update_time,</if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
                 <if test="id != null">#{id},</if>
                 <if test="adminId != null">#{adminId},</if>
+                <if test="userId != null">#{userId},</if>
                 <if test="openid != null">#{openid},</if>
                 <if test="unionid != null">#{unionid},</if>
-                <if test="bindTime != null">#{bindTime},</if>
+                <if test="nickname != null">#{nickname},</if>
+                <if test="avatar != null">#{avatar},</if>
                 <if test="createTime != null">#{createTime},</if>
-                <if test="updateTime != null">#{updateTime},</if>
         </trim>
     </insert>
     <update id="updateByPrimaryKeySelective" parameterType="com.blog.entity.AdminWechat">
@@ -64,20 +67,23 @@
                 <if test="adminId != null">
                     admin_id = #{adminId},
                 </if>
+                <if test="userId != null">
+                    user_id = #{userId},
+                </if>
                 <if test="openid != null">
                     openid = #{openid},
                 </if>
                 <if test="unionid != null">
                     unionid = #{unionid},
                 </if>
-                <if test="bindTime != null">
-                    bind_time = #{bindTime},
+                <if test="nickname != null">
+                    nickname = #{nickname},
+                </if>
+                <if test="avatar != null">
+                    avatar = #{avatar},
                 </if>
                 <if test="createTime != null">
                     create_time = #{createTime},
-                </if>
-                <if test="updateTime != null">
-                    update_time = #{updateTime},
                 </if>
         </set>
         where   id = #{id} 
@@ -86,11 +92,12 @@
         update admin_wechat
         set 
             admin_id =  #{adminId},
+            user_id =  #{userId},
             openid =  #{openid},
             unionid =  #{unionid},
-            bind_time =  #{bindTime},
-            create_time =  #{createTime},
-            update_time =  #{updateTime}
+            nickname =  #{nickname},
+            avatar =  #{avatar},
+            create_time =  #{createTime}
         where   id = #{id} 
     </update>
 </mapper>

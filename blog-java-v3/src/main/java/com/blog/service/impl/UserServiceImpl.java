@@ -1,14 +1,18 @@
 package com.blog.service.impl;
 
+import cn.hutool.json.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapper;
 import com.blog.commom.enumerate.ResultEnum;
 import com.blog.commom.exception.*;
 import com.blog.commom.model.dto.LoginDTO;
 import com.blog.commom.model.dto.UserSmsLoginDTO;
+import com.blog.commom.model.vo.AdminLoginVO;
 import com.blog.commom.model.vo.UserLoginVO;
 import com.blog.commom.result.Result;
 import com.blog.commom.util.JwtUtils;
+import com.blog.commom.util.WechatLoginUtil;
+import com.blog.entity.Admin;
 import com.blog.entity.AdminWechat;
 import com.blog.entity.User;
 import com.blog.mapper.AdminWechatMapper;
@@ -22,7 +26,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
-import org.springframework.util.DigestUtils;
 
 
 import java.util.Map;
@@ -48,6 +51,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     private AdministratorMapper administratorMapper;
     private final JwtUtils jwtUtils;
     private final StringRedisTemplate stringRedisTemplate;
+    @Autowired
+    private WechatLoginUtil wechatLoginUtil;
 
     // 构造方法补充参数
     public UserServiceImpl(UserMapper userMapper,
@@ -116,35 +121,106 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     @Override
     public Result loginByWechat(LoginDTO dto) {
-        // 1. 通过 code 获取 openid（你自己实现微信工具类）
-        String openid = getOpenid(dto.getWxCode());
+        // 1. 校验微信code
+        if (StringUtils.isEmpty(dto.getWxCode())) {
+            return Result.error("微信授权code不能为空");
+        }
 
-        // 2. 先看是否是 管理员
+        // 2. 调用微信接口获取openid
+        JSONObject wechatUserInfo = wechatLoginUtil.getWechatUserInfo(dto.getWxCode());
+        String openid = wechatUserInfo.getStr("openid");
+        String unionid = wechatUserInfo.getStr("unionid");
+
+        // 3. 先查是否是管理员绑定的微信
         LambdaQueryWrapper<AdminWechat> awQw = new LambdaQueryWrapper<>();
         awQw.eq(AdminWechat::getOpenid, openid);
         AdminWechat adminWechat = adminWechatMapper.selectOne(awQw);
 
         if (adminWechat != null) {
-            // 管理员登录
-            return Result.success(administratorMapper.selectById(adminWechat.getAdminId()));
+            // 3.1 管理员微信登录：查询管理员信息 + 生成Token
+            Admin admin = administratorMapper.selectById(adminWechat.getAdminId());
+            if (admin == null || admin.getStatus() == 0) {
+                return Result.error("管理员账号不存在或已禁用");
+            }
+            // 生成管理员Token（和账密登录逻辑一致）
+            String token = jwtUtils.generateToken(Map.of("adminId", admin.getId()), "admin");
+            // 封装返回VO（过滤敏感字段）
+            AdminLoginVO vo = AdminLoginVO.builder()
+                    .token(token)
+                    .id(admin.getId())
+                    .username(admin.getUsername())
+                    .nickname(admin.getNickname())
+                    .avatar(admin.getAvatar())
+                    .adminType(admin.getAdminType())
+                    .status(admin.getStatus())
+                    .createTime(admin.getCreateTime())
+                    .build();
+            return Result.success(vo);
         }
 
-        // 3. 普通用户
+        // 4. 普通访客微信登录：先查是否已绑定
         LambdaQueryWrapper<User> userQw = new LambdaQueryWrapper<>();
         userQw.eq(User::getOpenid, openid);
         User user = userMapper.selectOne(userQw);
 
         if (user != null) {
-            return Result.success(user);
+            // 4.1 访客已绑定：生成Token返回
+            if (user.getStatus() == 0) {
+                return Result.error("访客账号已禁用");
+            }
+            String token = jwtUtils.generateToken(Map.of("userId", user.getId()), "user");
+            UserLoginVO vo = UserLoginVO.builder()
+                    .token(token)
+                    .userName(user.getNickname())
+                    .build();
+            return Result.success(vo);
         }
 
-        // 4. 自动注册
+        // 5. 访客未绑定：自动注册 + 绑定微信
         User newUser = new User();
         newUser.setOpenid(openid);
-        newUser.setStatus(1);
-        userMapper.insert(newUser);
+        newUser.setNickname("微信用户_" + openid.substring(0, 8)); // 默认昵称
+        newUser.setAvatar(wechatUserInfo.getStr("avatarUrl")); // 微信头像（小程序返回）
+        newUser.setStatus(1); // 启用状态
+        if (userMapper.insert(newUser) < 1) {
+            log.error("微信用户注册失败，openid：{}", openid);
+            return Result.error("微信登录失败：注册账号失败");
+        }
 
-        return Result.success(newUser);
+        // 5.1 绑定微信（可选，也可只存在user表的openid字段）
+        AdminWechat newAdminWechat = new AdminWechat();
+        newAdminWechat.setUserId(newUser.getId());
+        newAdminWechat.setOpenid(openid);
+        newAdminWechat.setUnionid(unionid);
+        adminWechatMapper.insert(newAdminWechat);
+
+        // 5.2 生成Token返回
+        String token = jwtUtils.generateToken(Map.of("userId", newUser.getId()), "user");
+        UserLoginVO vo = UserLoginVO.builder()
+                .token(token)
+                .userName(newUser.getNickname())
+                .build();
+        log.info("微信用户注册并登录成功，openid：{}", openid);
+        return Result.success(vo);
+    }
+
+    // 新增：管理员绑定微信接口（后台管理用，按需实现）
+    public Result bindWechat(Long adminId, String wxCode) {
+        JSONObject wechatUserInfo = wechatLoginUtil.getWechatUserInfo(wxCode);
+        String openid = wechatUserInfo.getStr("openid");
+        // 检查openid是否已绑定
+        LambdaQueryWrapper<AdminWechat> qw = new LambdaQueryWrapper<>();
+        qw.eq(AdminWechat::getOpenid, openid);
+        if (adminWechatMapper.selectCount(qw) > 0) {
+            return Result.error("该微信已绑定其他账号");
+        }
+        // 绑定管理员
+        AdminWechat adminWechat = new AdminWechat();
+        adminWechat.setAdminId(adminId);
+        adminWechat.setOpenid(openid);
+        adminWechat.setUnionid(wechatUserInfo.getStr("unionid"));
+        adminWechatMapper.insert(adminWechat);
+        return Result.success("微信绑定成功");
     }
 
     private String getOpenid(String code) {
