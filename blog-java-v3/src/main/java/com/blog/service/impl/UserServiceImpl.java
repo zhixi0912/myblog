@@ -1,14 +1,18 @@
 package com.blog.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapper;
 import com.blog.commom.enumerate.ResultEnum;
 import com.blog.commom.exception.*;
-import com.blog.commom.exception.*;
-import com.blog.commom.model.dto.UserLoginDTO;
+import com.blog.commom.model.dto.LoginDTO;
 import com.blog.commom.model.dto.UserSmsLoginDTO;
 import com.blog.commom.model.vo.UserLoginVO;
+import com.blog.commom.result.Result;
 import com.blog.commom.util.JwtUtils;
+import com.blog.entity.AdminWechat;
 import com.blog.entity.User;
+import com.blog.mapper.AdminWechatMapper;
+import com.blog.mapper.AdministratorMapper;
 import com.blog.mapper.UserMapper;
 import com.blog.service.UserService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -36,6 +40,8 @@ import java.util.Objects;
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
 
     private final UserMapper userMapper;
+    private AdminWechatMapper adminWechatMapper;
+    private AdministratorMapper administratorMapper;
     private final JwtUtils jwtUtils;
     private final StringRedisTemplate stringRedisTemplate;
 
@@ -45,49 +51,6 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         this.stringRedisTemplate = stringRedisTemplate;
     }
 
-    @Override
-    public UserLoginVO login(UserLoginDTO userLoginDTO) {
-        // 获取验证码id
-        String captchaId = userLoginDTO.getCaptchaId();
-        // 获取用户提交验证码
-        String userCaptcha = userLoginDTO.getCaptcha();
-        // 获取缓存验证码
-        String cacheCaptcha = stringRedisTemplate.opsForValue().get("login:captcha:" + captchaId);
-        // 比较验证码是否正确
-        if (cacheCaptcha == null || !cacheCaptcha.equalsIgnoreCase(userCaptcha)) {
-            throw new CaptchaErrorException(ResultEnum.USER_CAPTCHA_ERROR);
-        }
-        // 判断用户是否存在
-        User loginUser = new LambdaQueryChainWrapper<>(userMapper)
-                .select(User::getId, User::getNickname, User::getPassword,
-                        User::getUsername, User::getAdminType,
-                        User::getAvatar, User::getStatus)
-                .eq(User::getNickname, userLoginDTO.getUserAccount())
-                .one();
-        if (loginUser == null) {
-            throw new AccountNotFoundException(ResultEnum.USER_NOT_EXIST);
-        }
-        log.info("loginUser: {}", loginUser);
-        // 判断密码是否正确
-        String md5Password = DigestUtils.md5DigestAsHex(userLoginDTO.getPassword().getBytes());
-        if (!md5Password.equals(loginUser.getPassword())) {
-            throw new PasswordErrorException(ResultEnum.USER_PASSWORD_ERROR);
-        }
-        // 判断用户状态是否正常
-        if (loginUser.getStatus() == 0) {
-            throw new AccountForbiddenException(ResultEnum.USER_ACCOUNT_FORBIDDEN);
-        }
-        // 生成token
-        String token = jwtUtils.generateToken(Map.of("userId", loginUser.getId(),
-                        "userRole", loginUser.getAdminType()),
-                "user");
-        //构建响应对象
-        return UserLoginVO.builder()
-                .userName(loginUser.getUsername())
-                .avatar(loginUser.getAvatar())
-                .token(token)
-                .build();
-    }
 
     @Override
     public UserLoginVO smsLogin(UserSmsLoginDTO userSmsLoginDTO) {
@@ -121,14 +84,16 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
         return UserLoginVO.builder()
                 .token(jwtUtils.generateToken(Map.of("userId", loginUser.getId()), "user"))
-                .userName(loginUser.getUsername())
+                .userName(loginUser.getNickname())
                 .build();
     }
+
+
 
     private User register(String phone) {
         User user = new User();
         user.setPhone(phone);
-        user.getUsername();
+        user.getNickname();
         user.setStatus(1);
         if (userMapper.insert(user) < 1) {
             log.error("手机号 {} 用户注册失败！", phone);
@@ -137,4 +102,43 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         log.info("手机号 {} 用户注册成功", phone);
         return user;
     }
+
+    @Override
+    public Result loginByWechat(LoginDTO dto) {
+        // 1. 通过 code 获取 openid（你自己实现微信工具类）
+        String openid = getOpenid(dto.getWxCode());
+
+        // 2. 先看是否是 管理员
+        LambdaQueryWrapper<AdminWechat> awQw = new LambdaQueryWrapper<>();
+        awQw.eq(AdminWechat::getOpenid, openid);
+        AdminWechat adminWechat = adminWechatMapper.selectOne(awQw);
+
+        if (adminWechat != null) {
+            // 管理员登录
+            return Result.success(administratorMapper.selectById(adminWechat.getAdminId()));
+        }
+
+        // 3. 普通用户
+        LambdaQueryWrapper<User> userQw = new LambdaQueryWrapper<>();
+        userQw.eq(User::getOpenid, openid);
+        User user = userMapper.selectOne(userQw);
+
+        if (user != null) {
+            return Result.success(user);
+        }
+
+        // 4. 自动注册
+        User newUser = new User();
+        newUser.setOpenid(openid);
+        newUser.setStatus(1);
+        userMapper.insert(newUser);
+
+        return Result.success(newUser);
+    }
+
+    private String getOpenid(String code) {
+        // 替换成真实微信获取 openid 逻辑
+        return "wx_openid_" + code;
+    }
+
 }

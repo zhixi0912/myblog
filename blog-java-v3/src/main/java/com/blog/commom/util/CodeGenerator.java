@@ -17,9 +17,9 @@ public class CodeGenerator {
 
     public static void getCode() {
         //TODO 修改为自己的数据库信息
-        String url = "jdbc:mysql://localhost:3306/build?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai";
+        String url = "jdbc:mysql://localhost:3306/blog_system?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai";
         String username = "root";
-        String password = "abc4k321";
+        String password = "1234qwerasdf";
         //TODO 修改为自己的表名
         List<String> tables = List.of("function_system");//需要生成对应代码的表名的集合
 

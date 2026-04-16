@@ -3,7 +3,7 @@
 <mapper namespace="com.blog.mapper.AdministratorMapper">
 
     <!-- 通用查询映射结果 -->
-    <resultMap id="BaseResultMap" type="com.blog.entity.Administrator">
+    <resultMap id="BaseResultMap" type="com.blog.entity.Admin">
         <id column="id" property="id" />
         <result column="admin_account" property="adminAccount" />
         <result column="admin_password" property="adminPassword" />

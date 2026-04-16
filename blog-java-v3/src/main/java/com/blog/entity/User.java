@@ -26,20 +26,16 @@ import lombok.Data;
 @ApiModel(value = "User对象", description = "用户表")
 public class User implements Serializable {
 
-    @Serial
+//    @Serial
     private static final long serialVersionUID = 1L;
 
     @ApiModelProperty("主键")
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
-    @ApiModelProperty("用户名")
-    @TableField("username")
-    private String username;
-
-    @ApiModelProperty("密码")
-    @TableField("password")
-    private String password;
+    @ApiModelProperty("微信openid(唯一)")
+    @TableField("openid")
+    private String openid;
 
     @ApiModelProperty("昵称")
     @TableField("nickname")
@@ -48,6 +44,10 @@ public class User implements Serializable {
     @ApiModelProperty("头像")
     @TableField("avatar")
     private String avatar;
+
+    @ApiModelProperty("性别 0-未知 1-男 2-女")
+    @TableField("gender")
+    private Integer gender;
 
     @ApiModelProperty("手机号")
     @TableField("phone")
@@ -60,10 +60,6 @@ public class User implements Serializable {
     @ApiModelProperty("个人简介")
     @TableField("intro")
     private String intro;
-
-    @ApiModelProperty("管理员类型 1-超级管理员 2-普通管理员")
-    @TableField("admin_type")
-    private Integer adminType;
 
     @ApiModelProperty("创建时间")
     @TableField("create_time")

@@ -1,11 +1,7 @@
 package com.blog.controller;
 
-import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * <p>
@@ -20,5 +16,9 @@ import org.springframework.web.bind.annotation.RestController;
 @CrossOrigin( origins="*")
 @Tag(name = "管理员表", description = "管理员表接口")
 public class AdministratorController {
-
+//    @Operation(summary = "管理员登录")
+//    @PostMapping("/login")
+//    public Administrator getAdministrator(Administrator administrator){
+//        return administrator;
+//    }
 }

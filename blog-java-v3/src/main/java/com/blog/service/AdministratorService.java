@@ -1,6 +1,8 @@
 package com.blog.service;
 
-import com.blog.entity.Administrator;
+import com.blog.commom.model.dto.LoginDTO;
+import com.blog.commom.result.Result;
+import com.blog.entity.Admin;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 /**
@@ -11,6 +13,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
  * @author 知兮
  * @since 2024-03-07
  */
-public interface AdministratorService extends IService<Administrator> {
+public interface AdministratorService extends IService<Admin> {
 
+    Result login(LoginDTO dto);
 }

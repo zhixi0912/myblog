@@ -1,8 +1,9 @@
 package com.blog.service;
 
-import com.blog.commom.model.dto.UserLoginDTO;
+import com.blog.commom.model.dto.LoginDTO;
 import com.blog.commom.model.dto.UserSmsLoginDTO;
 import com.blog.commom.model.vo.UserLoginVO;
+import com.blog.commom.result.Result;
 import com.blog.entity.User;
 import com.baomidou.mybatisplus.extension.service.IService;
 
@@ -19,17 +20,11 @@ public interface UserService extends IService<User> {
 
     /**
      *
-     * @param userLoginDTO 用户登录表单
-     * @return 用户信息返回
-     */
-     UserLoginVO login(UserLoginDTO userLoginDTO);
-
-    /**
-     *
      * @param userSmsLoginDTO 用户手机号登录表单
      * @return 用户信息返回
      */
      UserLoginVO smsLogin(UserSmsLoginDTO userSmsLoginDTO);
 
 
+    Result loginByWechat(LoginDTO dto);
 }

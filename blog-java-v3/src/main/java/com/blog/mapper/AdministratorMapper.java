@@ -1,6 +1,6 @@
 package com.blog.mapper;
 
-import com.blog.entity.Administrator;
+import com.blog.entity.Admin;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
@@ -11,6 +11,6 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  * @author 知兮
  * @since 2024-03-07
  */
-public interface AdministratorMapper extends BaseMapper<Administrator> {
+public interface AdministratorMapper extends BaseMapper<Admin> {
 
 }
