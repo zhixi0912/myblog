@@ -14,6 +14,7 @@ import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -36,7 +37,7 @@ import java.util.Set;
 @Tag(name = "用户模块")
 public class LoginController {
     private final UserService userService;
-
+    @Autowired
     private AdministratorService administratorService;
 
     public LoginController(UserService userService) {

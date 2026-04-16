@@ -8,6 +8,7 @@ import com.blog.entity.Admin;
 import com.blog.mapper.AdministratorMapper;
 import com.blog.service.AdministratorService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 /**
@@ -21,7 +22,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class AdministratorServiceImpl extends ServiceImpl<AdministratorMapper, Admin> implements AdministratorService {
 
+    @Autowired
     private AdministratorMapper administratorMapper;
+
     @Override
     public Result    login(LoginDTO dto) {
         LambdaQueryWrapper<Admin> wrapper = new LambdaQueryWrapper<>();
