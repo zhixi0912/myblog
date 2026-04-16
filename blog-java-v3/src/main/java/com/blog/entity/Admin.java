@@ -23,7 +23,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-@TableName("administrator")
+@TableName("admin")
 @ApiModel(value = "Administrator对象", description = "管理员表")
 public class Admin implements Serializable {
 
