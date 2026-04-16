@@ -17,14 +17,14 @@ public class Knife4jConfig {
     public OpenAPI springShopOpenApi() {
         return new OpenAPI()
                 // 接口文档标题
-                .info(new Info().title("知兮的demo")
+                .info(new Info().title("知兮的blog api")
                         // 接口文档简介
                         .description("这是基于Knife4j OpenApi3的测试接口文档")
                         // 接口文档版本
                         .version("1.0版本")
                         // 开发者联系方式
                         .contact(new Contact().name("知兮")
-                                .email("000000000@qq.com")));
+                                .email("985840977@qq.com")));
 
     }
 

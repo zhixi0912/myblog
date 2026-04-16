@@ -5,22 +5,27 @@ import com.blog.commom.model.dto.LoginDTO;
 import com.blog.commom.model.dto.UserSmsLoginDTO;
 import com.blog.commom.model.vo.UserLoginVO;
 import com.blog.commom.result.Result;
+import com.blog.commom.util.JwtUtils;
 import com.blog.service.AdministratorService;
 import com.blog.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
 
 /**
@@ -37,8 +42,15 @@ import java.util.Set;
 @Tag(name = "用户模块")
 public class LoginController {
     private final UserService userService;
+
     @Autowired
     private AdministratorService administratorService;
+
+    @Autowired
+    private StringRedisTemplate stringRedisTemplate;
+
+    @Autowired
+    private JwtUtils jwtUtils;
 
     public LoginController(UserService userService) {
         this.userService = userService;
@@ -88,4 +100,43 @@ public class LoginController {
         return userService.smsLogin(userSmsLoginDTO);
     }
 
+    @GetMapping("/logout")
+    @Operation(summary = "退出登录")
+    public Result logout(HttpServletRequest request) {
+        // 1. 从请求头获取Token
+        String authorization = request.getHeader("Authorization");
+        if (authorization == null || !authorization.startsWith("Bearer ")) {
+            return Result.error("Token不存在，无需退出");
+        }
+        String token = authorization.substring("Bearer ".length());
+
+        // 2. 校验Token有效性（无效Token直接返回成功）
+        if (!jwtUtils.validateToken(token)) {
+            return Result.success("退出成功");
+        }
+
+        // 3. 解析Token获取用户类型（admin/普通用户）
+        String subject = jwtUtils.getSubjectFromToken(token);
+        String userIdKey = "adminId"; // 管理员Token存储的是adminId
+        if ("user".equals(subject)) {
+            userIdKey = "userId"; // 普通用户Token存储的是userId
+        }
+
+        // 4. 解析Token中的用户ID（用于构建Redis黑名单Key）
+        Long userId = jwtUtils.parseToken(token).get(userIdKey, Long.class);
+        if (Objects.isNull(userId)) {
+            return Result.error("Token解析失败");
+        }
+
+        // 5. 核心：将Token加入Redis黑名单（有效期和Token剩余过期时间一致）
+        long expireTime = jwtUtils.parseToken(token).getExpiration().getTime() - System.currentTimeMillis();
+        String blacklistKey = "token:blacklist:" + token;
+        stringRedisTemplate.opsForValue().set(blacklistKey, "1", expireTime, TimeUnit.MILLISECONDS);
+
+        // 6. 可选：清理用户登录状态缓存（如果有）
+        String loginStatusKey = "login:status:" + subject + ":" + userId;
+        stringRedisTemplate.delete(loginStatusKey);
+
+        return Result.success("退出登录成功");
+    }
 }

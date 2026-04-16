@@ -103,4 +103,17 @@ public class JwtUtils {
         }
     }
 
+    /**
+     * 获取Token剩余过期时间（毫秒）
+     */
+    public long getTokenRemainingTime(String token) {
+        try {
+            Claims claims = parseToken(token);
+            Date expirationDate = claims.getExpiration();
+            return expirationDate.getTime() - System.currentTimeMillis();
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
 }
