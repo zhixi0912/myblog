@@ -1,3 +1,7 @@
 spring:
   profiles:
     active: dev # 设置为开发环境S
+
+jwt:
+  secret: blog-pro-jwt-secret-20260416  # 自定义密钥（建议生产环境用更复杂的）
+  expiration: 7200000                   # Token过期时间：2小时（毫秒）

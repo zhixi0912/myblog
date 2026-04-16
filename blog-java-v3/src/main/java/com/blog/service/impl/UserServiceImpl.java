@@ -18,6 +18,7 @@ import com.blog.service.UserService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
@@ -40,15 +41,25 @@ import java.util.Objects;
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
 
     private final UserMapper userMapper;
+    // 补充注入（否则微信登录会空指针）
+    @Autowired
     private AdminWechatMapper adminWechatMapper;
+    @Autowired
     private AdministratorMapper administratorMapper;
     private final JwtUtils jwtUtils;
     private final StringRedisTemplate stringRedisTemplate;
 
-    public UserServiceImpl(UserMapper userMapper, JwtUtils jwtUtils, StringRedisTemplate stringRedisTemplate) {
+    // 构造方法补充参数
+    public UserServiceImpl(UserMapper userMapper,
+                           JwtUtils jwtUtils,
+                           StringRedisTemplate stringRedisTemplate,
+                           AdminWechatMapper adminWechatMapper,
+                           AdministratorMapper administratorMapper) {
         this.userMapper = userMapper;
         this.jwtUtils = jwtUtils;
         this.stringRedisTemplate = stringRedisTemplate;
+        this.adminWechatMapper = adminWechatMapper;
+        this.administratorMapper = administratorMapper;
     }
 
 

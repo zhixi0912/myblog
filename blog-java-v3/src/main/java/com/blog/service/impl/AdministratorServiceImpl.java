@@ -2,7 +2,9 @@ package com.blog.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.blog.commom.model.dto.LoginDTO;
+import com.blog.commom.model.vo.AdminLoginVO;
 import com.blog.commom.result.Result;
+import com.blog.commom.util.JwtUtils;
 import com.blog.commom.util.PasswordUtil;
 import com.blog.entity.Admin;
 import com.blog.mapper.AdministratorMapper;
@@ -10,6 +12,8 @@ import com.blog.service.AdministratorService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.Map;
 
 /**
  * <p>
@@ -25,6 +29,10 @@ public class AdministratorServiceImpl extends ServiceImpl<AdministratorMapper, A
     @Autowired
     private AdministratorMapper administratorMapper;
 
+    // 注入你已有的JwtUtils工具类
+    @Autowired
+    private JwtUtils jwtUtils;
+
     @Override
     public Result login(LoginDTO dto) {
         LambdaQueryWrapper<Admin> wrapper = new LambdaQueryWrapper<>();
@@ -35,7 +43,7 @@ public class AdministratorServiceImpl extends ServiceImpl<AdministratorMapper, A
             return Result.error("账号不存在");
         }
 
-        // 密码匹配
+        // 密码匹配（使用你已有的PasswordUtil）
         if (!PasswordUtil.matches(dto.getPassword(), admin.getPassword())) {
             return Result.error("密码错误");
         }
@@ -44,13 +52,30 @@ public class AdministratorServiceImpl extends ServiceImpl<AdministratorMapper, A
             return Result.error("账号已禁用");
         }
 
-        // 这里返回 token + 用户信息
-        return Result.success(admin);
+        // ============ 核心：生成JWT Token ============
+        // 1. 构建Token负载（存储管理员ID，和短信登录逻辑一致）
+        Map<String, Object> claims = Map.of("adminId", admin.getId());
+        // 2. 生成Token（主题设为"admin"区分管理员/普通用户）
+        String token = jwtUtils.generateToken(claims, "admin");
+
+        // 3. 构建返回VO（过滤password，只返回必要信息+Token）
+        AdminLoginVO loginVO = AdminLoginVO.builder()
+                .token(token)
+                .id(admin.getId())
+                .username(admin.getUsername())
+                .nickname(admin.getNickname())
+                .avatar(admin.getAvatar())
+                .adminType(admin.getAdminType())
+                .status(admin.getStatus())
+                .createTime(admin.getCreateTime())
+                .build();
+
+        // 返回VO（不再直接返回Admin实体，避免敏感字段）
+        return Result.success(loginVO);
     }
 
-    // 新增管理员时加密密码
+    // 新增管理员时加密密码（保留原有逻辑）
     public Result<String> addAdmin(Admin admin) {
-        // ✅ 加密明文密码
         String encodedPwd = PasswordUtil.encode(admin.getPassword());
         admin.setPassword(encodedPwd);
         administratorMapper.insert(admin);
