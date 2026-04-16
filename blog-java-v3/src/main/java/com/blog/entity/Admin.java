@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
@@ -39,6 +40,7 @@ public class Admin implements Serializable {
 
     @ApiModelProperty("密码")
     @TableField("password")
+    @JsonIgnore
     private String password;
 
     @ApiModelProperty("昵称")
