@@ -1,6 +1,7 @@
 package com.blog.controller;
 
 import com.blog.commom.model.vo.CaptchaVO;
+import com.blog.commom.result.Result;
 import com.blog.service.CaptchaService;
 import io.swagger.v3.oas.annotations.Operation;
 
@@ -24,9 +25,8 @@ public class CaptchaController {
     }
     @GetMapping("/graph-captcha")
     @Operation(summary = "获取图形验证码")
-    public CaptchaVO getCaptcha(String captchaId) {
-        return captchaService.getCaptcha(captchaId);
-
+    public Result<CaptchaVO> getCaptcha() {
+        return Result.success(captchaService.getCaptcha());
     }
 
     @GetMapping("/sms-captcha/{phone}")

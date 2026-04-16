@@ -34,7 +34,7 @@ public class WebConfig implements WebMvcConfigurer {
     private InterceptorRegistration configureInterceptorPublicExcludePathPatterns(InterceptorRegistry registry, HandlerInterceptor interceptor) {
         return registry.addInterceptor(interceptor)
                 // 排除特定业务接口
-                .excludePathPatterns("/captcha/**", "/test/**", "/", "/user/login/**","/function-system/**")
+                .excludePathPatterns("/captcha/**", "/test/**", "/", "/system/login/**","/function-system/**")
                 //排除静态资源
                 .excludePathPatterns("*.html", "/images/**")
                 //排除swagger相关

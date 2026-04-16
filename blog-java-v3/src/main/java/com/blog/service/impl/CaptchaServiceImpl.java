@@ -35,18 +35,25 @@ public class CaptchaServiceImpl implements CaptchaService {
 
 
     @Override
-    public CaptchaVO getCaptcha(String captchaId) {
+    public CaptchaVO getCaptcha() {
+        // 1. 生成图形验证码
         CircleCaptcha circleCaptcha = CaptchaUtil.createCircleCaptcha(130, 48, 4, 10);
-        // 获取验证码的文本
         String captchaText = circleCaptcha.getCode();
-        log.info("captchaText: {}", captchaText);
-        // 获取验证码图片的Base64编码
         String captchaImageBase64Data = circleCaptcha.getImageBase64Data();
-        //如果没有传入captchaId，则生成一个随机字符串作为captchaId
-        captchaId = Optional.ofNullable(captchaId).orElseGet(()-> UUID.randomUUID().toString());
-        // 保存验证码文本到Redis中，有效期30秒
-        stringRedisTemplate.opsForValue().set("login:captcha:" + captchaId, captchaText, 300, TimeUnit.SECONDS);
 
+        // 2. 生成唯一 captchaId（前端不需要传，后端自动生成）
+        String captchaId = UUID.randomUUID().toString();
+
+        log.info("【图形验证码生成成功】captchaId: {}，验证码内容: {}", captchaId, captchaText);
+        // 3. 存入Redis，有效期30秒
+        stringRedisTemplate.opsForValue().set(
+                "login:captcha:" + captchaId,
+                captchaText,
+                300,
+                TimeUnit.SECONDS
+        );
+
+        // 4. 返回给前端（一定带 captchaId）
         return CaptchaVO.builder()
                 .captchaId(captchaId)
                 .captchaImage(captchaImageBase64Data)

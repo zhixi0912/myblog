@@ -9,10 +9,9 @@ import com.blog.commom.model.vo.CaptchaVO;
 public interface CaptchaService {
     /**
      *  生成图形验证码
-     * @param captchaId 验证码id
      * @return 验证码视图对象
      */
-     CaptchaVO getCaptcha(String captchaId);
+     CaptchaVO getCaptcha();
 
     /**
      *  获取短信验证码
