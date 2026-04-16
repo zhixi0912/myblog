@@ -1,7 +1,9 @@
 package com.blog.commom.util;
 
 import cn.hutool.crypto.digest.BCrypt;
+import org.springframework.stereotype.Component;
 
+@Component
 public class PasswordUtil {
 
     /**

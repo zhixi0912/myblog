@@ -41,8 +41,12 @@ public enum ResultEnum {
     DATA_IS_WRONG(50002, "数据有误"),
     DATA_ALREADY_EXISTED(50003, "数据已存在"),
     AUTH_CODE_ERROR(50004, "验证码错误"),
-
-
+    // 新增通用业务错误码
+    BUSINESS_ERROR(50005, "业务操作失败"),
+    ADMIN_NOT_FOUND(50006, "管理员不存在"),
+    CANNOT_RESET_SUPER_ADMIN(50007, "不可重置超级管理员密码"),
+    OLD_PASSWORD_ERROR(50008, "原密码错误"),
+    CANNOT_EDIT_SUPER_ADMIN(50009, "禁止编辑超级管理员信息"),
     /* 权限错误：70001-79999 */
     PERMISSION_UNAUTHENTICATED(70001, "此操作需要登陆系统！"),
 
@@ -57,6 +61,7 @@ public enum ResultEnum {
     PERMISSION_TOKEN_INVALID(70006, "无效token"),
 
     PERMISSION_SIGNATURE_ERROR(70007, "签名失败");
+
 
     // 状态码
     int code;

@@ -2,7 +2,7 @@ package com.blog.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.blog.commom.model.dto.LoginDTO;
-import com.blog.commom.model.vo.AdminLoginVO;
+import com.blog.commom.model.vo.AdminVO;
 import com.blog.commom.result.Result;
 import com.blog.commom.util.JwtUtils;
 import com.blog.commom.util.PasswordUtil;
@@ -59,7 +59,7 @@ public class AdministratorServiceImpl extends ServiceImpl<AdministratorMapper, A
         String token = jwtUtils.generateToken(claims, "admin");
 
         // 3. 构建返回VO（过滤password，只返回必要信息+Token）
-        AdminLoginVO loginVO = AdminLoginVO.builder()
+        AdminVO loginVO = AdminVO.builder()
                 .token(token)
                 .id(admin.getId())
                 .username(admin.getUsername())

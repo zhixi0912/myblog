@@ -7,7 +7,7 @@ import com.blog.commom.enumerate.ResultEnum;
 import com.blog.commom.exception.*;
 import com.blog.commom.model.dto.LoginDTO;
 import com.blog.commom.model.dto.UserSmsLoginDTO;
-import com.blog.commom.model.vo.AdminLoginVO;
+import com.blog.commom.model.vo.AdminVO;
 import com.blog.commom.model.vo.UserLoginVO;
 import com.blog.commom.result.Result;
 import com.blog.commom.util.JwtUtils;
@@ -145,7 +145,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
             // 生成管理员Token（和账密登录逻辑一致）
             String token = jwtUtils.generateToken(Map.of("adminId", admin.getId()), "admin");
             // 封装返回VO（过滤敏感字段）
-            AdminLoginVO vo = AdminLoginVO.builder()
+            AdminVO vo = AdminVO.builder()
                     .token(token)
                     .id(admin.getId())
                     .username(admin.getUsername())
