@@ -1,89 +1,84 @@
 package com.blog.entity;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import java.util.Date;
 
-import java.io.Serializable;
-import java.time.LocalDateTime;
-
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
-import lombok.Getter;
-import lombok.Setter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Data;
 
 /**
- * <p>
  * 管理员表
- * </p>
- *
- * @author 知兮
- * @since 2024-03-07
+ * @TableName admin
  */
-@Getter
-@Setter
-@TableName("admin")
-@ApiModel(value = "Administrator对象", description = "管理员表")
-public class Admin implements Serializable {
-
-    private static final long serialVersionUID = 1L;
-
-    @ApiModelProperty("主键")
-    @TableId(value = "id", type = IdType.AUTO)
+@Data
+@Schema(title = "Admin",description = "管理员")
+public class Admin {
+    /**
+     * 管理员ID
+     */
     private Long id;
 
-    @ApiModelProperty("用户名")
-    @TableField("username")
+    /**
+     * 用户名
+     */
     private String username;
 
-    @ApiModelProperty("密码")
-    @TableField("password")
-    @JsonIgnore
+    /**
+     * 密码(BCrypt加密)
+     */
     private String password;
 
-    @ApiModelProperty("昵称")
-    @TableField("nickname")
+    /**
+     * 昵称
+     */
     private String nickname;
 
-    @ApiModelProperty("头像")
-    @TableField("avatar")
+    /**
+     * 头像
+     */
     private String avatar;
 
-    @ApiModelProperty("手机号")
-    @TableField("phone")
+    /**
+     * 手机号
+     */
     private String phone;
 
-    @ApiModelProperty("邮箱")
-    @TableField("email")
+    /**
+     * 邮箱
+     */
     private String email;
 
-    @ApiModelProperty("个人简介")
-    @TableField("intro")
+    /**
+     * 个人简介
+     */
     private String intro;
 
-    @ApiModelProperty("管理员类型 1-超级管理员 2-普通管理员")
-    @TableField("admin_type")
+    /**
+     * 管理员类型 1-超级管理员 2-普通管理员
+     */
     private Integer adminType;
 
-    @ApiModelProperty("创建时间")
-    @TableField("create_time")
-    private LocalDateTime createTime;
-
-    @ApiModelProperty("更新时间")
-    @TableField("update_time")
-    private LocalDateTime updateTime;
-
-    @ApiModelProperty("状态：1-正常 0-禁用")
-    @TableField("status")
+    /**
+     * 状态 0-禁用 1-正常
+     */
     private Integer status;
 
-    @ApiModelProperty("最后登录时间")
-    @TableField("last_login_time")
-    private LocalDateTime lastLoginTime;
+    /**
+     * 最后登录时间
+     */
+    private Date lastLoginTime;
 
-    @ApiModelProperty("最后登录IP")
-    @TableField("last_login_ip")
+    /**
+     * 最后登录IP
+     */
     private String lastLoginIp;
+
+    /**
+     * 创建时间
+     */
+    private Date createTime;
+
+    /**
+     * 更新时间
+     */
+    private Date updateTime;
 }

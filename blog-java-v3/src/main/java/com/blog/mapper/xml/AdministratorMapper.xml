@@ -1,14 +1,160 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.blog.mapper.AdministratorMapper">
 
-    <!-- 通用查询映射结果 -->
     <resultMap id="BaseResultMap" type="com.blog.entity.Admin">
-        <id column="id" property="id" />
-        <result column="admin_account" property="adminAccount" />
-        <result column="admin_password" property="adminPassword" />
-        <result column="admin_name" property="adminName" />
-        <result column="merchant_id" property="merchantId" />
+        <id property="id" column="id" />
+        <result property="username" column="username" />
+        <result property="password" column="password" />
+        <result property="nickname" column="nickname" />
+        <result property="avatar" column="avatar" />
+        <result property="phone" column="phone" />
+        <result property="email" column="email" />
+        <result property="intro" column="intro" />
+        <result property="adminType" column="admin_type" />
+        <result property="status" column="status" />
+        <result property="lastLoginTime" column="last_login_time" />
+        <result property="lastLoginIp" column="last_login_ip" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
     </resultMap>
 
+    <sql id="Base_Column_List">
+        id,username,password,nickname,avatar,phone,
+        email,intro,admin_type,status,last_login_time,
+        last_login_ip,create_time,update_time
+    </sql>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from admin
+        where  id = #{id}
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        delete from admin
+        where  id = #{id}
+    </delete>
+    <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.blog.entity.Admin" useGeneratedKeys="true">
+        insert into admin
+        ( id,username,password,nickname,avatar,phone,
+          email,intro,admin_type,status,last_login_time,
+          last_login_ip,create_time,update_time)
+        values (#{id},#{username},#{password},#{nickname},#{avatar},#{phone},
+                #{email},#{intro},#{adminType},#{status},#{lastLoginTime},
+                #{lastLoginIp},#{createTime},#{updateTime})
+    </insert>
+    <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.blog.entity.Admin" useGeneratedKeys="true">
+        insert into admin
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="username != null">username,</if>
+            <if test="password != null">password,</if>
+            <if test="nickname != null">nickname,</if>
+            <if test="avatar != null">avatar,</if>
+            <if test="phone != null">phone,</if>
+            <if test="email != null">email,</if>
+            <if test="intro != null">intro,</if>
+            <if test="adminType != null">admin_type,</if>
+            <if test="status != null">status,</if>
+            <if test="lastLoginTime != null">last_login_time,</if>
+            <if test="lastLoginIp != null">last_login_ip,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="username != null">#{username},</if>
+            <if test="password != null">#{password},</if>
+            <if test="nickname != null">#{nickname},</if>
+            <if test="avatar != null">#{avatar},</if>
+            <if test="phone != null">#{phone},</if>
+            <if test="email != null">#{email},</if>
+            <if test="intro != null">#{intro},</if>
+            <if test="adminType != null">#{adminType},</if>
+            <if test="status != null">#{status},</if>
+            <if test="lastLoginTime != null">#{lastLoginTime},</if>
+            <if test="lastLoginIp != null">#{lastLoginIp},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.blog.entity.Admin">
+        update admin
+        <set>
+            <if test="username != null">
+                username = #{username},
+            </if>
+            <if test="password != null">
+                password = #{password},
+            </if>
+            <if test="nickname != null">
+                nickname = #{nickname},
+            </if>
+            <if test="avatar != null">
+                avatar = #{avatar},
+            </if>
+            <if test="phone != null">
+                phone = #{phone},
+            </if>
+            <if test="email != null">
+                email = #{email},
+            </if>
+            <if test="intro != null">
+                intro = #{intro},
+            </if>
+            <if test="adminType != null">
+                admin_type = #{adminType},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="lastLoginTime != null">
+                last_login_time = #{lastLoginTime},
+            </if>
+            <if test="lastLoginIp != null">
+                last_login_ip = #{lastLoginIp},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime},
+            </if>
+        </set>
+        where   id = #{id}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.blog.entity.Admin">
+        update admin
+        set
+            username =  #{username},
+            password =  #{password},
+            nickname =  #{nickname},
+            avatar =  #{avatar},
+            phone =  #{phone},
+            email =  #{email},
+            intro =  #{intro},
+            admin_type =  #{adminType},
+            status =  #{status},
+            last_login_time =  #{lastLoginTime},
+            last_login_ip =  #{lastLoginIp},
+            create_time =  #{createTime},
+            update_time =  #{updateTime}
+        where   id = #{id}
+    </update>
+
+    <!-- 查询管理员（含类型） -->
+    <select id="selectAdminById" resultType="com.blog.entity.Admin">
+        SELECT id, username, nickname, admin_type, status
+        FROM admin WHERE id = #{id}
+    </select>
+
+    <!-- 校验是否为超级管理员 -->
+    <select id="checkSuperAdmin" resultType="java.lang.Integer">
+        SELECT COUNT(1) FROM admin
+        WHERE id = #{id} AND admin_type = 1 AND status = 1
+    </select>
 </mapper>
