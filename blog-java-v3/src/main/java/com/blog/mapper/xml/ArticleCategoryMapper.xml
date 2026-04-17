@@ -93,4 +93,37 @@
             update_time =  #{updateTime}
         where   id = #{id} 
     </update>
+
+    <!-- 分页查询分类列表 -->
+    <select id="selectCategoryPage" resultType="com.blog.entity.ArticleCategory">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM article_category
+        WHERE 1=1
+        <!-- 名称模糊查询 -->
+        <if test="dto.name != null and dto.name != ''">
+            AND name LIKE CONCAT('%', #{dto.name}, '%')
+        </if>
+        <!-- 状态筛选 -->
+        <if test="dto.status != null">
+            AND status = #{dto.status}
+        </if>
+        <!-- 排序 -->
+        ORDER BY sort ASC, create_time DESC
+        <!-- 原生分页 -->
+        LIMIT #{start}, #{pageSize}
+    </select>
+
+    <!-- 查询总记录数 -->
+    <select id="selectCategoryTotal" resultType="java.lang.Long">
+        SELECT COUNT(1)
+        FROM article_category
+        WHERE 1=1
+        <if test="dto.name != null and dto.name != ''">
+            AND name LIKE CONCAT('%', #{dto.name}, '%')
+        </if>
+        <if test="dto.status != null">
+            AND status = #{dto.status}
+        </if>
+    </select>
 </mapper>

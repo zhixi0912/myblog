@@ -33,7 +33,7 @@ public class AdminManageServiceImpl implements AdminManageService {
 
     // 超级管理员：查询管理员列表
     @Override
-    public PageInfo<AdminVO> listAdmin(AdminQueryDTO queryDTO) {
+    public PageInfo<AdminVO, ?> listAdmin(AdminQueryDTO queryDTO) {
         // 分页查询（MyBatis-Plus示例）
         Page<Admin> page = new Page<>(queryDTO.getPageNum(), queryDTO.getPageSize());
         LambdaQueryWrapper<Admin> wrapper = new LambdaQueryWrapper<>();

@@ -3,6 +3,7 @@ package com.blog.commom.model;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
@@ -11,7 +12,7 @@ import java.util.List;
  */
 @Data
 @Schema(description = "分页返回结果")
-public class PageInfo<T> {
+public class PageInfo<T,Q> implements Serializable {
     @Schema(description = "当前页码")
     private Integer pageNum;
 
@@ -27,6 +28,8 @@ public class PageInfo<T> {
     @Schema(description = "分页数据列表")
     private List<T> list;
 
+    @Schema(title = "查询条件")
+    private Q params;
     // 构造器：通过总记录数和分页参数计算总页数
     public PageInfo(List<T> list, Long total, Integer pageNum, Integer pageSize) {
         this.list = list;

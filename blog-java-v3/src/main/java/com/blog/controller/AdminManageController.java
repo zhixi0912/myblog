@@ -47,12 +47,12 @@ public class AdminManageController {
     // ====================== 超级管理员专属接口 ======================
     @GetMapping("/list")
     @Operation(summary = "查询所有管理员列表（仅超级管理员）")
-    public Result<PageInfo<AdminVO>> listAdmin(AdminQueryDTO queryDTO, HttpServletRequest request) {
+    public Result<PageInfo<AdminVO, ?>> listAdmin(AdminQueryDTO queryDTO, HttpServletRequest request) {
         try {
             // 统一校验超级管理员权限
             adminPermissionUtil.checkSuperAdmin(request);
             // 执行列表查询
-            PageInfo<AdminVO> result = adminManageService.listAdmin(queryDTO);
+            PageInfo<AdminVO, ?> result = adminManageService.listAdmin(queryDTO);
             return Result.success(result);
         } catch (BusinessException e) {
             return Result.error(e.getCode(), e.getMessage());

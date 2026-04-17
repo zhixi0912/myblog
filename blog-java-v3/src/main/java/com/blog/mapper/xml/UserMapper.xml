@@ -5,14 +5,12 @@
     <!-- 通用查询映射结果 -->
     <resultMap id="BaseResultMap" type="com.blog.entity.User">
         <id column="id" property="id" />
-        <result column="username" property="username" />
-        <result column="password" property="password" />
         <result column="nickname" property="nickname" />
         <result column="avatar" property="avatar" />
+        <result column="gender" property="gender" />
         <result column="phone" property="phone" />
         <result column="email" property="email" />
         <result column="intro" property="intro" />
-        <result column="admin_type" property="adminType" />
         <result column="create_time" property="createTime" />
         <result column="update_time" property="updateTime" />
         <result column="status" property="status" />
@@ -22,7 +20,7 @@
 
 <!--    根据账号密码查询用户-->
     <select id="selectUserByNameAndPassword" resultMap="BaseResultMap">
-        SELECT id, username, password, nickname, avatar, phone, email, intro, admin_type, create_time, update_time, status, last_login_time, last_login_ip,
+        SELECT id, gender, nickname, avatar, phone, email, intro, create_time, update_time, status, last_login_time, last_login_ip,
         FROM admin
         WHERE username = #{username}
           AND password = #{password};

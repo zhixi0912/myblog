@@ -3,6 +3,7 @@ package com.blog.entity;
 import java.util.Date;
 
 import com.baomidou.mybatisplus.annotation.TableName;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -11,6 +12,7 @@ import lombok.Data;
  */
 @Data
 @TableName("article_category")
+@Schema(title = "ArticleCategory",description = "文章分类")
 public class ArticleCategory {
     /**
      * 分类ID

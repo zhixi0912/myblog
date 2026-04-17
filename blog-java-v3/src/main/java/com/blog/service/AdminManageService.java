@@ -10,7 +10,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public interface AdminManageService {
-    PageInfo<AdminVO> listAdmin(AdminQueryDTO queryDTO);
+    PageInfo<AdminVO, ?> listAdmin(AdminQueryDTO queryDTO);
 
     void resetAdminPassword(Long adminId, @NotBlank(message = "新密码不能为空") @Size(min = 6, max = 18, message = "密码长度需在6-18位") @Pattern(regexp = "^(?=.*[a-zA-Z])(?=.*\\d).{6,18}$", message = "密码需包含字母和数字") String newPassword, Long superAdminId);
 
