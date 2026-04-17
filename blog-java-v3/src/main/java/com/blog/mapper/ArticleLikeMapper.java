@@ -1,6 +1,7 @@
 package com.blog.mapper;
 
 import com.blog.entity.ArticleLike;
+import io.lettuce.core.dynamic.annotation.Param;
 
 /**
 * @author 38289
@@ -22,4 +23,12 @@ public interface ArticleLikeMapper {
 
     int updateByPrimaryKey(ArticleLike record);
 
+    // 按文章+用户查询
+    ArticleLike selectByArticleAndUser(@Param("articleId") Long articleId, @Param("userId") Long userId);
+
+    // 删除点赞（取消点赞）
+    int deleteByArticleAndUser(@Param("articleId") Long articleId, @Param("userId") Long userId);
+
+    // 查询文章点赞数
+    Long selectLikeCountByArticleId(@Param("articleId") Long articleId);
 }

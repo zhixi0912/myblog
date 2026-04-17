@@ -76,4 +76,8 @@
             create_time =  #{createTime}
         where   id = #{id} 
     </update>
+    <!-- 查询文章分享数 -->
+    <select id="selectShareCountByArticleId" resultType="java.lang.Long">
+        SELECT COUNT(1) FROM article_share WHERE article_id = #{articleId}
+    </select>
 </mapper>

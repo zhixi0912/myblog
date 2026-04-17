@@ -1,6 +1,10 @@
 package com.blog.mapper;
 
+import com.blog.commom.model.dto.MessageBoardPageDTO;
 import com.blog.entity.MessageBoard;
+import io.lettuce.core.dynamic.annotation.Param;
+
+import java.util.List;
 
 /**
 * @author 38289
@@ -21,5 +25,17 @@ public interface MessageBoardMapper {
     int updateByPrimaryKeySelective(MessageBoard record);
 
     int updateByPrimaryKey(MessageBoard record);
+
+    // 分页查询
+    List<MessageBoard> selectMessagePage(
+            @Param("dto") MessageBoardPageDTO dto,
+            @Param("start") Integer start,
+            @Param("pageSize") Integer pageSize);
+
+    // 查询总数
+    Long selectMessageTotal(@Param("dto") MessageBoardPageDTO dto);
+
+    // 批量审核
+    int batchAuditMessage(@Param("ids") List<Long> ids, @Param("status") Integer status);
 
 }

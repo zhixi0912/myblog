@@ -100,4 +100,59 @@
             update_time =  #{updateTime}
         where   id = #{id} 
     </update>
+
+    <!-- 分页查询评论 -->
+    <select id="selectCommentPage" resultType="com.blog.entity.ArticleComment">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM article_comment
+        WHERE 1=1
+        <if test="dto.articleId != null">
+            AND article_id = #{dto.articleId}
+        </if>
+        <if test="dto.userId != null">
+            AND user_id = #{dto.userId}
+        </if>
+        <if test="dto.status != null">
+            AND status = #{dto.status}
+        </if>
+        ORDER BY create_time DESC
+        LIMIT #{start}, #{pageSize}
+    </select>
+
+    <!-- 查询评论总数 -->
+    <select id="selectCommentTotal" resultType="java.lang.Long">
+        SELECT COUNT(1)
+        FROM article_comment
+        WHERE 1=1
+        <if test="dto.articleId != null">
+            AND article_id = #{dto.articleId}
+        </if>
+        <if test="dto.userId != null">
+            AND user_id = #{dto.userId}
+        </if>
+        <if test="dto.status != null">
+            AND status = #{dto.status}
+        </if>
+    </select>
+
+    <!-- 批量审核评论 -->
+    <update id="batchAuditComment">
+        UPDATE article_comment
+        SET status = #{status}, update_time = NOW()
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <!-- 查询文章评论数 -->
+    <select id="selectCommentCountByArticleId" resultType="java.lang.Long">
+        SELECT COUNT(1)
+        FROM article_comment
+        WHERE article_id = #{articleId}
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+    </select>
 </mapper>

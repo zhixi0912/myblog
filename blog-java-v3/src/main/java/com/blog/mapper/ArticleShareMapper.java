@@ -1,6 +1,7 @@
 package com.blog.mapper;
 
 import com.blog.entity.ArticleShare;
+import io.lettuce.core.dynamic.annotation.Param;
 
 /**
 * @author 38289
@@ -22,4 +23,6 @@ public interface ArticleShareMapper {
 
     int updateByPrimaryKey(ArticleShare record);
 
+    // 查询文章分享数
+    Long selectShareCountByArticleId(@Param("articleId") Long articleId);
 }

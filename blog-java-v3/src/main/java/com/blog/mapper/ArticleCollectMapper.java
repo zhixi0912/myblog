@@ -1,6 +1,9 @@
 package com.blog.mapper;
 
 import com.blog.entity.ArticleCollect;
+import io.lettuce.core.dynamic.annotation.Param;
+
+import java.util.List;
 
 /**
 * @author 38289
@@ -22,4 +25,21 @@ public interface ArticleCollectMapper {
 
     int updateByPrimaryKey(ArticleCollect record);
 
+    // 按文章+用户查询
+    ArticleCollect selectByArticleAndUser(@Param("articleId") Long articleId, @Param("userId") Long userId);
+
+    // 删除收藏（取消收藏）
+    int deleteByArticleAndUser(@Param("articleId") Long articleId, @Param("userId") Long userId);
+
+    // 查询文章收藏数
+    Long selectCollectCountByArticleId(@Param("articleId") Long articleId);
+
+    // 查询用户收藏列表
+    List<ArticleCollect> selectCollectByUserId(
+            @Param("userId") Long userId,
+            @Param("start") Integer start,
+            @Param("pageSize") Integer pageSize);
+
+    // 查询用户收藏总数
+    Long selectCollectTotalByUserId(@Param("userId") Long userId);
 }

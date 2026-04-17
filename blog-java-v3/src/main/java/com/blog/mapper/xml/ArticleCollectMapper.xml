@@ -69,4 +69,38 @@
             create_time =  #{createTime}
         where   id = #{id} 
     </update>
+
+    <!-- 按文章+用户查询 -->
+    <select id="selectByArticleAndUser" resultType="com.blog.entity.ArticleCollect">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM article_collect
+        WHERE article_id = #{articleId} AND user_id = #{userId}
+    </select>
+
+    <!-- 取消收藏 -->
+    <delete id="deleteByArticleAndUser">
+        DELETE FROM article_collect
+        WHERE article_id = #{articleId} AND user_id = #{userId}
+    </delete>
+
+    <!-- 查询文章收藏数 -->
+    <select id="selectCollectCountByArticleId" resultType="java.lang.Long">
+        SELECT COUNT(1) FROM article_collect WHERE article_id = #{articleId}
+    </select>
+
+    <!-- 查询用户收藏列表 -->
+    <select id="selectCollectByUserId" resultType="com.blog.entity.ArticleCollect">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM article_collect
+        WHERE user_id = #{userId}
+        ORDER BY create_time DESC
+        LIMIT #{start}, #{pageSize}
+    </select>
+
+    <!-- 查询用户收藏总数 -->
+    <select id="selectCollectTotalByUserId" resultType="java.lang.Long">
+        SELECT COUNT(1) FROM article_collect WHERE user_id = #{userId}
+    </select>
 </mapper>
