@@ -11,7 +11,7 @@ import lombok.Getter;
 public class BusinessException extends RuntimeException {
     /** 异常状态码（复用ResultEnum枚举） */
     private final Integer code;
-
+    private String message;
     /**
      * 仅传错误信息（默认使用通用业务错误码）
      */
@@ -34,5 +34,14 @@ public class BusinessException extends RuntimeException {
     public BusinessException(ResultEnum resultEnum) {
         super(resultEnum.getMessage());
         this.code = resultEnum.getCode();
+        this.message = resultEnum.getMessage();
     }
+
+    public BusinessException(ResultEnum resultEnum, String message) {
+        super(message);
+        this.code = resultEnum.getCode();
+        this.message = message;
+    }
+
+
 }
