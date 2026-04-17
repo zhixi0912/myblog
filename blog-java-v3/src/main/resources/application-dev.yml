@@ -78,7 +78,7 @@ spring:
 #mp配置
 mybatis-plus:
   # 指定 XML 映射文件位置
-  mapper-locations: classpath:mapper/**/*.xml
+  mapper-locations: classpath*:com/blog/mapper/xml/*.xml
   # 实体类别名包
   type-aliases-package: com.blog.entity
   configuration:

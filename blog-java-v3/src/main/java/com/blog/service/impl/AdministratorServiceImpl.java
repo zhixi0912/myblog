@@ -1,5 +1,6 @@
 package com.blog.service.impl;
 
+import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.blog.commom.model.dto.LoginDTO;
 import com.blog.commom.model.vo.AdminVO;
@@ -11,9 +12,11 @@ import com.blog.mapper.AdministratorMapper;
 import com.blog.service.AdministratorService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 /**
  * <p>
@@ -32,6 +35,9 @@ public class AdministratorServiceImpl extends ServiceImpl<AdministratorMapper, A
     // 注入你已有的JwtUtils工具类
     @Autowired
     private JwtUtils jwtUtils;
+
+    @Autowired
+    private StringRedisTemplate stringRedisTemplate;
 
     @Override
     public Result login(LoginDTO dto) {
@@ -58,6 +64,12 @@ public class AdministratorServiceImpl extends ServiceImpl<AdministratorMapper, A
         // 2. 生成Token（主题设为"admin"区分管理员/普通用户）
         String token = jwtUtils.generateToken(claims, "admin");
 
+        // 把管理员信息存入 Redis（和你拦截器读取的 key 完全对应）
+        stringRedisTemplate.opsForValue().set(
+                "login:admin:" + admin.getId(),    // key
+                JSON.toJSONString(admin),          // 用户信息
+                30, TimeUnit.MINUTES               // 30分钟过期
+        );
         // 3. 构建返回VO（过滤password，只返回必要信息+Token）
         AdminVO loginVO = AdminVO.builder()
                 .token(token)

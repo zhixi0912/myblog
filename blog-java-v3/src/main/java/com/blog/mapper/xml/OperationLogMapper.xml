@@ -145,10 +145,10 @@
             AND oper_result = #{dto.operResult}
         </if>
         <if test="dto.startTime != null">
-            AND create_time >= #{dto.startTime}
+            AND create_time  AND create_time <![CDATA[<=]]> #{dto.endTime} #{dto.startTime}
         </if>
         <if test="dto.endTime != null">
-            AND create_time <= #{dto.endTime}
+            AND create_time <![CDATA[<=]]> #{dto.endTime}
         </if>
         ORDER BY create_time DESC
         LIMIT #{start}, #{pageSize}
@@ -175,10 +175,10 @@
             AND oper_result = #{dto.operResult}
         </if>
         <if test="dto.startTime != null">
-            AND create_time >= #{dto.startTime}
+            AND create_time <![CDATA[>=]]> #{dto.startTime}
         </if>
         <if test="dto.endTime != null">
-            AND create_time <= #{dto.endTime}
+            AND create_time <![CDATA[<=]]> #{dto.endTime}
         </if>
     </select>
 
@@ -204,10 +204,10 @@
             AND oper_result = #{dto.operResult}
         </if>
         <if test="dto.startTime != null">
-            AND create_time >= #{dto.startTime}
+            AND create_time <![CDATA[>=]]> #{dto.startTime}
         </if>
         <if test="dto.endTime != null">
-            AND create_time <= #{dto.endTime}
+            AND create_time <![CDATA[<=]]> #{dto.endTime}
         </if>
         ORDER BY create_time DESC
     </select>

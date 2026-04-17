@@ -37,42 +37,51 @@ public class RefreshTokenInterceptor implements HandlerInterceptor {
 
         log.info("进入刷新token拦截器");
         // 1、从请求头中获取token
-        String authorizationHeader = request.getHeader("authorization");
+        String authorizationHeader = request.getHeader("Authorization");
+        log.info("拿到的Authorization头: {}", authorizationHeader);
         if (StringUtils.isBlank(authorizationHeader)) {
+            log.info("Authorization为空，直接放行");
             return true;
         }
         // 2.解析token
         Claims claims;
-        try{
-            claims = jwtUtils.parseToken(authorizationHeader);
+        try {
+            String token = authorizationHeader.replace("Bearer ", "");
+            claims = jwtUtils.parseToken(token);
             if (Objects.isNull(claims)) {
+                log.warn("Token解析失败：claims为空");
                 return true;
             }
-        }catch (Exception e){
+        } catch (Exception e) {
+            // 打印错误
+            log.error("Token解析失败！！！", e);
             return true;
-
         }
 
         // 3.获取用户信息
-        Integer userId = claims.get("userId", Integer.class);
-
-        String userInfoJson = stringRedisTemplate.opsForValue().get("login:user:" + userId);
+        Long adminId = claims.get("adminId", Long.class);
+        log.info("解析到的userId: {}", adminId);
+        String userInfoJson = stringRedisTemplate.opsForValue().get("login:admin:" + adminId);
+        log.info("Redis中查到的用户信息: {}", userInfoJson);
         if (StringUtils.isBlank(userInfoJson)) {
+            log.warn("Redis中用户信息为空");
             return true;
         }
 
 
         // 4.刷新token
-        String refreshToken = jwtUtils.refreshToken(authorizationHeader);
-
-        response.setHeader("Access-Control-Expose-Headers", "Authorization");
-        response.addHeader("Authorization", refreshToken);
-        stringRedisTemplate.expire("login:user:" + userId, 30, TimeUnit.MINUTES);
+//        String refreshToken = jwtUtils.refreshToken(authorizationHeader);
+//
+//        response.setHeader("Access-Control-Expose-Headers", "Authorization");
+//        response.addHeader("Authorization", refreshToken);
+        // 4. 重置Redis过期时间
+        stringRedisTemplate.expire("login:user:" + adminId, 30, TimeUnit.MINUTES);
+        log.info("Token已刷新，Redis过期时间已重置");
 
         // 5.将用户信息存入本地线程方便获取
         User user = JSONUtil.toBean(userInfoJson, User.class);
         UserHolder.setInfoByToken(user);
-
+        log.info("用户信息已存入UserHolder: {}", user);
         return true;
     }
 

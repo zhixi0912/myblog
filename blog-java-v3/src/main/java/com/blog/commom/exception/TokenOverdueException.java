@@ -12,6 +12,7 @@ import lombok.Getter;
 public class TokenOverdueException extends RuntimeException {
     private final ResultEnum resultEnum;
     public TokenOverdueException(ResultEnum resultEnum) {
+        super(resultEnum.getMessage());
         this.resultEnum = resultEnum;
     }
 }

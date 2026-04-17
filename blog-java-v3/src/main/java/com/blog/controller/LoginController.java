@@ -37,7 +37,7 @@ import java.util.concurrent.TimeUnit;
  * @since 2024-02-03
  */
 @RestController
-@RequestMapping("/system")
+@RequestMapping("/user")
 @CrossOrigin(origins = "*")//允许所有来源的请求跨域
 @Tag(name = "用户模块")
 public class LoginController {

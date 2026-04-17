@@ -1,6 +1,7 @@
 package com.blog.exception.handle;
 
 
+import com.blog.commom.enumerate.ResultEnum;
 import com.blog.commom.exception.*;
 import com.blog.commom.exception.*;
 import com.blog.commom.result.Result;
@@ -43,12 +44,6 @@ public class GlobalExceptionHandler {
         return Result.error(ex.getResultEnum());
     }
 
-    // 登录状态过期异常
-    @ExceptionHandler(TokenOverdueException.class)
-    @ResponseStatus(HttpStatus.UNAUTHORIZED)
-    public Result<?> handleTokenOverdueException(TokenOverdueException ex) {
-        return Result.error(ex.getResultEnum());
-    }
 
 
     // 参数校验异常
@@ -82,5 +77,20 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Result<String> generalBusinessExceptionHandler(GeneralBusinessException ex) {
         return Result.error(ex.getMessage());
+    }
+
+    // 专门捕获 Token 过期异常
+    @ExceptionHandler(TokenOverdueException.class)
+    @ResponseBody
+    public Result<Object> handleTokenOverdue(TokenOverdueException e) {
+        ResultEnum en = e.getResultEnum();
+        return Result.error(en.getCode(), en.getMessage());
+    }
+
+    // 捕获所有运行时异常（兜底，防止再报错）
+    @ExceptionHandler(RuntimeException.class)
+    @ResponseBody
+    public Result<Object> handleRuntimeException(RuntimeException e) {
+        return Result.error(500, "服务器异常：" + e.getMessage());
     }
 }

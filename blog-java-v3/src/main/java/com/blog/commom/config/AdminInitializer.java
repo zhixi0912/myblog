@@ -43,7 +43,7 @@ public class AdminInitializer implements CommandLineRunner {
         Admin rootAdmin = new Admin();
         rootAdmin.setUsername(rootUsername);
         // 使用 Hutool BCrypt 加密初始密码（默认 123456）
-        rootAdmin.setPassword(PasswordUtil.encode("123456"));
+        rootAdmin.setPassword(PasswordUtil.encode("admin123456"));
         rootAdmin.setNickname("超级管理员");
         rootAdmin.setAvatar("https://foruda.gitee.com/avatar/1671659833769640163/5091506_zhixi0912_1671659833.png!avatar200");
         rootAdmin.setAdminType(1); // 1-超级管理员
@@ -53,7 +53,7 @@ public class AdminInitializer implements CommandLineRunner {
 
         // 5. 执行插入
         administratorMapper.insert(rootAdmin);
-        log.info("超级管理员 [{}] 初始化成功，默认密码：123456", rootUsername);
+        log.info("超级管理员 [{}] 初始化成功，默认密码：admin123456", rootUsername);
     }
 }
 

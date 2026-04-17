@@ -108,10 +108,10 @@
             AND ip LIKE CONCAT('%', #{dto.ip}, '%')
         </if>
         <if test="dto.startTime != null">
-            AND create_time >= #{dto.startTime}
+            AND create_time <![CDATA[>=]]> #{dto.startTime}
         </if>
         <if test="dto.endTime != null">
-            AND create_time <= #{dto.endTime}
+            AND create_time <![CDATA[<=]]> #{dto.endTime}
         </if>
         ORDER BY create_time DESC
         LIMIT #{start}, #{pageSize}
@@ -132,10 +132,10 @@
             AND ip LIKE CONCAT('%', #{dto.ip}, '%')
         </if>
         <if test="dto.startTime != null">
-            AND create_time >= #{dto.startTime}
+            AND create_time <![CDATA[>=]]> #{dto.startTime}
         </if>
         <if test="dto.endTime != null">
-            AND create_time <= #{dto.endTime}
+            AND create_time <![CDATA[<=]]> #{dto.endTime}
         </if>
     </select>
 
@@ -155,10 +155,10 @@
             AND ip LIKE CONCAT('%', #{dto.ip}, '%')
         </if>
         <if test="dto.startTime != null">
-            AND create_time >= #{dto.startTime}
+            AND create_time <![CDATA[>=]]> #{dto.startTime}
         </if>
         <if test="dto.endTime != null">
-            AND create_time <= #{dto.endTime}
+            AND create_time <![CDATA[<=]]> #{dto.endTime}
         </if>
         ORDER BY create_time DESC
     </select>
@@ -173,10 +173,10 @@
         SELECT COUNT(1) FROM user_record
         WHERE 1=1
         <if test="startTime != null">
-            AND create_time >= #{startTime}
+            AND create_time <![CDATA[>=]]> #{startTime}
         </if>
         <if test="endTime != null">
-            AND create_time <= #{endTime}
+            AND create_time <![CDATA[<=]]> #{endTime}
         </if>
     </select>
 </mapper>

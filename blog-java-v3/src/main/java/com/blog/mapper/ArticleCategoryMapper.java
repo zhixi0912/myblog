@@ -3,7 +3,7 @@ package com.blog.mapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.blog.commom.model.dto.PageQueryDTO;
 import com.blog.entity.ArticleCategory;
-import io.lettuce.core.dynamic.annotation.Param;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
