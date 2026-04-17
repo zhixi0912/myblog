@@ -75,7 +75,7 @@ public class RefreshTokenInterceptor implements HandlerInterceptor {
 //        response.setHeader("Access-Control-Expose-Headers", "Authorization");
 //        response.addHeader("Authorization", refreshToken);
         // 4. 重置Redis过期时间
-        stringRedisTemplate.expire("login:user:" + adminId, 30, TimeUnit.MINUTES);
+        stringRedisTemplate.expire("login:admin:" + adminId, 30, TimeUnit.MINUTES);
         log.info("Token已刷新，Redis过期时间已重置");
 
         // 5.将用户信息存入本地线程方便获取
