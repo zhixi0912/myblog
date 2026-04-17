@@ -1,6 +1,8 @@
 package com.blog.entity;
 
 import java.util.Date;
+
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -8,6 +10,7 @@ import lombok.Data;
  * @TableName message_board
  */
 @Data
+@Schema(title = "MessageBoard",description = "留言板")
 public class MessageBoard {
     /**
      * 留言ID

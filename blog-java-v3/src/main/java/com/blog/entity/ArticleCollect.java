@@ -1,6 +1,8 @@
 package com.blog.entity;
 
 import java.util.Date;
+
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -8,6 +10,7 @@ import lombok.Data;
  * @TableName article_collect
  */
 @Data
+@Schema(title = "ArticleCollect",description = "文章收藏")
 public class ArticleCollect {
     /**
      * 收藏ID

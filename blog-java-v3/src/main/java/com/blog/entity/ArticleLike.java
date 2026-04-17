@@ -1,6 +1,8 @@
 package com.blog.entity;
 
 import java.util.Date;
+
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -8,6 +10,7 @@ import lombok.Data;
  * @TableName article_like
  */
 @Data
+@Schema(title = "ArticleLike",description = "文章点赞")
 public class ArticleLike {
     /**
      * 点赞ID
