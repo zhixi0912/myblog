@@ -1,6 +1,8 @@
 package com.blog.entity;
 
 import java.util.Date;
+
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -8,6 +10,7 @@ import lombok.Data;
  * @TableName operation_log
  */
 @Data
+@Schema(title = "OperationLog",description = "操作日志")
 public class OperationLog {
     /**
      * 日志ID
@@ -58,4 +61,9 @@ public class OperationLog {
      * 操作时间
      */
     private Date createTime;
+
+    // 临时展示字段
+    private String userTypeName; // 用户类型名称
+    private String operResultName; // 操作结果名称
+    private String userName; // 操作人名称（管理员/游客昵称）
 }

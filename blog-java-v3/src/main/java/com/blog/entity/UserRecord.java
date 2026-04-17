@@ -1,6 +1,8 @@
 package com.blog.entity;
 
 import java.util.Date;
+
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
@@ -8,6 +10,7 @@ import lombok.Data;
  * @TableName user_record
  */
 @Data
+@Schema(title = "UserRecord",description = "访问记录")
 public class UserRecord {
     /**
      * 记录ID
@@ -38,4 +41,8 @@ public class UserRecord {
      * 访问时间
      */
     private Date createTime;
+
+    // 临时展示字段
+    private String articleTitle; // 文章标题（关联文章表）
+    private String userName;     // 游客昵称（关联用户表）
 }
