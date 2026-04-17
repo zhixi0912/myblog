@@ -10,6 +10,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
+import java.util.Date;
 
 /**
  * 项目启动时自动初始化超级管理员
@@ -47,8 +48,8 @@ public class AdminInitializer implements CommandLineRunner {
         rootAdmin.setAvatar("https://foruda.gitee.com/avatar/1671659833769640163/5091506_zhixi0912_1671659833.png!avatar200");
         rootAdmin.setAdminType(1); // 1-超级管理员
         rootAdmin.setStatus(1);    // 1-正常
-        rootAdmin.setCreateTime(LocalDateTime.now());
-        rootAdmin.setUpdateTime(LocalDateTime.now());
+        rootAdmin.setCreateTime(new Date());
+        rootAdmin.setUpdateTime(new Date());
 
         // 5. 执行插入
         administratorMapper.insert(rootAdmin);

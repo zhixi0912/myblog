@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.Date;
 
 /**
  * 管理员登录返回VO（过滤password，包含Token）
@@ -48,13 +49,13 @@ public class AdminVO {
     private Integer status;
 
     @Schema(description = "创建时间")
-    private LocalDateTime createTime;
+    private Date createTime;
 
     @Schema(description = "最后登录时间")
-    private LocalDateTime lastLoginTime;
+    private Date lastLoginTime;
 
     @Schema(description = "更新时间")
-    private LocalDateTime updateTime;
+    private Date updateTime;
 
     @Schema(description = "最后登录ip")
     private String lastLoginIp;
