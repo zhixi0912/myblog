@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.blog.mapper.OperationLogMapper">
+
+    <resultMap id="BaseResultMap" type="com.blog.entity.OperationLog">
+            <id property="id" column="id" />
+            <result property="userType" column="user_type" />
+            <result property="userId" column="user_id" />
+            <result property="operType" column="oper_type" />
+            <result property="operModule" column="oper_module" />
+            <result property="operContent" column="oper_content" />
+            <result property="operResult" column="oper_result" />
+            <result property="ip" column="ip" />
+            <result property="userAgent" column="user_agent" />
+            <result property="createTime" column="create_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,user_type,user_id,oper_type,oper_module,oper_content,
+        oper_result,ip,user_agent,create_time
+    </sql>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from operation_log
+        where  id = #{id} 
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        delete from operation_log
+        where  id = #{id} 
+    </delete>
+    <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.blog.entity.OperationLog" useGeneratedKeys="true">
+        insert into operation_log
+        ( id,user_type,user_id,oper_type,oper_module,oper_content,
+        oper_result,ip,user_agent,create_time)
+        values (#{id},#{userType},#{userId},#{operType},#{operModule},#{operContent},
+        #{operResult},#{ip},#{userAgent},#{createTime})
+    </insert>
+    <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.blog.entity.OperationLog" useGeneratedKeys="true">
+        insert into operation_log
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="id != null">id,</if>
+                <if test="userType != null">user_type,</if>
+                <if test="userId != null">user_id,</if>
+                <if test="operType != null">oper_type,</if>
+                <if test="operModule != null">oper_module,</if>
+                <if test="operContent != null">oper_content,</if>
+                <if test="operResult != null">oper_result,</if>
+                <if test="ip != null">ip,</if>
+                <if test="userAgent != null">user_agent,</if>
+                <if test="createTime != null">create_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="id != null">#{id},</if>
+                <if test="userType != null">#{userType},</if>
+                <if test="userId != null">#{userId},</if>
+                <if test="operType != null">#{operType},</if>
+                <if test="operModule != null">#{operModule},</if>
+                <if test="operContent != null">#{operContent},</if>
+                <if test="operResult != null">#{operResult},</if>
+                <if test="ip != null">#{ip},</if>
+                <if test="userAgent != null">#{userAgent},</if>
+                <if test="createTime != null">#{createTime},</if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.blog.entity.OperationLog">
+        update operation_log
+        <set>
+                <if test="userType != null">
+                    user_type = #{userType},
+                </if>
+                <if test="userId != null">
+                    user_id = #{userId},
+                </if>
+                <if test="operType != null">
+                    oper_type = #{operType},
+                </if>
+                <if test="operModule != null">
+                    oper_module = #{operModule},
+                </if>
+                <if test="operContent != null">
+                    oper_content = #{operContent},
+                </if>
+                <if test="operResult != null">
+                    oper_result = #{operResult},
+                </if>
+                <if test="ip != null">
+                    ip = #{ip},
+                </if>
+                <if test="userAgent != null">
+                    user_agent = #{userAgent},
+                </if>
+                <if test="createTime != null">
+                    create_time = #{createTime},
+                </if>
+        </set>
+        where   id = #{id} 
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.blog.entity.OperationLog">
+        update operation_log
+        set 
+            user_type =  #{userType},
+            user_id =  #{userId},
+            oper_type =  #{operType},
+            oper_module =  #{operModule},
+            oper_content =  #{operContent},
+            oper_result =  #{operResult},
+            ip =  #{ip},
+            user_agent =  #{userAgent},
+            create_time =  #{createTime}
+        where   id = #{id} 
+    </update>
+</mapper>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.blog.mapper.UserRecordMapper">
+
+    <resultMap id="BaseResultMap" type="com.blog.entity.UserRecord">
+            <id property="id" column="id" />
+            <result property="articleId" column="article_id" />
+            <result property="userId" column="user_id" />
+            <result property="ip" column="ip" />
+            <result property="userAgent" column="user_agent" />
+            <result property="createTime" column="create_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,article_id,user_id,ip,user_agent,create_time
+    </sql>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from user_record
+        where  id = #{id} 
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        delete from user_record
+        where  id = #{id} 
+    </delete>
+    <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.blog.entity.UserRecord" useGeneratedKeys="true">
+        insert into user_record
+        ( id,article_id,user_id,ip,user_agent,create_time)
+        values (#{id},#{articleId},#{userId},#{ip},#{userAgent},#{createTime})
+    </insert>
+    <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.blog.entity.UserRecord" useGeneratedKeys="true">
+        insert into user_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="id != null">id,</if>
+                <if test="articleId != null">article_id,</if>
+                <if test="userId != null">user_id,</if>
+                <if test="ip != null">ip,</if>
+                <if test="userAgent != null">user_agent,</if>
+                <if test="createTime != null">create_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="id != null">#{id},</if>
+                <if test="articleId != null">#{articleId},</if>
+                <if test="userId != null">#{userId},</if>
+                <if test="ip != null">#{ip},</if>
+                <if test="userAgent != null">#{userAgent},</if>
+                <if test="createTime != null">#{createTime},</if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.blog.entity.UserRecord">
+        update user_record
+        <set>
+                <if test="articleId != null">
+                    article_id = #{articleId},
+                </if>
+                <if test="userId != null">
+                    user_id = #{userId},
+                </if>
+                <if test="ip != null">
+                    ip = #{ip},
+                </if>
+                <if test="userAgent != null">
+                    user_agent = #{userAgent},
+                </if>
+                <if test="createTime != null">
+                    create_time = #{createTime},
+                </if>
+        </set>
+        where   id = #{id} 
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.blog.entity.UserRecord">
+        update user_record
+        set 
+            article_id =  #{articleId},
+            user_id =  #{userId},
+            ip =  #{ip},
+            user_agent =  #{userAgent},
+            create_time =  #{createTime}
+        where   id = #{id} 
+    </update>
+</mapper>
