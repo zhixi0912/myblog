@@ -23,11 +23,11 @@ public class DesensitizationTestController {
 
 
         return PersonalInfo.builder()
-                .name("言冰云")
+                .name("知兮")
                 .phone("13812345678")
                 .email("blog@qq.com")
                 .idCard("110101199003073321")
-                .address("四川省成都市郫都区百草路一号")
+                .address("上海市静安区长宁路128号")
                 .password("1234567890")
                 .bankCard("62220210001234567890")
                 .build();
