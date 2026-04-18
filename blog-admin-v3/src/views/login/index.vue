@@ -64,15 +64,15 @@
         </el-tooltip>
 
         <!-- 验证码 -->
-        <el-form-item prop="captchaCode">
+        <el-form-item prop="captcha">
           <div class="input-wrapper">
             <svg-icon icon-class="captcha" class="mx-2" />
             <el-input
-              v-model="loginData.captchaCode"
+              v-model="loginData.captcha"
               auto-complete="off"
               size="large"
               class="flex-1"
-              :placeholder="$t('login.captchaCode')"
+              :placeholder="$t('login.captcha')"
               @keyup.enter="handleLoginSubmit"
             />
 
@@ -156,8 +156,9 @@ const loginFormRef = ref<FormInstance>();
 const loginData = ref<LoginData>({
   username: "admin",
   password: "123456",
-  captchaKey: "",
-  captchaCode: "",
+  type: "password", // 登录类型：password（账密）/wechat（微信）/sms（短信）
+  captchaId: "",
+  captcha: "",
 });
 
 const loginRules = computed(() => {
@@ -181,11 +182,11 @@ const loginRules = computed(() => {
         trigger: "blur",
       },
     ],
-    captchaCode: [
+    captcha: [
       {
         required: true,
         trigger: "blur",
-        message: t("login.message.captchaCode.required"),
+        message: t("login.message.captcha.required"),
       },
     ],
   };
@@ -194,7 +195,7 @@ const loginRules = computed(() => {
 /** 获取验证码 */
 function getCaptcha() {
   AuthAPI.getCaptcha().then((data) => {
-    loginData.value.captchaKey = data.captchaId;
+    loginData.value.captchaId = data.captchaId;
     captchaBase64.value = data.captchaImage;
   });
 }

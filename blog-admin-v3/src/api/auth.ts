@@ -3,18 +3,19 @@ import request from "@/utils/request";
 class AuthAPI {
   /** 登录 接口*/
   static login(data: LoginData) {
-    const formData = new FormData();
-    formData.append("username", data.username);
-    formData.append("password", data.password);
-    formData.append("captchaKey", data.captchaKey);
-    formData.append("captchaCode", data.captchaCode);
+    // const formData = new FormData();
+    // formData.append("username", data.username);
+    // formData.append("password", data.password);
+    // formData.append("type", data.type);
+    // formData.append("captchaId", data.captchaId);
+    // formData.append("captcha", data.captcha);
     return request<any, LoginResult>({
-      url: "/api/auth/login",
+      url: "/api/user/login",
       method: "post",
-      data: formData,
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
+      data: data,
+      // headers: {
+      //   "Content-Type": "multipart/form-data",
+      // },
     });
   }
 
@@ -40,13 +41,15 @@ export default AuthAPI;
 /** 登录请求参数 */
 export interface LoginData {
   /** 用户名 */
-  username: string;
+  userAccount: string;
   /** 密码 */
   password: string;
   /** 验证码缓存key */
-  captchaKey: string;
+  captchaId: string;
+  /** 登录类型 */
+  type: string;
   /** 验证码 */
-  captchaCode: string;
+  captcha: string;
 }
 
 /** 登录响应 */
