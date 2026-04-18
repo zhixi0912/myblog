@@ -2,6 +2,7 @@ package com.blog.commom.model.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 
@@ -24,8 +25,10 @@ public class UserRecordPageDTO {
     private String ip;
 
     @Schema(description = "开始时间（yyyy-MM-dd HH:mm:ss，可选）")
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date startTime;
 
     @Schema(description = "结束时间（yyyy-MM-dd HH:mm:ss，可选）")
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date endTime;
 }

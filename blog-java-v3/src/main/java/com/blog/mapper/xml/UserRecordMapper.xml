@@ -5,12 +5,12 @@
 <mapper namespace="com.blog.mapper.UserRecordMapper">
 
     <resultMap id="BaseResultMap" type="com.blog.entity.UserRecord">
-            <id property="id" column="id" />
-            <result property="articleId" column="article_id" />
-            <result property="userId" column="user_id" />
-            <result property="ip" column="ip" />
-            <result property="userAgent" column="user_agent" />
-            <result property="createTime" column="create_time" />
+        <id property="id" column="id" />
+        <result property="articleId" column="article_id" />
+        <result property="userId" column="user_id" />
+        <result property="ip" column="ip" />
+        <result property="userAgent" column="user_agent" />
+        <result property="createTime" column="create_time" />
     </resultMap>
 
     <sql id="Base_Column_List">
@@ -21,70 +21,69 @@
         select
         <include refid="Base_Column_List" />
         from user_record
-        where  id = #{id} 
+        where  id = #{id}
     </select>
 
     <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
         delete from user_record
-        where  id = #{id} 
+        where  id = #{id}
     </delete>
     <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.blog.entity.UserRecord" useGeneratedKeys="true">
         insert into user_record
-        ( id,article_id,user_id,ip,user_agent,create_time)
+            ( id,article_id,user_id,ip,user_agent,create_time)
         values (#{id},#{articleId},#{userId},#{ip},#{userAgent},#{createTime})
     </insert>
     <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.blog.entity.UserRecord" useGeneratedKeys="true">
         insert into user_record
         <trim prefix="(" suffix=")" suffixOverrides=",">
-                <if test="id != null">id,</if>
-                <if test="articleId != null">article_id,</if>
-                <if test="userId != null">user_id,</if>
-                <if test="ip != null">ip,</if>
-                <if test="userAgent != null">user_agent,</if>
-                <if test="createTime != null">create_time,</if>
+            <if test="id != null">id,</if>
+            <if test="articleId != null">article_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="ip != null">ip,</if>
+            <if test="userAgent != null">user_agent,</if>
+            <if test="createTime != null">create_time,</if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
-                <if test="id != null">#{id},</if>
-                <if test="articleId != null">#{articleId},</if>
-                <if test="userId != null">#{userId},</if>
-                <if test="ip != null">#{ip},</if>
-                <if test="userAgent != null">#{userAgent},</if>
-                <if test="createTime != null">#{createTime},</if>
+            <if test="id != null">#{id},</if>
+            <if test="articleId != null">#{articleId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="ip != null">#{ip},</if>
+            <if test="userAgent != null">#{userAgent},</if>
+            <if test="createTime != null">#{createTime},</if>
         </trim>
     </insert>
     <update id="updateByPrimaryKeySelective" parameterType="com.blog.entity.UserRecord">
         update user_record
         <set>
-                <if test="articleId != null">
-                    article_id = #{articleId},
-                </if>
-                <if test="userId != null">
-                    user_id = #{userId},
-                </if>
-                <if test="ip != null">
-                    ip = #{ip},
-                </if>
-                <if test="userAgent != null">
-                    user_agent = #{userAgent},
-                </if>
-                <if test="createTime != null">
-                    create_time = #{createTime},
-                </if>
+            <if test="articleId != null">
+                article_id = #{articleId},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="ip != null">
+                ip = #{ip},
+            </if>
+            <if test="userAgent != null">
+                user_agent = #{userAgent},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime},
+            </if>
         </set>
-        where   id = #{id} 
+        where   id = #{id}
     </update>
     <update id="updateByPrimaryKey" parameterType="com.blog.entity.UserRecord">
         update user_record
-        set 
+        set
             article_id =  #{articleId},
             user_id =  #{userId},
             ip =  #{ip},
             user_agent =  #{userAgent},
             create_time =  #{createTime}
-        where   id = #{id} 
+        where   id = #{id}
     </update>
 
-    <!-- 批量删除 -->
     <delete id="batchDelete">
         DELETE FROM user_record WHERE id IN
         <foreach collection="ids" item="id" open="(" separator="," close=")">
@@ -92,10 +91,8 @@
         </foreach>
     </delete>
 
-    <!-- 分页查询访问记录 -->
     <select id="selectRecordPage" resultType="com.blog.entity.UserRecord">
-        SELECT
-        <include refid="Base_Column_List"/>
+        SELECT <include refid="Base_Column_List"/>
         FROM user_record
         WHERE 1=1
         <if test="dto.articleId != null">
@@ -108,41 +105,38 @@
             AND ip LIKE CONCAT('%', #{dto.ip}, '%')
         </if>
         <if test="dto.startTime != null">
-            AND create_time <![CDATA[>=]]> #{dto.startTime}
+            AND create_time &gt;= #{dto.startTime}
         </if>
         <if test="dto.endTime != null">
-            AND create_time <![CDATA[<=]]> #{dto.endTime}
+            AND create_time &lt;= #{dto.endTime}
         </if>
         ORDER BY create_time DESC
         LIMIT #{start}, #{pageSize}
     </select>
 
-    <!-- 查询访问记录总数 -->
     <select id="selectRecordTotal" resultType="java.lang.Long">
         SELECT COUNT(1)
         FROM user_record
         WHERE 1=1
-        <if test="dto.articleId != null">
-            AND article_id = #{dto.articleId}
+        <if test="articleId != null">
+            AND article_id = #{articleId}
         </if>
-        <if test="dto.userId != null">
-            AND user_id = #{dto.userId}
+        <if test="userId != null">
+            AND user_id = #{userId}
         </if>
-        <if test="dto.ip != null and dto.ip != ''">
-            AND ip LIKE CONCAT('%', #{dto.ip}, '%')
+        <if test="ip != null and ip != ''">
+            AND ip LIKE CONCAT('%', #{ip}, '%')
         </if>
-        <if test="dto.startTime != null">
-            AND create_time <![CDATA[>=]]> #{dto.startTime}
+        <if test="startTime != null">
+            AND create_time &gt;= #{startTime}
         </if>
-        <if test="dto.endTime != null">
-            AND create_time <![CDATA[<=]]> #{dto.endTime}
+        <if test="endTime != null">
+            AND create_time &lt;= #{endTime}
         </if>
     </select>
 
-    <!-- 导出访问记录（无分页） -->
     <select id="selectRecordExport" resultType="com.blog.entity.UserRecord">
-        SELECT
-        <include refid="Base_Column_List"/>
+        SELECT <include refid="Base_Column_List"/>
         FROM user_record
         WHERE 1=1
         <if test="dto.articleId != null">
@@ -155,28 +149,26 @@
             AND ip LIKE CONCAT('%', #{dto.ip}, '%')
         </if>
         <if test="dto.startTime != null">
-            AND create_time <![CDATA[>=]]> #{dto.startTime}
+            AND create_time &gt;= #{dto.startTime}
         </if>
         <if test="dto.endTime != null">
-            AND create_time <![CDATA[<=]]> #{dto.endTime}
+            AND create_time &lt;= #{dto.endTime}
         </if>
         ORDER BY create_time DESC
     </select>
 
-    <!-- 统计文章访问量 -->
     <select id="countVisitByArticleId" resultType="java.lang.Long">
         SELECT COUNT(1) FROM user_record WHERE article_id = #{articleId}
     </select>
 
-    <!-- 统计总访问量 -->
     <select id="countTotalVisit" resultType="java.lang.Long">
         SELECT COUNT(1) FROM user_record
         WHERE 1=1
         <if test="startTime != null">
-            AND create_time <![CDATA[>=]]> #{startTime}
+            AND create_time &gt;= #{startTime}
         </if>
         <if test="endTime != null">
-            AND create_time <![CDATA[<=]]> #{endTime}
+            AND create_time &lt;= #{endTime}
         </if>
     </select>
 </mapper>

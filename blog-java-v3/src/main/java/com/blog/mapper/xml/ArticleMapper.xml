@@ -207,20 +207,20 @@
         SELECT COUNT(1)
         FROM article
         WHERE 1=1
-        <if test="dto.title != null and dto.title != ''">
-            AND title LIKE CONCAT('%', #{dto.title}, '%')
+        <if test="title != null and title != ''">
+            AND title LIKE CONCAT('%', #{title}, '%')
         </if>
-        <if test="dto.categoryId != null">
-            AND category_id = #{dto.categoryId}
+        <if test="categoryId != null">
+            AND category_id = #{categoryId}
         </if>
-        <if test="dto.status != null">
-            AND status = #{dto.status}
+        <if test="status != null">
+            AND status = #{status}
         </if>
-        <if test="dto.isTop != null">
-            AND is_top = #{dto.isTop}
+        <if test="isTop != null">
+            AND is_top = #{isTop}
         </if>
-        <if test="dto.authorId != null">
-            AND author_id = #{dto.authorId}
+        <if test="authorId != null">
+            AND author_id = #{authorId}
         </if>
     </select>
 
