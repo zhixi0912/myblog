@@ -5,14 +5,14 @@ export const enum ResultEnum {
   /**
    * 成功
    */
-  SUCCESS = "00000",
+  SUCCESS = 1,
   /**
    * 错误
    */
-  ERROR = "B0001",
+  ERROR = 0,
 
   /**
    * 令牌无效或过期
    */
-  TOKEN_INVALID = "A0230",
+  TOKEN_INVALID = 20007,
 }

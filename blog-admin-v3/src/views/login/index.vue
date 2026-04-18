@@ -194,8 +194,8 @@ const loginRules = computed(() => {
 /** 获取验证码 */
 function getCaptcha() {
   AuthAPI.getCaptcha().then((data) => {
-    loginData.value.captchaKey = data.captchaKey;
-    captchaBase64.value = data.captchaBase64;
+    loginData.value.captchaKey = data.captchaId;
+    captchaBase64.value = data.captchaImage;
   });
 }
 
@@ -203,20 +203,19 @@ function getCaptcha() {
 function handleLoginSubmit() {
   loginFormRef.value?.validate((valid: boolean) => {
     if (valid) {
-      router.push({ path: '/dashboard' });
-      // loading.value = true;
-      // userStore
-      //   .login(loginData.value)
-      //   .then(() => {
-      //     const { path, queryParams } = parseRedirect();
-      //     router.push({ path: path, query: queryParams });
-      //   })
-      //   .catch(() => {
-      //     getCaptcha();
-      //   })
-      //   .finally(() => {
-      //     loading.value = false;
-      //   });
+      loading.value = true;
+      userStore
+        .login(loginData.value)
+        .then(() => {
+          const { path, queryParams } = parseRedirect();
+          router.push({ path: path, query: queryParams });
+        })
+        .catch(() => {
+          getCaptcha();
+        })
+        .finally(() => {
+          loading.value = false;
+        });
     }
   });
 }

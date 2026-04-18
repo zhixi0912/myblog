@@ -9,7 +9,7 @@ class AuthAPI {
     formData.append("captchaKey", data.captchaKey);
     formData.append("captchaCode", data.captchaCode);
     return request<any, LoginResult>({
-      url: "/api/v1/auth/login",
+      url: "/api/auth/login",
       method: "post",
       data: formData,
       headers: {
@@ -21,7 +21,7 @@ class AuthAPI {
   /** 注销 接口*/
   static logout() {
     return request({
-      url: "/api/v1/auth/logout",
+      url: "/api/auth/logout",
       method: "delete",
     });
   }
@@ -29,7 +29,7 @@ class AuthAPI {
   /** 获取验证码 接口*/
   static getCaptcha() {
     return request<any, CaptchaResult>({
-      url: "/api/v1/auth/captcha",
+      url: "/api/captcha/graph-captcha",
       method: "get",
     });
   }
