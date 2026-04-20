@@ -51,11 +51,11 @@
             </el-tabs>
             <el-divider />
             <div class="flex-x-between">
-              <el-link type="primary" :underline="false">
+              <el-link type="primary" underline="never">
                 <span class="text-xs">查看更多</span>
                 <el-icon class="text-xs"><ArrowRight /></el-icon>
               </el-link>
-              <el-link type="primary" :underline="false">
+              <el-link type="primary" underline="never">
                 <span class="text-xs">全部已读</span>
               </el-link>
             </div>

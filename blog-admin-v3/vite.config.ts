@@ -99,7 +99,7 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
           globalsPropValue: true,
         },
         // 是否在 vue 模板中自动导入
-        vueTemplate: true,
+        vueTemplate: false,
         // 指定自动导入函数TS类型声明文件路径 (false:关闭自动生成)
         dts: false,
         // dts: "src/types/auto-imports.d.ts",

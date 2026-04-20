@@ -54,6 +54,7 @@ export const constantRoutes: RouteRecordRaw[] = [
           hidden: true,
         },
       },
+      
       {
         path: "401",
         component: () => import("@/views/error-page/401.vue"),
@@ -66,7 +67,66 @@ export const constantRoutes: RouteRecordRaw[] = [
       },
     ],
   },
-
+  {
+        path: "/content",
+        name: "Content",
+        component: Layout,
+        redirect: "/content/article",
+        meta: {title: '内容管理', icon: 'cascader'},
+        children: [
+          {
+            path: "article",
+            component: () => import("@/views/content/article/index.vue"),
+            name: "Article",
+            meta: {
+              title: "文章管理",
+              icon: "document",
+              affix: true,
+              keepAlive: true
+            },
+          },
+           {
+            path: "category",
+            component: () => import("@/views/content/category/index.vue"),
+            name: "Category",
+            meta: {
+              title: "分类管理",
+              icon: "tree",
+              affix: true,
+              keepAlive: true
+            },
+          },
+        ]
+      },
+      {
+        path: "/system",
+        name: "System",
+        component: Layout,
+        redirect: "/system/admin",
+        meta: {title: '平台管理', icon: 'system'},
+        children: [
+           {
+            path: "admin",
+            component: () => import("@/views/system/admin/index.vue"),
+            name: "Admin",
+            meta: {
+              title: "管理员管理",
+              icon: "user",
+              keepAlive: true
+            },
+          },
+          {
+            path: "user",
+            component: () => import("@/views/system/user/index.vue"),
+            name: "User",
+            meta: {
+              title: "用户管理",
+              icon: "homepage",
+              keepAlive: true
+            },
+          },
+        ]
+      },
   // 外部链接
   // {
   //   path: "/external-link",

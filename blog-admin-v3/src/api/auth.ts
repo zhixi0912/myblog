@@ -14,7 +14,7 @@ class AuthAPI {
   static logout() {
     return request({
       url: "/api/user/logout",
-      method: "delete",
+      method: "get",
     });
   }
 
