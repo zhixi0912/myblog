@@ -1,6 +1,6 @@
 import request from "@/utils/request";
 
-class adminAPI {
+class AdminAPI {
   /**
    * 获取获取 管理员列表信息
    *
@@ -8,24 +8,24 @@ class adminAPI {
    */
   static getAdminList() {
     return request<any, adminInfo>({
-      url: "/api/admin/page",
+      url: "/api/adminManage/list",
       method: "get",
     });
   }
 
-   /**
+  /**
    * 获取获取 管理员详情信息
    *
    * @returns  管理员详情信息，包括状态和内容
    */
   static getAdminDetail(id: string) {
     return request<any, adminInfo>({
-      url: `/api/admin/detail/${id}`,
+      url: `/adminManage/self/info`,
       method: "get",
     });
   }
 
-   /**
+  /**
    * 新增 管理员
    *
    * @returns 登录用户昵称、头像信息，包括角色和权限
@@ -38,14 +38,14 @@ class adminAPI {
     });
   }
 
-   /**
+  /**
    * 修改 管理员
    *
    * @returns 登录用户昵称、头像信息，包括角色和权限
    */
-    static update(data: adminInfo) {
+  static update(data: adminInfo) {
     return request<any, adminResult>({
-      url: "/api/admin/edit",
+      url: "/api/adminManage/edit",
       method: "post",
       data: data,
     });
@@ -56,27 +56,53 @@ class adminAPI {
    *
    * @returns 登录用户昵称、头像信息，包括角色和权限
    */
-    static deleteByIds(id: Array<number>) {
+  static deleteByIds(id: Array<number>) {
     return request<any, adminResult>({
       url: `/api/admin/delete/${id}`,
-      method: "delete"
+      method: "delete",
     });
   }
-
+  /**
+   * 重置普通 管理员密码
+   *
+   * @returns 登录用户昵称、头像信息，包括角色和权限
+   */
+  static resetPassword(id: string) {
+    return request<any, adminResult>({
+      url: `/api/adminManage/resetPassword/${id}`,
+      method: "get",
+    });
+  }
 }
-
-
-export default adminAPI;
+// reset-password
+export default AdminAPI;
 /**
  * admin  管理员类型定义
  */
 
+export interface adminResult {
+  /** 管理员ID */
+  id?: number;
 
-export interface adminResult { 
+  /** 用户名 */
+  username?: string;
 
+  /** 昵称 */
+  nickname?: string;
+
+  /** 电话 */
+  phone?: string;
+  /** 邮箱 */
+  email?: string;
+
+  /** 简单 */
+  intro?: string;
+
+  /** 头像URL */
+  avatar?: string;
 }
 
-/** 登录用户信息 */
+/** 管理员信息 */
 export interface adminInfo {
   /** 用户ID */
   id?: number;
@@ -99,54 +125,55 @@ export interface adminInfo {
 
 /**  管理员查询参数 */
 export interface adminQueryParams {
-    /** 页码 */
+  /** 页码 */
   pageNum?: number;
   /** 页数 */
   pageSize?: number;
-  /**  管理员标题关键字 */
-  title?: string;
+  /**  关键字 */
+  keywords?: string;
   /** 状态 */
   status?: number;
-  /** 分类 */
-  categoryId?: number;
-  /** 作者 */
-  authorId?: number;
 }
 
-/** 部门视图对象 */
+/** 管理员视图对象 */
 export interface adminItem {
-  /** 子部门 */
-  children?: adminItem[];
-  /** 创建时间 */
-  createTime?: Date;
-  /** 部门ID */
-  id?: string;
-  /** 部门名称 */
-  name?: string;
-  /** 父部门ID */
-  parentId?: string;
-  /** 排序 */
-  sort?: number;
-  /** 状态(1:启用；0:禁用) */
-  status?: number;
-  /** 父节点ID路径 */
-  treePath?: string;
-  /** 修改时间 */
-  updateTime?: Date;
+  /** 管理员ID */
+  id?: number;
+
+  /** 用户名 */
+  username?: string;
+
+  /** 昵称 */
+  nickname?: string;
+
+  /** 电话 */
+  phone?: string;
+  /** 邮箱 */
+  email?: string;
+
+  /** 简单 */
+  intro?: string;
+
+  /** 头像URL */
+  avatar?: string;
 }
 
-/** 部门表单对象 */
+/** 管理员表单对象 */
 export interface adminForm {
-  /** 部门ID */
-  id?: string;
-  /** 部门名称 */
-  name?: string;
-  /** 部门编号 */
-  code?: string;
-  /** 父部门ID */
-  parentId?: string;
-  /** 排序 */
-  sort?: number;
-  /** 状态(1:启用；0:禁用) */
-  status?: number;
+  /** 管理员ID */
+  id?: number;
+
+  /** 用户名 */
+  username?: string;
+
+  /** 昵称 */
+  nickname?: string;
+
+  /** 电话 */
+  phone?: string;
+  /** 邮箱 */
+  email?: string;
+
+  /** 简单 */
+  intro?: string;
 }
