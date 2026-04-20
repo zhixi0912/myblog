@@ -72,7 +72,7 @@
               type="primary"
               link
               size="small"
-              @click.stop="openDictData(scope.row)"
+              @click.stop="resetPassword(scope.row)"
             >
               <template #icon>
                 <Collection />
@@ -357,21 +357,22 @@ function handleDelete(id?: number): void {
  * 打开管理员数据页面
  * @param row 管理员数据
  */
-function openDictData(row: categoryItem): void {
-  try {
-    const route = router.resolve({
-      name: "DictItem",
-      query: { dictCode: row.dictCode, title: `【${row.name}】管理员数据` },
-    });
-    if (route.matched.length === 0) {
-      ElMessage.error("路由未注册，请刷新页面后重试");
-      return;
+function resetPassword(row: categoryItem): void {
+  ElMessageBox.confirm("确认重置已选中的管理员密码?", "警告", {
+    confirmButtonText: "确定",
+    cancelButtonText: "取消",
+    type: "warning",
+  }).then(
+    () => {
+      AdminAPI.resetPassword(row.id).then(() => {
+        ElMessage.success("密码重置成功");
+        handleResetQuery();
+      });
+    },
+    () => {
+      ElMessage.info("已取重置密码");
     }
-    router.push(route);
-  } catch (error) {
-    console.error("路由跳转失败:", error);
-    ElMessage.error("页面跳转失败，请刷新页面后重试");
-  }
+  );
 }
 
 onMounted(() => {
