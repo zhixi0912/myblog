@@ -8,7 +8,7 @@ class UserAPI {
    */
   static getInfo() {
     return request<any, UserInfo>({
-      url: "/api/v1/users/me",
+      url: "/api/adminManage/self/info",
       method: "get",
     });
   }
@@ -19,7 +19,7 @@ export default UserAPI;
 /** 登录用户信息 */
 export interface UserInfo {
   /** 用户ID */
-  userId?: number;
+  id?: number;
 
   /** 用户名 */
   username?: string;
@@ -31,8 +31,8 @@ export interface UserInfo {
   avatar?: string;
 
   /** 角色 */
-  roles: string[];
+  // roles: string[];
 
   /** 权限 */
-  perms: string[];
+  // perms: string[];
 }

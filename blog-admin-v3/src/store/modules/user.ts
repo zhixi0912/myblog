@@ -6,8 +6,8 @@ import { TOKEN_KEY } from "@/enums/CacheEnum";
 
 export const useUserStore = defineStore("user", () => {
   const user = ref<UserInfo>({
-    roles: [],
-    perms: [],
+    // roles: [],
+    // perms: [],
   });
 
   /**
@@ -19,9 +19,16 @@ export const useUserStore = defineStore("user", () => {
   function login(loginData: LoginData) {
     return new Promise<void>((resolve, reject) => {
       AuthAPI.login(loginData)
-        .then((data) => {
-          const { tokenType, accessToken } = data;
-          localStorage.setItem(TOKEN_KEY, tokenType + " " + accessToken); // Bearer eyJhbGciOiJIUzI1NiJ9.xxx.xxx
+        .then((res) => {
+          const token = res.data?.token || res.token; // 加个容错判断
+
+          if (!token) {
+            console.error("API 响应中未包含 Token", res);
+            return reject(new Error("登录失败：未获取到Token"));
+          }
+      
+          localStorage.setItem(TOKEN_KEY, token); // Bearer eyJhbGciOiJIUzI1NiJ9.xxx.xxx
+  
           resolve();
         })
         .catch((error) => {
@@ -39,7 +46,7 @@ export const useUserStore = defineStore("user", () => {
             reject("Verification failed, please Login again.");
             return;
           }
-          if (!data.roles || data.roles.length <= 0) {
+          if (!data.id || data.id <= 0) {
             reject("getUserInfo: roles must be a non-null array!");
             return;
           }

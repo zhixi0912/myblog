@@ -13,7 +13,7 @@
     </div>
     <!-- 登录表单 -->
     <el-card class="login-card">
-      <div class="text-center relative">
+      <div class="text-center relative flex flex-justify-center">
         <h2>{{ defaultSettings.title }}</h2>
         <el-tag class="ml-2 absolute-rt">{{ defaultSettings.version }}</el-tag>
       </div>
@@ -106,10 +106,10 @@
     <!-- ICP备案 -->
     <div class="icp-info" v-show="icpVisible">
       <p>
-        Copyright © 2021 - 2024 youlai.tech All Rights Reserved. 有来技术
+        Copyright © 2025 - 2026 youlai.tech All Rights Reserved. 知兮未来
         版权所有
       </p>
-      <p>皖ICP备20006496号-3</p>
+      <p>沪ICP备200012345号-1</p>
     </div>
   </div>
 </template>
@@ -154,8 +154,8 @@ const captchaBase64 = ref();
 const loginFormRef = ref<FormInstance>();
 
 const loginData = ref<LoginData>({
-  username: "admin",
-  password: "123456",
+  username: "root",
+  password: "admin123456",
   type: "password", // 登录类型：password（账密）/wechat（微信）/sms（短信）
   captchaId: "",
   captcha: "",
@@ -208,8 +208,8 @@ function handleLoginSubmit() {
       userStore
         .login(loginData.value)
         .then(() => {
-          const { path, queryParams } = parseRedirect();
-          router.push({ path: path, query: queryParams });
+          // const { path, queryParams } = parseRedirect();
+          router.push({ path: '/dashboard' });
         })
         .catch(() => {
           getCaptcha();

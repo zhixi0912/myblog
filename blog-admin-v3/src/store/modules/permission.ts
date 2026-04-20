@@ -17,15 +17,17 @@ export const usePermissionStore = defineStore("permission", () => {
    */
   function generateRoutes() {
     return new Promise<RouteRecordRaw[]>((resolve, reject) => {
-      MenuAPI.getRoutes()
-        .then((data) => {
-          const dynamicRoutes = transformRoutes(data);
-          routes.value = constantRoutes.concat(dynamicRoutes);
-          resolve(dynamicRoutes);
-        })
-        .catch((error) => {
-          reject(error);
-        });
+      routes.value = constantRoutes;
+      resolve([]);
+      // MenuAPI.getRoutes()
+      //   .then((data) => {
+      //     const dynamicRoutes = transformRoutes(data);
+      //     routes.value = constantRoutes.concat(dynamicRoutes);
+      //     resolve(dynamicRoutes);
+      //   })
+      //   .catch((error) => {
+      //     reject(error);
+      //   });
     });
   }
 
