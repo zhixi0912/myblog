@@ -13,7 +13,7 @@ class AuthAPI {
   /** 注销 接口*/
   static logout() {
     return request({
-      url: "/api/auth/logout",
+      url: "/api/user/logout",
       method: "delete",
     });
   }

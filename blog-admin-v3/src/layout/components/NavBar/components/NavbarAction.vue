@@ -71,19 +71,11 @@
           :src="userStore.user.avatar + '?imageView2/1/w/80/h/80'"
           class="rounded-full mr-10px w24px h24px"
         />
-        <span>{{ userStore.user.username }}</span>
+        <span>{{ userStore.user.nickname }}</span>
       </div>
       <template #dropdown>
         <el-dropdown-menu>
-          <a
-            target="_blank"
-            href="https://gitee.com/youlaiorg/vue3-element-admin"
-          >
-            <el-dropdown-item>{{ $t("navbar.gitee") }}</el-dropdown-item>
-          </a>
-          <a target="_blank" href="https://juejin.cn/post/7228990409909108793">
-            <el-dropdown-item>{{ $t("navbar.document") }}</el-dropdown-item>
-          </a>
+          <el-dropdown-item @click="profile">个人中心</el-dropdown-item>
           <el-dropdown-item divided @click="logout">
             {{ $t("navbar.logout") }}
           </el-dropdown-item>
@@ -164,6 +156,10 @@ const getFilteredMessages = (type: MessageTypeEnum) => {
   return messages.value.filter((message) => message.type === type);
 };
 
+/* 个人中心 */
+function profile() {
+  router.push("/profile")
+}
 /* 注销 */
 function logout() {
   ElMessageBox.confirm("确定注销并退出系统吗？", "提示", {

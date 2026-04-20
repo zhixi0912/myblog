@@ -43,6 +43,18 @@ export const constantRoutes: RouteRecordRaw[] = [
         },
       },
       {
+        path: "profile",
+        component: () => import("@/views/profile/index.vue"),
+        name: "Profile",
+        meta: {
+          title: "个人中心",
+          icon: "homepage",
+          affix: true,
+          keepAlive: true,
+          hidden: true,
+        },
+      },
+      {
         path: "401",
         component: () => import("@/views/error-page/401.vue"),
         meta: { hidden: true },
