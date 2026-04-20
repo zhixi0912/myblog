@@ -23,7 +23,7 @@ public class LoginDTO {
     @Schema(description = "用户账号（用户名），仅账密登录必填", example = "admin")
     @NotBlank(message = "账号不能为空", groups = PasswordLogin.class)
     @Pattern(regexp = "^[a-zA-Z0-9_]{4,20}$", message = "账号只能由字母、数字、下划线组成，长度4-20位", groups = PasswordLogin.class)
-    private String userAccount;
+    private String username;
 
     @Schema(description = "用户密码，仅账密登录必填", example = "123456")
     @NotBlank(message = "密码不能为空", groups = PasswordLogin.class)

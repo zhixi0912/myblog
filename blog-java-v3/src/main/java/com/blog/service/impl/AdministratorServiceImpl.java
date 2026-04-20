@@ -42,7 +42,7 @@ public class AdministratorServiceImpl extends ServiceImpl<AdministratorMapper, A
     @Override
     public Result login(LoginDTO dto) {
         LambdaQueryWrapper<Admin> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(Admin::getUsername, dto.getUserAccount());
+        wrapper.eq(Admin::getUsername, dto.getUsername());
 
         Admin admin = administratorMapper.selectOne(wrapper);
         if (admin == null) {
