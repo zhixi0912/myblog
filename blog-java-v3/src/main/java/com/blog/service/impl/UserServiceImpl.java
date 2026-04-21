@@ -3,12 +3,16 @@ package com.blog.service.impl;
 import cn.hutool.json.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.blog.commom.enumerate.ResultEnum;
 import com.blog.commom.exception.*;
+import com.blog.commom.model.PageInfo;
 import com.blog.commom.model.dto.LoginDTO;
+import com.blog.commom.model.dto.UserQueryDTO;
 import com.blog.commom.model.dto.UserSmsLoginDTO;
 import com.blog.commom.model.vo.AdminVO;
 import com.blog.commom.model.vo.UserLoginVO;
+import com.blog.commom.model.vo.UserVO;
 import com.blog.commom.result.Result;
 import com.blog.commom.util.JwtUtils;
 import com.blog.commom.util.WechatLoginUtil;
@@ -22,14 +26,19 @@ import com.blog.service.UserService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -228,4 +237,67 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         return "wx_openid_" + code;
     }
 
+    @Override
+    public PageInfo<UserVO, ?> userPage(UserQueryDTO dto) {
+        Page<User> page = new Page<>(dto.getPageNum(), dto.getPageSize());
+
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(dto.getStatus() != null, User::getStatus, dto.getStatus())
+                .orderByDesc(User::getCreateTime);
+
+        // keywords 模糊查询所有字段
+        String keywords = dto.getKeywords();
+        if (keywords != null && !keywords.trim().isEmpty()) {
+            wrapper.and(w -> w
+                    .like(User::getOpenid, keywords)
+                    .or().like(User::getNickname, keywords)
+                    .or().like(User::getPhone, keywords)
+                    .or().like(User::getEmail, keywords)
+                    .or().like(User::getIntro, keywords)
+                    .or().like(User::getLastLoginIp, keywords)
+            );
+        }
+
+        Page<User> userPage = this.page(page, wrapper);
+
+        List<UserVO> voList = userPage.getRecords().stream().map(user -> {
+            UserVO vo = new UserVO();
+            BeanUtils.copyProperties(user, vo);
+            vo.setGenderName(switch (user.getGender()) {
+                case 1 -> "男";
+                case 2 -> "女";
+                default -> "未知";
+            });
+            vo.setStatusName(user.getStatus() == 1 ? "正常" : "禁用");
+            return vo;
+        }).collect(Collectors.toList());
+
+        return new PageInfo<>(voList, userPage.getTotal(), dto.getPageNum(), dto.getPageSize());
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public boolean addUser(User user) {
+        return save(user);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public boolean updateUser(User user) {
+        return updateById(user);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public boolean deleteUsers(String idsStr) {
+        if (idsStr == null || idsStr.trim().isEmpty()) {
+            return false;
+        }
+        List<Long> ids = Arrays.stream(idsStr.split(","))
+                .map(String::trim)
+                .filter(s -> !s.trim().isEmpty())
+                .map(Long::valueOf)
+                .collect(Collectors.toList());
+        return removeByIds(ids);
+    }
 }

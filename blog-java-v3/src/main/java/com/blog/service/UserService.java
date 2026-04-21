@@ -1,8 +1,11 @@
 package com.blog.service;
 
+import com.blog.commom.model.PageInfo;
 import com.blog.commom.model.dto.LoginDTO;
+import com.blog.commom.model.dto.UserQueryDTO;
 import com.blog.commom.model.dto.UserSmsLoginDTO;
 import com.blog.commom.model.vo.UserLoginVO;
+import com.blog.commom.model.vo.UserVO;
 import com.blog.commom.result.Result;
 import com.blog.entity.User;
 import com.baomidou.mybatisplus.extension.service.IService;
@@ -27,4 +30,8 @@ public interface UserService extends IService<User> {
 
 
     Result loginByWechat(LoginDTO dto);
+    PageInfo<UserVO, ?> userPage(UserQueryDTO dto);
+    boolean addUser(User user);
+    boolean updateUser(User user);
+    boolean deleteUsers(String idsStr);
 }

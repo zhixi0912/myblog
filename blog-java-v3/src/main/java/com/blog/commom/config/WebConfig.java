@@ -47,8 +47,8 @@ public class WebConfig implements WebMvcConfigurer {
                 .addPathPatterns("/**")
                 // 放行：登录、注册、验证码
                 .excludePathPatterns(
-                        "/user/login",
-                        "/user/register",
+                        "/login",
+                        "/register",
                         "/captcha/**",
                         "/test/**",
                         "/doc.html",

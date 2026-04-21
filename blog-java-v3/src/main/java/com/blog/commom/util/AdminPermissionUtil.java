@@ -59,4 +59,25 @@ public class AdminPermissionUtil {
             throw new BusinessException(ResultEnum.CANNOT_EDIT_SUPER_ADMIN);
         }
     }
+
+    /**
+     * 校验是否登录（所有管理员均可访问）
+     */
+    public Long checkLogin(HttpServletRequest request) {
+        // 1. 解析Token
+        String token = request.getHeader("Authorization");
+        if (token == null || !token.startsWith("Bearer ")) {
+            throw new BusinessException(ResultEnum.PERMISSION_EXPIRE);
+        }
+        token = token.substring("Bearer ".length());
+        Long currentAdminId = jwtUtils.parseToken(token).get("adminId", Long.class);
+
+        // 2. 查询是否存在
+        Admin currentAdmin = administratorMapper.selectById(currentAdminId);
+        if (currentAdmin == null) {
+            throw new BusinessException(ResultEnum.ADMIN_NOT_FOUND);
+        }
+
+        return currentAdminId;
+    }
 }

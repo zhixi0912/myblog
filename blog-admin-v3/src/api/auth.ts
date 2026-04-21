@@ -4,7 +4,7 @@ class AuthAPI {
   /** 登录 接口*/
   static login(data: LoginData) {
     return request<any, LoginResult>({
-      url: "/api/user/login",
+      url: "/api/login",
       method: "post",
       data: data,
     });
@@ -13,7 +13,7 @@ class AuthAPI {
   /** 注销 接口*/
   static logout() {
     return request({
-      url: "/api/user/logout",
+      url: "/api/logout",
       method: "get",
     });
   }
