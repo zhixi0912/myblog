@@ -11,6 +11,7 @@ import com.blog.service.ArticleCategoryService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,13 +34,13 @@ public class ArticleCategoryController {
      */
     @PostMapping("/add")
     @Operation(summary = "新增文章分类", description = "新增文章分类（需校验名称唯一性）")
-    public Result<?> addCategory(@Valid @RequestBody ArticleCategoryDTO dto) {
+    public Result<?> addCategory(@Valid @RequestBody ArticleCategoryDTO dto, HttpServletRequest request) {
         try {
             // 前置参数兜底校验（补充JSR380未覆盖的场景）
             if (dto == null) {
                 throw new BusinessException(ResultEnum.PARAM_IS_BLANK);
             }
-            articleCategoryService.addCategory(dto);
+            articleCategoryService.addCategory(dto, request);
             return Result.success("新增分类成功");
         } catch (BusinessException e) {
             log.error("新增分类业务异常：{}", e.getMessage(), e);

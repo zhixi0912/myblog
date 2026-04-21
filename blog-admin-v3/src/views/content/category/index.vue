@@ -4,7 +4,7 @@
       <el-form ref="queryFormRef" :model="queryParams" :inline="true">
         <el-form-item label="关键字" prop="keywords">
           <el-input
-            v-model="queryParams.title"
+            v-model="queryParams.keywords"
             placeholder="文章标题"
             clearable
             @keyup.enter="handleQuery"
@@ -12,7 +12,9 @@
         </el-form-item>
 
         <el-form-item>
-          <el-button type="primary" icon="search" @click="handleQuery">搜索</el-button>
+          <el-button type="primary" icon="search" @click="handleQuery">
+            搜索
+          </el-button>
           <el-button icon="refresh" @click="handleResetQuery">重置</el-button>
         </el-form-item>
       </el-form>
@@ -21,7 +23,9 @@
     <el-card class="page-content" shadow="never">
       <div class="page-toolbar">
         <div class="page-toolbar__left">
-          <el-button type="success" icon="plus" @click="handleCreateClick()">新增</el-button>
+          <el-button type="success" icon="plus" @click="handleCreateClick()">
+            新增
+          </el-button>
           <el-button
             type="danger"
             :disabled="ids.length === 0"
@@ -42,7 +46,8 @@
       >
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column label="文章分类名称" prop="name" />
-        <el-table-column label="作者" prop="dictCode" />
+        <el-table-column label="作者" prop="createdByName" />
+        <el-table-column label="简介" prop="description" />
         <el-table-column label="状态" prop="status">
           <template #default="scope">
             <el-tag :type="scope.row.status === 1 ? 'success' : 'info'">
@@ -52,13 +57,6 @@
         </el-table-column>
         <el-table-column fixed="right" label="操作" align="center" width="220">
           <template #default="scope">
-            <el-button type="primary" link size="small" @click.stop="openDictData(scope.row)">
-              <template #icon>
-                <Collection />
-              </template>
-              字典数据
-            </el-button>
-
             <el-button
               type="primary"
               link
@@ -96,13 +94,31 @@
       width="500px"
       @close="closeDialog"
     >
-      <el-form ref="dataFormRef" :model="formData" :rules="rules" label-width="80px">
-        <el-form-item label="字典名称" prop="name">
-          <el-input v-model="formData.name" placeholder="请输入字典名称" />
+      <el-form
+        ref="dataFormRef"
+        :model="formData"
+        :rules="rules"
+        label-width="80px"
+      >
+        <el-form-item label="分类名称" prop="name">
+          <el-input v-model="formData.name" placeholder="请输入分类名称" />
         </el-form-item>
 
-        <el-form-item label="字典编码" prop="dictCode">
-          <el-input v-model="formData.dictCode" placeholder="请输入字典编码" />
+        <el-form-item label="分类等级" prop="parentId">
+          <el-input-number
+            v-model="formData.parentId"
+            style="width: 200px"
+            controls-position="right"
+            :min="0"
+          />
+        </el-form-item>
+        <el-form-item label="排序" prop="sort">
+          <el-input-number
+            v-model="formData.sort"
+            style="width: 200px"
+            controls-position="right"
+            :min="0"
+          />
         </el-form-item>
 
         <el-form-item label="状态">
@@ -113,7 +129,11 @@
         </el-form-item>
 
         <el-form-item label="备注">
-          <el-input v-model="formData.remark" type="textarea" placeholder="请输入备注" />
+          <el-input
+            v-model="formData.description"
+            type="textarea"
+            placeholder="请输入备注"
+          />
         </el-form-item>
       </el-form>
 
@@ -134,7 +154,11 @@ defineOptions({
 });
 
 import categoryAPI from "@/api/content/category";
-import type { categoryQueryParams, categoryItem, categoryForm } from "@/api/content/category";
+import type {
+  categoryQueryParams,
+  categoryItem,
+  categoryForm,
+} from "@/api/content/category";
 import type { FormInstance, FormRules } from "element-plus";
 import router from "@/router";
 
@@ -163,12 +187,15 @@ const dialogState = reactive({
 // 表单数据
 const formData = reactive<categoryForm>({
   status: 1,
+  parentId: 0,
+  sort: 0,
 });
 
 // 验证规则
 const rules: FormRules = {
-  name: [{ required: true, message: "请输入字典名称", trigger: "blur" }],
-  dictCode: [{ required: true, message: "请输入字典编码", trigger: "blur" }],
+  name: [{ required: true, message: "请输入分类名称", trigger: "blur" }],
+  parentId: [{ required: true, message: "请输入分类等级", trigger: "blur" }],
+  sort: [{ required: true, message: "请输入排序", trigger: "blur" }],
 };
 
 /**
@@ -176,7 +203,8 @@ const rules: FormRules = {
  */
 function fetchData(): void {
   loading.value = true;
-  categoryAPI.getCategoryList(queryParams)
+  categoryAPI
+    .getCategoryList(queryParams)
     .then((data) => {
       tableData.value = data.list;
       total.value = data.total ?? 0;
@@ -214,9 +242,10 @@ function handleSelectionChange(selection: categoryItem[]): void {
  * 新增按钮点击事件
  */
 function handleCreateClick(): void {
-  resetForm();
+  // resetForm();
   dialogState.visible = true;
   dialogState.title = "新增字典";
+  console.log("表单数据：", toRaw(formData));
 }
 
 /**
@@ -227,7 +256,7 @@ function handleEditClick(id: string): void {
   resetForm();
   dialogState.visible = true;
   dialogState.title = "修改字典";
-  categoryAPI.getcategoryDetail(id).then((data) => {
+  categoryAPI.getCategoryDetail(id).then((data) => {
     Object.assign(formData, data);
   });
 }
@@ -236,9 +265,9 @@ function resetForm(): void {
   dataFormRef.value?.clearValidate();
   formData.id = undefined;
   formData.name = undefined;
-  formData.dictCode = undefined;
+  formData.parentId = undefined;
   formData.status = 1;
-  formData.remark = undefined;
+  formData.sort = undefined;
 }
 
 /**
@@ -250,7 +279,8 @@ function handleSubmit(): void {
       loading.value = true;
       const id = formData.id;
       if (id) {
-        categoryAPI.update(id, formData)
+        categoryAPI
+          .update(formData)
           .then(() => {
             ElMessage.success("修改成功");
             closeDialog();
@@ -258,7 +288,8 @@ function handleSubmit(): void {
           })
           .finally(() => (loading.value = false));
       } else {
-        categoryAPI.create(formData)
+        categoryAPI
+          .create(formData)
           .then(() => {
             ElMessage.success("新增成功");
             closeDialog();
@@ -304,27 +335,6 @@ function handleDelete(id?: number): void {
       ElMessage.info("已取消删除");
     }
   );
-}
-
-/**
- * 打开字典数据页面
- * @param row 字典数据
- */
-function openDictData(row: categoryItem): void {
-  try {
-    const route = router.resolve({
-      name: "DictItem",
-      query: { dictCode: row.dictCode, title: `【${row.name}】字典数据` },
-    });
-    if (route.matched.length === 0) {
-      ElMessage.error("路由未注册，请刷新页面后重试");
-      return;
-    }
-    router.push(route);
-  } catch (error) {
-    console.error("路由跳转失败:", error);
-    ElMessage.error("页面跳转失败，请刷新页面后重试");
-  }
 }
 
 onMounted(() => {

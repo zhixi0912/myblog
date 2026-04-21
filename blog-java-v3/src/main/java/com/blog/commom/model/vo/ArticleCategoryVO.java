@@ -34,4 +34,13 @@ public class ArticleCategoryVO {
 
     @Schema(description = "更新时间")
     private Date updateTime;
+
+    @Schema(description = "创建人")
+    private Long createdBy;
+
+    @Schema(description = "创建者名称")
+    private String createdByName;
+
+    @Schema(description = "分类简介")
+    private String description;
 }

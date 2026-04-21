@@ -1,22 +1,22 @@
 package com.blog.service.impl;
 
-import cn.hutool.db.Page;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.blog.commom.enumerate.ResultEnum;
 import com.blog.commom.exception.BusinessException;
 import com.blog.commom.model.PageInfo;
 import com.blog.commom.model.dto.ArticleCategoryDTO;
 import com.blog.commom.model.dto.PageQueryDTO;
 import com.blog.commom.model.vo.ArticleCategoryVO;
+import com.blog.commom.util.AdminPermissionUtil;
+import com.blog.entity.Admin;
 import com.blog.entity.ArticleCategory;
+import com.blog.mapper.AdministratorMapper;
 import com.blog.mapper.ArticleCategoryMapper;
 import com.blog.service.ArticleCategoryService;
 import jakarta.annotation.Resource;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
 
 import java.util.Date;
 import java.util.List;
@@ -28,9 +28,17 @@ public class ArticleCategoryServiceImpl implements ArticleCategoryService {
     @Resource
     private ArticleCategoryMapper articleCategoryMapper;
 
+    @Resource
+    private AdministratorMapper adminMapper;
+
+    @Autowired
+    private AdminPermissionUtil permissionUtil;
     // 新增、编辑、删除方法保留（逻辑不变）
     @Override
-    public void addCategory(ArticleCategoryDTO dto) {
+    public void addCategory(ArticleCategoryDTO dto, HttpServletRequest request) {
+
+        Long adminId = permissionUtil.checkSuperAdmin(request);
+
         // 1. 校验分类名称是否重复
         Long nameCount = articleCategoryMapper.selectCategoryTotal(
                 new PageQueryDTO() {{ setName(dto.getName()); }}
@@ -52,6 +60,7 @@ public class ArticleCategoryServiceImpl implements ArticleCategoryService {
         BeanUtils.copyProperties(dto, category);
         category.setCreateTime(new Date());
         category.setUpdateTime(new Date());
+        category.setCreatedBy(adminId);
         articleCategoryMapper.insert(category);
     }
 
@@ -163,6 +172,16 @@ public class ArticleCategoryServiceImpl implements ArticleCategoryService {
 
         // 补充状态名称
         vo.setStatusName(category.getStatus() == 1 ? "启用" : "禁用");
+        if (category.getCreatedBy() != null) {
+            Admin admin = adminMapper.selectById(category.getCreatedBy());
+            if (admin != null) {
+                vo.setCreatedByName(admin.getNickname());
+            } else {
+                vo.setCreatedByName("未知用户");
+            }
+        } else {
+            vo.setCreatedByName("无");
+        }
         return vo;
     }
 }

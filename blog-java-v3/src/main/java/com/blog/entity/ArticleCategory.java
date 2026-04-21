@@ -48,4 +48,14 @@ public class ArticleCategory {
      * 更新时间
      */
     private Date updateTime;
+
+    /**
+     * 创建者
+     */
+    private Long createdBy;
+
+    /**
+     * 分类简介
+     */
+    private String description;
 }

@@ -4,7 +4,7 @@
       <el-form ref="queryFormRef" :model="queryParams" :inline="true">
         <el-form-item label="关键字" prop="keywords">
           <el-input
-            v-model="queryParams.title"
+            v-model="queryParams.keywords"
             placeholder="文章标题"
             clearable
             @keyup.enter="handleQuery"
@@ -12,7 +12,9 @@
         </el-form-item>
 
         <el-form-item>
-          <el-button type="primary" icon="search" @click="handleQuery">搜索</el-button>
+          <el-button type="primary" icon="search" @click="handleQuery">
+            搜索
+          </el-button>
           <el-button icon="refresh" @click="handleResetQuery">重置</el-button>
         </el-form-item>
       </el-form>
@@ -21,7 +23,9 @@
     <el-card class="page-content" shadow="never">
       <div class="page-toolbar">
         <div class="page-toolbar__left">
-          <el-button type="success" icon="plus" @click="handleCreateClick()">新增</el-button>
+          <el-button type="success" icon="plus" @click="handleCreateClick()">
+            新增
+          </el-button>
           <el-button
             type="danger"
             :disabled="ids.length === 0"
@@ -52,7 +56,12 @@
         </el-table-column>
         <el-table-column fixed="right" label="操作" align="center" width="220">
           <template #default="scope">
-            <el-button type="primary" link size="small" @click.stop="openDictData(scope.row)">
+            <el-button
+              type="primary"
+              link
+              size="small"
+              @click.stop="openDictData(scope.row)"
+            >
               <template #icon>
                 <Collection />
               </template>
@@ -96,7 +105,12 @@
       width="500px"
       @close="closeDialog"
     >
-      <el-form ref="dataFormRef" :model="formData" :rules="rules" label-width="80px">
+      <el-form
+        ref="dataFormRef"
+        :model="formData"
+        :rules="rules"
+        label-width="80px"
+      >
         <el-form-item label="字典名称" prop="name">
           <el-input v-model="formData.name" placeholder="请输入字典名称" />
         </el-form-item>
@@ -113,7 +127,11 @@
         </el-form-item>
 
         <el-form-item label="备注">
-          <el-input v-model="formData.remark" type="textarea" placeholder="请输入备注" />
+          <el-input
+            v-model="formData.remark"
+            type="textarea"
+            placeholder="请输入备注"
+          />
         </el-form-item>
       </el-form>
 
@@ -134,7 +152,11 @@ defineOptions({
 });
 
 import ArticleAPI from "@/api/content/article";
-import type { ArticleQueryParams, ArticleItem, ArticleForm } from "@/api/content/article";
+import type {
+  ArticleQueryParams,
+  ArticleItem,
+  ArticleForm,
+} from "@/api/content/article";
 import type { FormInstance, FormRules } from "element-plus";
 import router from "@/router";
 

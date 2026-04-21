@@ -16,7 +16,7 @@
 
     <sql id="Base_Column_List">
         id,name,parent_id,sort,status,create_time,
-        update_time
+        update_time,created_by,description
     </sql>
 
     <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
@@ -33,9 +33,9 @@
     <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.blog.entity.ArticleCategory" useGeneratedKeys="true">
         insert into article_category
         ( id,name,parent_id,sort,status,create_time,
-        update_time)
+        update_time,created_by,description)
         values (#{id},#{name},#{parentId},#{sort},#{status},#{createTime},
-        #{updateTime})
+        #{updateTime},#{createdBy},#{description})
     </insert>
     <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.blog.entity.ArticleCategory" useGeneratedKeys="true">
         insert into article_category
@@ -78,6 +78,9 @@
                 </if>
                 <if test="updateTime != null">
                     update_time = #{updateTime},
+                </if>
+                <if test="description != null">
+                    description = #{description},
                 </if>
         </set>
         where   id = #{id} 
