@@ -6,6 +6,12 @@ import lombok.Data;
 @Data
 @Schema(description = "管理员信息查询参数")
 public class AdminQueryDTO {
+    /**
+     * 搜索关键词：用户名/昵称/手机/邮箱/个人简介
+     */
+    @Schema(description = "搜索关键词：用户名/昵称/手机/邮箱/个人简介")
+    private String keywords;
+
     @Schema(description = "管理员ID（精确查询）")
     private Long id;
 

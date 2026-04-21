@@ -45,6 +45,21 @@ public class AdminManageServiceImpl implements AdminManageService {
                 .eq(queryDTO.getStatus() != null, Admin::getStatus, queryDTO.getStatus())
                 .orderByDesc(Admin::getCreateTime);
 
+        String keywords = queryDTO.getKeywords();
+        if (StringUtils.isNotBlank(keywords)) {
+            wrapper.and(w -> w
+                    .like(Admin::getUsername, keywords)
+                    .or()
+                    .like(Admin::getNickname, keywords)
+                    .or()
+                    .like(Admin::getPhone, keywords)
+                    .or()
+                    .like(Admin::getEmail, keywords)
+                    .or()
+                    .like(Admin::getIntro, keywords)
+            );
+        }
+
         Page<Admin> adminPage = administratorMapper.selectPage(page, wrapper);
         // 转换为VO（过滤密码等敏感字段）
         List<AdminVO> voList = adminPage.getRecords().stream().map(this::convertToVO).collect(Collectors.toList());

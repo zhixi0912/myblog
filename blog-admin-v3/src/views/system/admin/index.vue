@@ -63,10 +63,14 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="简介" prop="intro" />
-        <el-table-column label="创建时间" width="255" prop="createTime" />
-        <el-table-column label="最后登录时间" prop="lastLoginTime" />
-        <el-table-column label="最后登录IP" prop="lastLoginIp" />
+        <el-table-column label="简介" prop="intro" width="180" />
+        <el-table-column label="创建时间" width="180" prop="createTime" />
+        <el-table-column
+          label="最后登录时间"
+          prop="lastLoginTime"
+          width="180"
+        />
+        <el-table-column label="最后登录IP" prop="lastLoginIp" width="180" />
         <el-table-column fixed="right" label="操作" align="center" width="220">
           <template #default="scope">
             <el-button

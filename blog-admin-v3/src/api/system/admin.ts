@@ -6,10 +6,11 @@ class AdminAPI {
    *
    * @returns  管理员名称、作者、状态
    */
-  static getAdminList() {
+  static getAdminList(params: any) {
     return request<any, adminInfo>({
       url: "/api/adminManage/list",
       method: "get",
+      params: params,
     });
   }
 
