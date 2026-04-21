@@ -1,11 +1,13 @@
 package com.blog.controller;
 
+import com.baomidou.mybatisplus.core.toolkit.StringUtils;
+import com.blog.commom.enumerate.AdminTypeEnum;
 import com.blog.commom.exception.BusinessException;
 import com.blog.commom.model.PageInfo;
+import com.blog.commom.model.dto.AdminCreateDTO;
 import com.blog.commom.model.dto.AdminEditDTO;
 import com.blog.commom.model.dto.AdminPasswordResetDTO;
 import com.blog.commom.model.dto.AdminQueryDTO;
-import com.blog.commom.model.dto.AdminCreateDTO;
 import com.blog.commom.model.vo.AdminVO;
 import com.blog.commom.result.Result;
 import com.blog.commom.util.AdminPermissionUtil;
@@ -20,7 +22,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -135,16 +139,27 @@ public class AdminManageController {
     /**
      * 删除普通管理员（仅超级管理员，支持批量）
      */
-    @PostMapping("/delete")
+    @DeleteMapping("/delete")
     @Operation(summary = "删除普通管理员（仅超级管理员，支持批量）")
-    public Result<?> deleteAdmins(@RequestBody @NotEmpty(message = "管理员ID列表不能为空") List<Long> adminIds,
-                                  HttpServletRequest request) {
+    public Result<?> deleteAdmins(
+            @RequestBody @NotEmpty(message = "管理员ID不能为空") String ids, // ✅ 接收 Body 中的纯字符串
+            HttpServletRequest request) {
         try {
             // 1. 校验当前登录者是超级管理员
             Long superAdminId = adminPermissionUtil.checkSuperAdmin(request);
-            // 2. 执行批量删除逻辑
-            adminManageService.deleteAdmins(adminIds);
+
+            // 2. 将逗号分隔的字符串转换为 Long 列表
+            List<Long> adminIdList = Arrays.stream(ids.split(","))
+                    .map(String::trim)
+                    .filter(StringUtils::isNotBlank)
+                    .map(Long::valueOf)
+                    .collect(Collectors.toList());
+
+            // 3. 执行批量删除逻辑
+            adminManageService.deleteAdmins(adminIdList);
             return Result.success("删除成功");
+        } catch (NumberFormatException e) {
+            return Result.error("ID格式错误，必须是数字，多个用逗号分隔");
         } catch (BusinessException e) {
             return Result.error(e.getCode(), e.getMessage());
         } catch (Exception e) {
@@ -155,10 +170,36 @@ public class AdminManageController {
 
     // ====================== 普通管理员自管理接口 ======================
     @GetMapping("/self/info")
-    @Operation(summary = "查看自己的信息（所有管理员）")
-    public Result<AdminVO> getSelfInfo(HttpServletRequest request) {
-        Long adminId = getCurrentAdminId(request);
-        return Result.success(adminManageService.getAdminById(adminId));
+    @Operation(summary = "查看自己的信息（所有管理员）/查看指定管理员信息（仅超级管理员）")
+    public Result<?> getSelfInfo(
+            @RequestParam(required = false) Long adminId,
+            HttpServletRequest request) {
+        try {
+            Long targetAdminId;
+
+            if (adminId != null) {
+                Long currentAdminId = getCurrentAdminId(request);
+                AdminVO currentAdmin = adminManageService.getAdminById(currentAdminId);
+
+                // 权限校验：普通管理员只能查自己
+                if (!AdminTypeEnum.SUPER_ADMIN.getCode().equals(currentAdmin.getAdminType())
+                        && !adminId.equals(currentAdminId)) {
+                    return Result.error("无权限查看他人信息");
+                }
+
+                targetAdminId = adminId;
+            } else {
+                // 无参数，查自己
+                targetAdminId = getCurrentAdminId(request);
+            }
+
+            return Result.success(adminManageService.getAdminById(targetAdminId));
+        } catch (BusinessException e) {
+            return Result.error(e.getCode(), e.getMessage());
+        } catch (Exception e) {
+            log.error("查询管理员信息异常", e);
+            return Result.error(500, "系统内部错误");
+        }
     }
 
     @PostMapping("/self/edit")

@@ -9,8 +9,7 @@ spring:
     # 确保 Date 类型也按上面格式输出
     serialization:
       write-dates-as-timestamps: false
-    generator:
-      write_numbers_as_strings: true
+
 
 
 
