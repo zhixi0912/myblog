@@ -20,7 +20,7 @@ class AdminAPI {
    */
   static getAdminDetail(id: string) {
     return request<any, adminInfo>({
-      url: `/adminManage/self/info`,
+      url: `/api/adminManage/self/info?adminId=${id}`,
       method: "get",
     });
   }
@@ -32,7 +32,7 @@ class AdminAPI {
    */
   static create(data: adminInfo) {
     return request<any, adminResult>({
-      url: "/api/admin/add",
+      url: "/api/adminManage/add",
       method: "post",
       data: data,
     });
@@ -56,10 +56,11 @@ class AdminAPI {
    *
    * @returns 登录用户昵称、头像信息，包括角色和权限
    */
-  static deleteByIds(id: Array<number>) {
+  static deleteByIds(ids: Array<number>) {
     return request<any, adminResult>({
-      url: `/api/admin/delete/${id}`,
+      url: `/api/adminManage/delete`,
       method: "delete",
+      data: ids,
     });
   }
   /**

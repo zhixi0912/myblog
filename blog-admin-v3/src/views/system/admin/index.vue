@@ -53,6 +53,7 @@
             <el-avatar :size="30" :src="scope.row.avatar" />
           </template>
         </el-table-column>
+        <el-table-column label="类型" prop="adminTypeName" width="160" />
         <el-table-column label="电话" prop="phone" width="160" />
         <el-table-column label="邮箱" prop="email" width="255" />
         <el-table-column label="状态" prop="status">
@@ -128,10 +129,7 @@
         </el-form-item>
 
         <el-form-item label="昵称" prop="nickname">
-          <el-input
-            v-model="formData.nickname"
-            placeholder="请输入管理员编码"
-          />
+          <el-input v-model="formData.nickname" placeholder="请输入昵称" />
         </el-form-item>
 
         <el-form-item label="状态">
