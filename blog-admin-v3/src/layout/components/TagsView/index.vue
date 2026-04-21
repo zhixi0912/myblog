@@ -18,7 +18,6 @@
         <i-ep-close
           class="close-icon"
           size="12px"
-          v-if="!isAffix(tag)"
           @click.prevent.stop="closeSelectedTag(tag)"
         />
       </router-link>
