@@ -1,6 +1,16 @@
 spring:
   profiles:
     active: dev # 设置为开发环境S
+  jackson:
+    # 统一日期时间格式
+    date-format: yyyy-MM-dd HH:mm:ss
+    # 设置时区为东八区（中国标准时间）
+    time-zone: GMT+8
+    # 确保 Date 类型也按上面格式输出
+    serialization:
+      write-dates-as-timestamps: false
+    generator:
+      write_numbers_as_strings: true
 
 
 

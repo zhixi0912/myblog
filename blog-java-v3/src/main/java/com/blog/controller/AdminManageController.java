@@ -5,6 +5,7 @@ import com.blog.commom.model.PageInfo;
 import com.blog.commom.model.dto.AdminEditDTO;
 import com.blog.commom.model.dto.AdminPasswordResetDTO;
 import com.blog.commom.model.dto.AdminQueryDTO;
+import com.blog.commom.model.dto.AdminCreateDTO;
 import com.blog.commom.model.vo.AdminVO;
 import com.blog.commom.result.Result;
 import com.blog.commom.util.AdminPermissionUtil;
@@ -13,10 +14,13 @@ import com.blog.service.AdminManageService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * <p>
@@ -65,23 +69,44 @@ public class AdminManageController {
     /**
      * 重置普通管理员密码（仅超级管理员）
      */
-    @PostMapping("/reset-password")
+    @GetMapping("/resetPassword/{adminId}")
     @Operation(summary = "重置普通管理员密码（仅超级管理员）")
     public Result<?> resetAdminPassword(
-            @RequestBody @Validated(AdminPasswordResetDTO.AdminReset.class) AdminPasswordResetDTO dto,
+            @PathVariable Long adminId, // 从 URL 路径获取 ID
             HttpServletRequest request) {
         try {
             // 1. 校验当前登录者是超级管理员
             Long superAdminId = adminPermissionUtil.checkSuperAdmin(request);
-            // 2. 校验被重置密码的管理员是普通管理员（禁止重置超级管理员密码）
-            adminPermissionUtil.checkNormalAdmin(dto.getAdminId());
-            // 3. 执行密码重置逻辑
-            adminManageService.resetAdminPassword(dto.getAdminId(), dto.getNewPassword(), superAdminId);
-            return Result.success("密码重置成功");
+            // 2. 校验被重置密码的管理员是普通管理员
+            adminPermissionUtil.checkNormalAdmin(adminId);
+            // 3. 执行密码重置逻辑（不再传 newPassword）
+            adminManageService.resetAdminPassword(adminId, superAdminId);
+            return Result.success("密码重置成功，初始密码为 123456");
         } catch (BusinessException e) {
             return Result.error(e.getCode(), e.getMessage());
         } catch (Exception e) {
             log.error("重置管理员密码异常", e);
+            return Result.error(500, "系统内部错误");
+        }
+    }
+
+    /**
+     * 新增普通管理员（仅超级管理员）
+     */
+    @PostMapping("/add")
+    @Operation(summary = "新增普通管理员（仅超级管理员）")
+    public Result<?> addAdmin(@RequestBody @Validated AdminCreateDTO dto,
+                              HttpServletRequest request) {
+        try {
+            // 1. 校验当前登录者是超级管理员
+            Long superAdminId = adminPermissionUtil.checkSuperAdmin(request);
+            // 2. 执行创建逻辑
+            adminManageService.addAdmin(dto, superAdminId);
+            return Result.success("创建成功");
+        } catch (BusinessException e) {
+            return Result.error(e.getCode(), e.getMessage());
+        } catch (Exception e) {
+            log.error("新增管理员异常", e);
             return Result.error(500, "系统内部错误");
         }
     }
@@ -103,6 +128,27 @@ public class AdminManageController {
             return Result.error(e.getCode(), e.getMessage());
         } catch (Exception e) {
             log.error("编辑管理员异常", e);
+            return Result.error(500, "系统内部错误");
+        }
+    }
+
+    /**
+     * 删除普通管理员（仅超级管理员，支持批量）
+     */
+    @PostMapping("/delete")
+    @Operation(summary = "删除普通管理员（仅超级管理员，支持批量）")
+    public Result<?> deleteAdmins(@RequestBody @NotEmpty(message = "管理员ID列表不能为空") List<Long> adminIds,
+                                  HttpServletRequest request) {
+        try {
+            // 1. 校验当前登录者是超级管理员
+            Long superAdminId = adminPermissionUtil.checkSuperAdmin(request);
+            // 2. 执行批量删除逻辑
+            adminManageService.deleteAdmins(adminIds);
+            return Result.success("删除成功");
+        } catch (BusinessException e) {
+            return Result.error(e.getCode(), e.getMessage());
+        } catch (Exception e) {
+            log.error("删除管理员异常", e);
             return Result.error(500, "系统内部错误");
         }
     }

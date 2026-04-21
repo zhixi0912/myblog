@@ -45,6 +45,9 @@ public class AdminVO {
     @Schema(description = "管理员类型 1-超级 2-普通")
     private Integer adminType;
 
+    @Schema(description = "管理员类型名称")
+    private String adminTypeName;
+
     @Schema(description = "状态 0-禁用 1-正常")
     private Integer status;
 

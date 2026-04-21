@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.blog.commom.enumerate.AdminTypeEnum;
 import com.blog.commom.exception.BusinessException;
 import com.blog.commom.model.PageInfo;
+import com.blog.commom.model.dto.AdminCreateDTO;
 import com.blog.commom.model.dto.AdminEditDTO;
 import com.blog.commom.model.dto.AdminQueryDTO;
 import com.blog.commom.model.vo.AdminVO;
@@ -18,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -28,8 +30,8 @@ public class AdminManageServiceImpl implements AdminManageService {
     @Autowired
     private AdministratorMapper administratorMapper;
 
-    @Autowired
-    private PasswordUtil passwordUtil; // 自定义密码加密工具
+//    @Autowired
+//    private PasswordUtil PasswordUtil; // 自定义密码加密工具
 
     // 超级管理员：查询管理员列表
     @Override
@@ -52,7 +54,7 @@ public class AdminManageServiceImpl implements AdminManageService {
     // 超级管理员：重置普通管理员密码
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void resetAdminPassword(Long adminId, String newPassword, Long superAdminId) {
+    public void resetAdminPassword(Long adminId, Long superAdminId) {
         // 1. 查询被重置管理员
         Admin admin = administratorMapper.selectById(adminId);
         if (admin == null) {
@@ -62,16 +64,16 @@ public class AdminManageServiceImpl implements AdminManageService {
         if (AdminTypeEnum.SUPER_ADMIN.getCode().equals(admin.getAdminType())) {
             throw new BusinessException("不可重置超级管理员密码");
         }
-        // 3. 加密新密码
-        String encodedPwd = passwordUtil.encode(newPassword);
-        // 4. 更新密码+重置日志
+        // 3. 密码加密：默认重置为 123456
+        String encodedPwd = PasswordUtil.encode("123456");
+
+        // 4. 更新密码
         Admin updateAdmin = new Admin();
         updateAdmin.setId(adminId);
         updateAdmin.setPassword(encodedPwd);
-//        updateAdmin.setPasswordResetTime(new Date());
-//        updateAdmin.setPasswordResetBy(superAdminId);
         administratorMapper.updateById(updateAdmin);
-        log.info("超级管理员{}重置普通管理员{}密码", superAdminId, adminId);
+
+        log.info("超级管理员{}重置普通管理员{}密码为 123456", superAdminId, adminId);
     }
 
 
@@ -128,17 +130,55 @@ public class AdminManageServiceImpl implements AdminManageService {
             throw new BusinessException("管理员不存在");
         }
         // 校验原密码
-        if (!passwordUtil.matches(oldPassword, admin.getPassword())) {
+        if (!PasswordUtil.matches(oldPassword, admin.getPassword())) {
             throw new BusinessException("原密码错误");
         }
         // 加密新密码并更新
-        String encodedPwd = passwordUtil.encode(newPassword);
+        String encodedPwd = PasswordUtil.encode(newPassword);
         Admin updateAdmin = new Admin();
         updateAdmin.setId(adminId);
         updateAdmin.setPassword(encodedPwd);
 //        updateAdmin.setPasswordResetTime(new Date());
 //        updateAdmin.setPasswordResetBy(adminId); // 自己重置自己
         administratorMapper.updateById(updateAdmin);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void addAdmin(AdminCreateDTO dto, Long superAdminId) {
+        // 1. 校验用户名是否已存在 (防止唯一索引报错)
+        LambdaQueryWrapper<Admin> checkWrapper = new LambdaQueryWrapper<>();
+        checkWrapper.eq(Admin::getUsername, dto.getUsername());
+        if (administratorMapper.selectCount(checkWrapper) > 0) {
+            throw new BusinessException("用户名已存在");
+        }
+
+        // 2. 组装实体对象
+        Admin admin = new Admin();
+        admin.setUsername(dto.getUsername());
+
+        // 3. 密码加密：默认初始密码为 123456
+        String encodedPwd = PasswordUtil.encode("123456");
+        admin.setPassword(encodedPwd);
+
+        // 4. 填充基本信息
+        admin.setNickname(dto.getNickname());
+        admin.setAvatar(dto.getAvatar());
+        admin.setPhone(dto.getPhone());
+        admin.setEmail(dto.getEmail());
+        admin.setIntro(dto.getIntro());
+        Date now = new Date();
+        admin.setCreateTime(now);
+        // 5. 设置强制默认值 (防止前端绕过)
+        // 强制设为普通管理员
+        admin.setAdminType(AdminTypeEnum.NORMAL_ADMIN.getCode());
+        // 强制设为启用状态
+        admin.setStatus(1);
+
+        // 6. 插入数据库
+        administratorMapper.insert(admin);
+
+//        log.info("超级管理员{}创建了新普通管理员{}", dto.getUsername());
     }
 
     // 通用方法：查询管理员信息（过滤敏感字段）
@@ -156,16 +196,38 @@ public class AdminManageServiceImpl implements AdminManageService {
         AdminVO vo = new AdminVO();
         vo.setId(admin.getId());
         vo.setUsername(admin.getUsername());
-        vo.setNickname(AdminTypeEnum.getDescByCode(admin.getAdminType()));
+        vo.setNickname(admin.getNickname());
         vo.setAvatar(admin.getAvatar());
         vo.setPhone(admin.getPhone());
         vo.setEmail(admin.getEmail());
         vo.setIntro(admin.getIntro());
         vo.setAdminType(admin.getAdminType());
-//        vo.setAdminTypeName(AdminTypeEnum.getDescByCode(admin.getAdminType()));
+        vo.setAdminTypeName(AdminTypeEnum.getDescByCode(admin.getAdminType()));
         vo.setStatus(admin.getStatus());
         vo.setLastLoginTime(admin.getLastLoginTime());
         vo.setCreateTime(admin.getCreateTime());
         return vo;
+    }
+
+    // 超级管理员：批量删除普通管理员
+    @Override
+    @Transactional(rollbackFor = Exception.class) // 开启事务，保证要么全删成功，要么全不删
+    public void deleteAdmins(List<Long> adminIds) {
+        for (Long adminId : adminIds) {
+            // 1. 校验管理员是否存在
+            Admin admin = administratorMapper.selectById(adminId);
+            if (admin == null) {
+                throw new BusinessException("管理员ID " + adminId + " 不存在");
+            }
+
+            // 2. 核心校验：禁止删除超级管理员
+            if (AdminTypeEnum.SUPER_ADMIN.getCode().equals(admin.getAdminType())) {
+                throw new BusinessException("不可删除超级管理员账号");
+            }
+
+            // 3. 执行删除
+            administratorMapper.deleteById(adminId);
+            log.info("已删除普通管理员，ID: {}", adminId);
+        }
     }
 }
