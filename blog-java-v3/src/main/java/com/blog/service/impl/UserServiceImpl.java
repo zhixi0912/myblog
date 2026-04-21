@@ -300,4 +300,33 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
                 .collect(Collectors.toList());
         return removeByIds(ids);
     }
+
+    @Override
+    public UserVO getUserDetail(Long id) {
+        User user = getById(id);
+        if (user == null) {
+            throw new BusinessException(ResultEnum.USER_NOT_EXIST);
+        }
+        return toVO(user);
+    }
+
+    private UserVO toVO(User user) {
+        UserVO vo = new UserVO();
+        // 复制基础属性
+        BeanUtils.copyProperties(user, vo);
+
+        // 性别文字
+        if (user.getGender() == 1) {
+            vo.setGenderName("男");
+        } else if (user.getGender() == 2) {
+            vo.setGenderName("女");
+        } else {
+            vo.setGenderName("未知");
+        }
+
+        // 状态文字
+        vo.setStatusName(user.getStatus() == 1 ? "正常" : "禁用");
+
+        return vo;
+    }
 }

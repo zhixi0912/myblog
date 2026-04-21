@@ -34,4 +34,6 @@ public interface UserService extends IService<User> {
     boolean addUser(User user);
     boolean updateUser(User user);
     boolean deleteUsers(String idsStr);
+
+    UserVO getUserDetail(Long id);
 }

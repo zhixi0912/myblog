@@ -35,6 +35,12 @@ public class UserController {
         return Result.success(userService.userPage(dto));
     }
 
+    @GetMapping("/detail/{id}")
+    @Operation(summary = "查询访客用户详情（根据ID）")
+    public Result<UserVO> getUserDetail(@PathVariable Long id) {
+        return Result.success(userService.getUserDetail(id));
+    }
+
     @PostMapping("/add")
     @Operation(summary = "新增访客")
     public Result<?> add(@RequestBody User user, HttpServletRequest request) {

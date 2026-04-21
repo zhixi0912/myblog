@@ -1,31 +1,31 @@
 import request from "@/utils/request";
 
-class userAPI {
+class UserAPI {
   /**
    * 获取获取 访客信息
    *
    * @returns  访客名称、作者、状态
    */
-  static getArticleList() {
+  static getUserList() {
     return request<any, userInfo>({
-      url: "/api/user/page",
+      url: "/api/user/list",
       method: "get",
     });
   }
 
-   /**
+  /**
    * 获取获取 访客详情信息
    *
    * @returns  访客详情信息，包括状态和内容
    */
-  static getArticleDetail(id: string) {
+  static getUserDetail(id: string) {
     return request<any, userInfo>({
       url: `/api/user/detail/${id}`,
       method: "get",
     });
   }
 
-   /**
+  /**
    * 新增 访客
    *
    * @returns 登录用户昵称、头像信息，包括角色和权限
@@ -38,14 +38,14 @@ class userAPI {
     });
   }
 
-   /**
+  /**
    * 修改 访客
    *
    * @returns 登录用户昵称、头像信息，包括角色和权限
    */
-    static update(data: userInfo) {
+  static update(data: userInfo) {
     return request<any, userResult>({
-      url: "/api/user/edit",
+      url: "/api/user/update",
       method: "post",
       data: data,
     });
@@ -56,25 +56,21 @@ class userAPI {
    *
    * @returns 登录用户昵称、头像信息，包括角色和权限
    */
-    static deleteByIds(id: Array<number>) {
+  static deleteByIds(ids: Array<number>) {
     return request<any, userResult>({
-      url: `/api/user/delete/${id}`,
-      method: "delete"
+      url: `/api/user/delete`,
+      method: "delete",
+      data: ids,
     });
   }
-
 }
 
-
-export default userAPI;
+export default UserAPI;
 /**
  * user  访客类型定义
  */
 
-
-export interface userResult { 
-
-}
+export interface userResult {}
 
 /** 登录用户信息 */
 export interface userInfo {
@@ -99,7 +95,7 @@ export interface userInfo {
 
 /**  访客查询参数 */
 export interface userQueryParams {
-    /** 页码 */
+  /** 页码 */
   pageNum?: number;
   /** 页数 */
   pageSize?: number;
