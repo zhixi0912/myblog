@@ -37,7 +37,7 @@ public class ArticleController {
      */
     @PostMapping("/add")
     @Operation(summary = "新增文章", description = "新增文章（支持草稿/已发布状态）")
-    public Result<?> addArticle(@Valid @RequestBody ArticleDTO dto) {
+    public Result<?> addArticle(@RequestBody ArticleDTO dto) {
         try {
             articleService.addArticle(dto);
             return Result.success("新增文章成功");
@@ -55,7 +55,7 @@ public class ArticleController {
      */
     @PostMapping("/edit")
     @Operation(summary = "编辑文章", description = "编辑已有文章（支持状态修改）")
-    public Result<?> editArticle(@Valid @RequestBody ArticleDTO dto) {
+    public Result<?> editArticle(@RequestBody ArticleDTO dto) {
         try {
             if (dto.getId() == null) {
                 throw new BusinessException(ResultEnum.PARAM_NOT_COMPLETE);

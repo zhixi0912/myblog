@@ -42,18 +42,54 @@
         highlight-current-row
         :data="tableData"
         border
+        style="width: 100%"
         @selection-change="handleSelectionChange"
       >
-        <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="文章标题" prop="name" />
-        <el-table-column label="作者" prop="dictCode" />
-        <el-table-column label="状态" prop="status">
+        <el-table-column type="selection" width="55" fixed align="center" />
+        <el-table-column
+          label="文章标题"
+          prop="title"
+          width="220"
+          show-overflow-tooltip
+        />
+        <el-table-column
+          label="文章摘要"
+          prop="summary"
+          width="220"
+          show-overflow-tooltip
+        />
+        <el-table-column label="文章封面" prop="cover" width="220">
+          <template #default="scope">
+            <el-image
+              style="width: 30px; height: 30px"
+              :src="scope.row.cover"
+              :zoom-rate="1.2"
+              :max-scale="7"
+              :min-scale="0.2"
+              :preview-src-list="[scope.row.cover]"
+              show-progress
+              preview-teleported
+              fit="cover"
+            />
+          </template>
+        </el-table-column>
+        <el-table-column label="状态" prop="status" width="120">
           <template #default="scope">
             <el-tag :type="scope.row.status === 1 ? 'success' : 'info'">
               {{ scope.row.status === 1 ? "启用" : "禁用" }}
             </el-tag>
           </template>
         </el-table-column>
+        <el-table-column label="分类" prop="categoryId" width="220" />
+        <el-table-column label="作者" prop="authorId" width="220" />
+        <el-table-column label="浏览量" prop="viewCount" width="120" />
+        <el-table-column label="评论数" prop="commentCount" width="120" />
+        <el-table-column label="点赞数" prop="likeCount" width="120" />
+        <el-table-column label="收藏数" prop="collectCount" width="120" />
+        <el-table-column label="分享数" prop="shareCount" width="120" />
+        <el-table-column label="发布时间" prop="publishTime" width="220" />
+        <el-table-column label="创建时间" prop="createTime" width="220" />
+        <el-table-column label="更新时间" prop="updateTime" width="220" />
         <el-table-column fixed="right" label="操作" align="center" width="220">
           <template #default="scope">
             <el-button
@@ -65,7 +101,7 @@
               <template #icon>
                 <Collection />
               </template>
-              字典数据
+              文章详情
             </el-button>
 
             <el-button
@@ -111,12 +147,12 @@
         :rules="rules"
         label-width="80px"
       >
-        <el-form-item label="字典名称" prop="name">
-          <el-input v-model="formData.name" placeholder="请输入字典名称" />
+        <el-form-item label="文章标题" prop="title">
+          <el-input v-model="formData.title" placeholder="请输入文章标题" />
         </el-form-item>
 
-        <el-form-item label="字典编码" prop="dictCode">
-          <el-input v-model="formData.dictCode" placeholder="请输入字典编码" />
+        <el-form-item label="分类" prop="categoryId">
+          <el-input v-model="formData.categoryId" placeholder="请输入分类" />
         </el-form-item>
 
         <el-form-item label="状态">
@@ -125,12 +161,21 @@
             <el-radio :value="0">禁用</el-radio>
           </el-radio-group>
         </el-form-item>
-
-        <el-form-item label="备注">
+        <el-form-item label="文章封面">
+          <el-input v-model="formData.cover" placeholder="请输入文章封面" />
+        </el-form-item>
+        <el-form-item label="文章摘要">
           <el-input
-            v-model="formData.remark"
+            v-model="formData.summary"
             type="textarea"
-            placeholder="请输入备注"
+            placeholder="请输入文章摘要"
+          />
+        </el-form-item>
+        <el-form-item label="文章内容">
+          <el-input
+            v-model="formData.content"
+            type="textarea"
+            placeholder="请输入文章内容"
           />
         </el-form-item>
       </el-form>
@@ -189,12 +234,12 @@ const formData = reactive<ArticleForm>({
 
 // 验证规则
 const rules: FormRules = {
-  name: [{ required: true, message: "请输入字典名称", trigger: "blur" }],
-  dictCode: [{ required: true, message: "请输入字典编码", trigger: "blur" }],
+  title: [{ required: true, message: "请输入文章标题", trigger: "blur" }],
+  summary: [{ required: true, message: "请输入文章摘要", trigger: "blur" }],
 };
 
 /**
- * 加载字典列表数据
+ * 加载文章列表数据
  */
 function fetchData(): void {
   loading.value = true;
@@ -238,17 +283,17 @@ function handleSelectionChange(selection: ArticleItem[]): void {
 function handleCreateClick(): void {
   resetForm();
   dialogState.visible = true;
-  dialogState.title = "新增字典";
+  dialogState.title = "新增文章";
 }
 
 /**
  * 编辑按钮点击事件
- * @param id 字典ID
+ * @param id 文章ID
  */
 function handleEditClick(id: string): void {
   resetForm();
   dialogState.visible = true;
-  dialogState.title = "修改字典";
+  dialogState.title = "修改文章";
   ArticleAPI.getArticleDetail(id).then((data) => {
     Object.assign(formData, data);
   });
@@ -302,8 +347,8 @@ function closeDialog(): void {
 }
 
 /**
- * 删除字典
- * @param id 字典ID
+ * 删除文章
+ * @param id 文章ID
  */
 function handleDelete(id?: number): void {
   const attrGroupIds = [id || ids.value].join(",");
@@ -329,14 +374,14 @@ function handleDelete(id?: number): void {
 }
 
 /**
- * 打开字典数据页面
- * @param row 字典数据
+ * 打开文章数据页面
+ * @param row 文章数据
  */
 function openDictData(row: ArticleItem): void {
   try {
     const route = router.resolve({
-      name: "DictItem",
-      query: { dictCode: row.dictCode, title: `【${row.name}】字典数据` },
+      name: "Detail",
+      query: { id: row.id, title: `【${row.title}】文章数据` },
     });
     if (route.matched.length === 0) {
       ElMessage.error("路由未注册，请刷新页面后重试");

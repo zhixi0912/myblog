@@ -16,6 +16,11 @@ public class UserHolder {
         return TOKEN_HOLDER.get();
     }
 
+    public static Long getUserId() {
+        User user = TOKEN_HOLDER.get();
+        return user == null ? null : user.getId();
+    }
+
     public static void clear() {
         TOKEN_HOLDER.remove();
     }

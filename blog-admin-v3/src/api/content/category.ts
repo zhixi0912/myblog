@@ -56,10 +56,11 @@ class CategoryAPI {
    *
    * @returns 登录用户昵称、头像信息，包括角色和权限
    */
-  static deleteByIds(id: Array<number>) {
+  static deleteByIds(ids: Array<number>) {
     return request<any, categoryResult>({
-      url: `/api/article/category/delete/${id}`,
+      url: `/api/article/category/delete`,
       method: "delete",
+      data: ids,
     });
   }
 }

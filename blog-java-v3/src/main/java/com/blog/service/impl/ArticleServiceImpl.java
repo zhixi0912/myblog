@@ -1,5 +1,6 @@
 package com.blog.service.impl;
 
+import com.blog.commom.util.UserHolder;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 
@@ -31,13 +32,23 @@ public class ArticleServiceImpl implements ArticleService {
     @Override
     public void addArticle(ArticleDTO dto) {
         // 1. 参数校验：已发布状态必须传发布时间
-        if (dto.getStatus() == 1 && dto.getPublishTime() == null) {
-            throw new BusinessException(ResultEnum.PARAM_NOT_COMPLETE.getCode(), "已发布状态必须填写发布时间");
+        if (dto.getCategoryId() == null) {
+            throw new BusinessException(ResultEnum.PARAM_NOT_COMPLETE, "分类不能为空");
         }
+//        if (dto.getStatus() == 1 && dto.getPublishTime() == null) {
+//            throw new BusinessException(ResultEnum.PARAM_NOT_COMPLETE.getCode(), "已发布状态必须填写发布时间");
+//        }
 
         // 2. 封装实体
         Article article = new Article();
         BeanUtils.copyProperties(dto, article);
+
+        Long loginAdminId = UserHolder.getUserId();
+        if (loginAdminId == null) {
+            throw new BusinessException(ResultEnum.PERMISSION_EXPIRE);
+        }
+        article.setAuthorId(loginAdminId);
+
         article.setViewCount(0);
         article.setCommentCount(0);
         article.setLikeCount(0);
