@@ -1,339 +1,198 @@
 <template>
   <div class="page-container">
-    <el-card class="page-search" shadow="never">
-      <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-        <el-form-item label="关键字" prop="keywords">
-          <el-input
-            v-model="queryParams.keywords"
-            placeholder="字典标签/字典值"
-            clearable
-            @keyup.enter="handleQuery"
-          />
-        </el-form-item>
-
-        <el-form-item>
-          <el-button type="primary" icon="search" @click="handleQuery">搜索</el-button>
-          <el-button icon="refresh" @click="handleResetQuery">重置</el-button>
-        </el-form-item>
-      </el-form>
-    </el-card>
-
+    <!-- 顶部卡片 -->
     <el-card class="page-content" shadow="never">
+      <!-- 工具栏：切换编辑模式 + 保存 -->
       <div class="page-toolbar">
         <div class="page-toolbar__left">
-          <el-button type="success" icon="plus" @click="openDialog()">新增</el-button>
+          <el-button type="primary" icon="edit" @click="toggleEditMode">
+            {{ editMode ? "取消编辑" : "编辑文章" }}
+          </el-button>
+
           <el-button
-            type="danger"
-            :disabled="ids.length === 0"
-            icon="delete"
-            @click="handleDelete()"
+            v-if="editMode"
+            type="success"
+            icon="check"
+            @click="handleSubmit"
           >
-            删除
+            保存文章
           </el-button>
         </div>
       </div>
 
-      <el-table
-        v-loading="loading"
-        highlight-current-row
-        :data="tableData"
-        border
-        @selection-change="handleSelectionChange"
+      <!-- 文章表单 -->
+      <el-form
+        ref="dataFormRef"
+        :model="formData"
+        :rules="rules"
+        label-width="120px"
       >
-        <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="字典项标签" prop="label" />
-        <el-table-column label="字典项值" prop="value" />
-        <el-table-column label="排序" prop="sort" />
-        <el-table-column label="状态">
-          <template #default="scope">
-            <el-tag :type="scope.row.status === 1 ? 'success' : 'info'">
-              {{ scope.row.status === 1 ? "启用" : "禁用" }}
-            </el-tag>
-          </template>
-        </el-table-column>
-
-        <el-table-column fixed="right" label="操作" align="center" width="220">
-          <template #default="scope">
-            <el-button
-              type="primary"
-              link
-              size="small"
-              icon="edit"
-              @click.stop="openDialog(scope.row)"
-            >
-              编辑
-            </el-button>
-            <el-button
-              type="danger"
-              link
-              size="small"
-              icon="delete"
-              @click.stop="handleDelete(scope.row.id)"
-            >
-              删除
-            </el-button>
-          </template>
-        </el-table-column>
-      </el-table>
-
-      <pagination
-        v-if="total > 0"
-        v-model:total="total"
-        v-model:page="queryParams.pageNum"
-        v-model:limit="queryParams.pageSize"
-        @pagination="fetchData"
-      />
-    </el-card>
-
-    <el-dialog
-      v-model="dialogState.visible"
-      :title="dialogState.title"
-      width="600px"
-      @close="closeDialog"
-    >
-      <el-form ref="dataFormRef" :model="formData" :rules="rules" label-width="100px">
-        <el-form-item label="字典项标签" prop="label">
-          <el-input v-model="formData.label" placeholder="请输入字典标签" />
+        <!-- 标题 -->
+        <el-form-item label="文章标题" prop="title">
+          <el-input
+            v-model="formData.title"
+            :disabled="!editMode"
+            placeholder="请输入文章标题"
+          />
         </el-form-item>
-        <el-form-item label="字典项值" prop="value">
-          <el-input v-model="formData.value" placeholder="请输入字典值" />
+
+        <!-- 封面 -->
+        <el-form-item label="文章封面">
+          <div v-if="!editMode && formData.cover">
+            <el-image
+              style="width: 120px; height: 120px"
+              :src="formData.cover"
+              fit="cover"
+              preview-teleported
+            />
+          </div>
+          <el-input
+            v-else
+            v-model="formData.cover"
+            :disabled="!editMode"
+            placeholder="请输入封面URL"
+          />
         </el-form-item>
+
+        <!-- 摘要 -->
+        <el-form-item label="文章摘要" prop="summary">
+          <el-input
+            v-model="formData.summary"
+            :disabled="!editMode"
+            type="textarea"
+            :rows="2"
+            placeholder="请输入摘要"
+          />
+        </el-form-item>
+
+        <!-- 内容 -->
+        <el-form-item label="文章内容" prop="content">
+          <el-input
+            v-model="formData.content"
+            :disabled="!editMode"
+            type="textarea"
+            :rows="8"
+            placeholder="请输入文章内容"
+          />
+        </el-form-item>
+
+        <!-- 分类ID -->
+        <el-form-item label="分类ID" prop="categoryId">
+          <el-input
+            v-model="formData.categoryId"
+            :disabled="!editMode"
+            placeholder="文章分类ID"
+          />
+        </el-form-item>
+
+        <!-- 状态 -->
         <el-form-item label="状态">
-          <el-radio-group v-model="formData.status">
-            <el-radio :value="1">启用</el-radio>
-            <el-radio :value="0">禁用</el-radio>
-          </el-radio-group>
+          <el-tag :type="formData.status === 1 ? 'success' : 'info'">
+            {{ formData.status === 1 ? "已发布" : "草稿" }}
+          </el-tag>
         </el-form-item>
-        <el-form-item label="排序">
-          <el-input-number v-model="formData.sort" controls-position="right" />
+
+        <!-- 置顶 -->
+        <el-form-item label="是否置顶">
+          <el-tag :type="formData.isTop === 1 ? 'danger' : 'info'">
+            {{ formData.isTop === 1 ? "是" : "否" }}
+          </el-tag>
         </el-form-item>
-        <el-form-item>
-          <template #label>
-            <div class="flex-y-center">
-              标签类型
-              <el-tooltip>
-                <template #content>回显样式，为空时则显示 '文本'</template>
-                <el-icon class="ml-1 cursor-pointer">
-                  <QuestionFilled />
-                </el-icon>
-              </el-tooltip>
-            </div>
-          </template>
-          <el-select
-            v-model="formData.tagType"
-            placeholder="请选择标签类型"
-            clearable
-            @clear="formData.tagType = ''"
-          >
-            <template #label="{ value }">
-              <el-tag v-if="value" :type="value">
-                {{ formData.label ? formData.label : "字典标签" }}
-              </el-tag>
-            </template>
-            <!-- <el-option label="默认文本" value="" /> -->
-            <el-option v-for="type in tagType" :key="type" :label="type" :value="type as string">
-              <div flex-y-center gap-10px>
-                <el-tag :type="type">{{ formData.label ?? "字典标签" }}</el-tag>
-                <span>{{ type }}</span>
-              </div>
-            </el-option>
-          </el-select>
+
+        <!-- 发布时间 -->
+        <el-form-item label="发布时间" prop="publishTime">
+          <el-input
+            v-model="formData.publishTime"
+            :disabled="!editMode"
+            placeholder="发布时间"
+          />
+        </el-form-item>
+
+        <!-- 统计信息 -->
+        <el-form-item label="数据统计">
+          <div style="display: flex; gap: 10px">
+            <el-tag type="info">浏览 {{ formData.viewCount }}</el-tag>
+            <el-tag type="info">点赞 {{ formData.likeCount }}</el-tag>
+            <el-tag type="info">收藏 {{ formData.collectCount }}</el-tag>
+            <el-tag type="info">评论 {{ formData.commentCount }}</el-tag>
+          </div>
         </el-form-item>
       </el-form>
-
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="handleSubmit">确 定</el-button>
-          <el-button @click="closeDialog">取 消</el-button>
-        </div>
-      </template>
-    </el-dialog>
+    </el-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import DictAPI from "@/api/system/dict";
-import type { DictItemQueryParams, DictItem, DictItemForm } from "@/api/system/dict";
+import ArticleAPI from "@/api/content/article";
+import type { ArticleForm } from "@/api/content/article";
 import type { FormInstance, FormRules } from "element-plus";
 
 const route = useRoute();
-
-// 字典编码
-const dictCode = ref(route.query.dictCode as string);
-
-// 表单引用
-const queryFormRef = ref<FormInstance>();
 const dataFormRef = ref<FormInstance>();
 
-// 查询参数
-const queryParams = reactive<DictItemQueryParams>({
-  pageNum: 1,
-  pageSize: 10,
-});
-
-// 列表数据
-const tableData = ref<DictItem[]>();
-const total = ref(0);
-const loading = ref(false);
-const ids = ref<string[]>([]);
-
-// 弹窗状态
-const dialogState = reactive({
-  title: "",
-  visible: false,
-});
+// 编辑模式
+const editMode = ref(false);
 
 // 表单数据
-const formData = reactive<DictItemForm>({
-  sort: 1,
+const formData = ref<ArticleForm>({
+  title: "",
+  summary: "",
+  content: "",
+  cover: "",
+  categoryId: undefined,
+  authorId: undefined,
   status: 1,
-  tagType: "",
+  isTop: 0,
+  publishTime: "",
+  viewCount: 0,
+  likeCount: 0,
+  collectCount: 0,
+  commentCount: 0,
 });
 
-// 标签类型选项
-const tagType = ["primary", "success", "info", "warning", "danger"] as const;
-
-// 验证规则
+// 校验规则
 const rules: FormRules = {
-  value: [{ required: true, message: "请输入字典值", trigger: "blur" }],
-  label: [{ required: true, message: "请输入字典标签", trigger: "blur" }],
+  title: [{ required: true, message: "请输入文章标题", trigger: "blur" }],
+  content: [{ required: true, message: "请输入文章内容", trigger: "blur" }],
+  categoryId: [{ required: true, message: "请选择分类", trigger: "blur" }],
 };
 
 /**
- * 加载字典项列表数据
+ * 加载文章详情
  */
-function fetchData(): void {
-  loading.value = true;
-  DictAPI.getDictItemPage(dictCode.value, queryParams)
-    .then((data) => {
-      tableData.value = data.list;
-      total.value = data.total ?? 0;
-    })
-    .finally(() => {
-      loading.value = false;
-    });
-}
-
-/**
- * 查询按钮点击事件
- */
-function handleQuery(): void {
-  queryParams.pageNum = 1;
-  fetchData();
-}
-
-/**
- * 重置查询
- */
-function handleResetQuery(): void {
-  queryFormRef.value?.resetFields();
-  queryParams.pageNum = 1;
-  fetchData();
-}
-
-/**
- * 表格选择变化事件
- */
-function handleSelectionChange(selection: DictItem[]): void {
-  ids.value = selection.map((item) => item.id);
-}
-
-/**
- * 打开弹窗
- * @param row 字典项数据（编辑时传入）
- */
-function openDialog(row?: DictItem): void {
-  resetForm();
-  dialogState.visible = true;
-  dialogState.title = row ? "编辑字典值" : "新增字典项";
-
-  if (row?.id) {
-    DictAPI.getDictItemFormData(dictCode.value, row.id).then((data) => {
-      Object.assign(formData, data);
-    });
-  }
-}
-
-function resetForm(): void {
-  dataFormRef.value?.clearValidate();
-  formData.id = undefined;
-  formData.dictCode = dictCode.value;
-  formData.label = undefined;
-  formData.value = undefined;
-  formData.sort = 1;
-  formData.status = 1;
-  formData.tagType = "";
-}
-
-/**
- * 提交表单
- */
-function handleSubmit(): void {
-  dataFormRef.value?.validate((isValid) => {
-    if (isValid) {
-      loading.value = true;
-      const id = formData.id;
-
-      formData.dictCode = dictCode.value;
-      if (id) {
-        DictAPI.updateDictItem(dictCode.value, id, formData)
-          .then(() => {
-            ElMessage.success("修改成功");
-            closeDialog();
-            handleQuery();
-          })
-          .finally(() => (loading.value = false));
-      } else {
-        DictAPI.createDictItem(dictCode.value, formData)
-          .then(() => {
-            ElMessage.success("新增成功");
-            closeDialog();
-            handleQuery();
-          })
-          .finally(() => (loading.value = false));
-      }
-    }
+function loadArticleDetail() {
+  const id = route.query.id;
+  ArticleAPI.getArticleDetail(id).then((res) => {
+    formData.value = res;
   });
 }
 
 /**
- * 关闭弹窗
+ * 切换编辑模式
  */
-function closeDialog(): void {
-  dialogState.visible = false;
-  dataFormRef.value?.resetFields();
-  resetForm();
+function toggleEditMode() {
+  editMode.value = !editMode.value;
 }
 
 /**
- * 删除字典项
- * @param id 字典项ID
+ * 提交保存
  */
-function handleDelete(id?: number): void {
-  const itemIds = [id || ids.value].join(",");
-
-  if (!itemIds) {
-    ElMessage.warning("请勾选删除项");
-    return;
-  }
-  ElMessageBox.confirm("确认删除已选中的数据项?", "警告", {
-    confirmButtonText: "确定",
-    cancelButtonText: "取消",
-    type: "warning",
-  }).then(
-    () => {
-      DictAPI.deleteDictItems(dictCode.value, itemIds).then(() => {
-        ElMessage.success("删除成功");
-        handleResetQuery();
-      });
-    },
-    () => {
-      ElMessage.info("已取消删除");
+function handleSubmit() {
+  dataFormRef.value?.validate(async (valid) => {
+    if (valid) {
+      await ArticleAPI.update(formData.value);
+      ElMessage.success("保存成功");
+      editMode.value = false;
+      loadArticleDetail();
     }
-  );
+  });
 }
 
 onMounted(() => {
-  handleQuery();
+  loadArticleDetail();
 });
 </script>
+
+<style scoped>
+/* 完全沿用你现有样式 */
+</style>

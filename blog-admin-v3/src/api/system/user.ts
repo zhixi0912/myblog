@@ -18,10 +18,11 @@ class UserAPI {
    *
    * @returns  访客详情信息，包括状态和内容
    */
-  static getUserDetail(id: string) {
+  static getUserDetail(ids: string) {
     return request<any, userInfo>({
-      url: `/api/user/detail/${id}`,
+      url: `/api/user/detail`,
       method: "get",
+      data: ids,
     });
   }
 
