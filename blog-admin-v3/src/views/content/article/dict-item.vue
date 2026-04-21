@@ -3,7 +3,7 @@
     <!-- 顶部卡片 -->
     <el-card class="page-content" shadow="never">
       <!-- 工具栏：切换编辑模式 + 保存 -->
-      <div class="page-toolbar">
+      <div class="page-toolbar flex">
         <div class="page-toolbar__left">
           <el-button type="primary" icon="edit" @click="toggleEditMode">
             {{ editMode ? "取消编辑" : "编辑文章" }}
@@ -16,6 +16,17 @@
             @click="handleSubmit"
           >
             保存文章
+          </el-button>
+        </div>
+
+        <div class="page-toolbar__right">
+          <el-button
+            v-if="!editMode"
+            type="primary"
+            icon="DArrowLeft"
+            @click="handleBlock"
+          >
+            返回文章列表
           </el-button>
         </div>
       </div>
@@ -128,6 +139,7 @@ import type { ArticleForm } from "@/api/content/article";
 import type { FormInstance, FormRules } from "element-plus";
 
 const route = useRoute();
+const router = useRouter();
 const dataFormRef = ref<FormInstance>();
 
 // 编辑模式
@@ -188,6 +200,9 @@ function handleSubmit() {
   });
 }
 
+function handleBlock() {
+  router.push("/content/article");
+}
 onMounted(() => {
   loadArticleDetail();
 });

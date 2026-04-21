@@ -2,7 +2,7 @@
 <template>
   <el-menu
     ref="menuRef"
-    :default-active="currentRoute.path"
+    :default-active="getActivePath()"
     :collapse="!appStore.sidebar.opened"
     :background-color="variables['menu-background']"
     :text-color="variables['menu-text']"
@@ -50,7 +50,14 @@ const props = defineProps({
 const mode = computed(() => {
   return settingsStore.layout === LayoutEnum.TOP ? "horizontal" : "vertical";
 });
-
+//临时处理字典数据路由菜单高亮
+function getActivePath() {
+  if (currentRoute.path.includes("/content/detail")) {
+    return "/content/article";
+  } else {
+    return currentRoute.path;
+  }
+}
 /**
  * 解析路径
  *
