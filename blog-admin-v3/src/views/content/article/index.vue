@@ -51,7 +51,11 @@
           prop="title"
           width="220"
           show-overflow-tooltip
-        />
+        >
+          <template #default="scope">
+            <span @click="openDictData(scope.row)">{{ scope.row.title }}</span>
+          </template>
+        </el-table-column>
         <el-table-column
           label="文章摘要"
           prop="summary"
