@@ -13,7 +13,7 @@ import java.util.List;
 public interface ArticleCategoryService {
     void addCategory(ArticleCategoryDTO dto, HttpServletRequest request);
     void editCategory(ArticleCategoryDTO dto);
-    void deleteCategory(Long id);
+    void deleteCategory(String attrGroupIds);
     PageInfo<ArticleCategoryVO, ?> pageCategory(PageQueryDTO dto);
     List<ArticleCategoryVO> listAllCategory();
     ArticleCategoryVO getCategoryById(Long id);

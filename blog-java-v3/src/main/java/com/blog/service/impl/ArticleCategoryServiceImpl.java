@@ -1,5 +1,6 @@
 package com.blog.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.blog.commom.enumerate.ResultEnum;
 import com.blog.commom.exception.BusinessException;
 import com.blog.commom.model.PageInfo;
@@ -7,10 +8,13 @@ import com.blog.commom.model.dto.ArticleCategoryDTO;
 import com.blog.commom.model.dto.PageQueryDTO;
 import com.blog.commom.model.vo.ArticleCategoryVO;
 import com.blog.commom.util.AdminPermissionUtil;
+import com.blog.controller.ArticleController;
 import com.blog.entity.Admin;
+import com.blog.entity.Article;
 import com.blog.entity.ArticleCategory;
 import com.blog.mapper.AdministratorMapper;
 import com.blog.mapper.ArticleCategoryMapper;
+import com.blog.mapper.ArticleMapper;
 import com.blog.service.ArticleCategoryService;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,6 +22,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -27,6 +32,9 @@ public class ArticleCategoryServiceImpl implements ArticleCategoryService {
 
     @Resource
     private ArticleCategoryMapper articleCategoryMapper;
+
+    @Resource
+    private ArticleMapper articleMapper;
 
     @Resource
     private AdministratorMapper adminMapper;
@@ -96,23 +104,37 @@ public class ArticleCategoryServiceImpl implements ArticleCategoryService {
     }
 
     @Override
-    public void deleteCategory(Long id) {
-        // 1. 校验存在
-        ArticleCategory category = articleCategoryMapper.selectByPrimaryKey(id);
-        if (category == null) {
-            throw new BusinessException(ResultEnum.RESULT_DATA_NONE);
-        }
+    public void deleteCategory(String attrGroupIds) {
+        List<Long> idList = Arrays.stream(attrGroupIds.split(","))
+                .map(Long::valueOf)
+                .toList();
 
-        // 2. 校验子分类
-        PageQueryDTO childQuery = new PageQueryDTO();
-        // 需在PageQueryDTO新增parentId字段，或新增Mapper方法查询子分类
-        Long childCount = articleCategoryMapper.selectCategoryTotal(childQuery); // 需调整，仅示例
-        if (childCount > 0) {
-            throw new BusinessException(ResultEnum.BUSINESS_ERROR.getCode(), "该分类下有子分类，禁止删除");
-        }
+        for (Long id : idList) {
+            // 1. 校验分类存在（用BaseMapper的selectById，替代selectByPrimaryKey也可以）
+            ArticleCategory category = articleCategoryMapper.selectById(id);
+            if (category == null) {
+                throw new BusinessException(ResultEnum.RESULT_DATA_NONE);
+            }
 
-        // 3. 删除
-        articleCategoryMapper.deleteByPrimaryKey(id);
+            // 2. 校验子分类（BaseMapper原生selectCount，无XML依赖）
+            LambdaQueryWrapper<ArticleCategory> childQuery = new LambdaQueryWrapper<>();
+            childQuery.eq(ArticleCategory::getParentId, id);
+            Long childCount = articleCategoryMapper.selectCount(childQuery);
+            if (childCount > 0) {
+                throw new BusinessException(ResultEnum.BUSINESS_ERROR, "该分类下存在子分类，禁止删除");
+            }
+
+            // 3. 校验文章（BaseMapper原生selectCount，无XML依赖）
+            LambdaQueryWrapper<Article> articleQuery = new LambdaQueryWrapper<>();
+            articleQuery.eq(Article::getCategoryId, id);
+            Long articleCount = articleMapper.selectCount(articleQuery); // 现在走BaseMapper的方法
+            if (articleCount > 0) {
+                throw new BusinessException(ResultEnum.BUSINESS_ERROR, "该分类下存在文章，无法删除");
+            }
+
+            // 4. 执行删除（用BaseMapper的deleteById，更优雅）
+            articleCategoryMapper.deleteById(id);
+        }
     }
 
     // ========== 核心：直接实现PageInfo分页，无转换 ==========

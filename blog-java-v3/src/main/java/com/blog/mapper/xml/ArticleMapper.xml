@@ -223,6 +223,12 @@
             AND author_id = #{authorId}
         </if>
     </select>
+    <select id="selectCount" parameterType="com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper" resultType="java.lang.Long">
+        SELECT COUNT(*) FROM article
+        <where>
+            ${ew.sqlSegment}
+        </where>
+    </select>
 
     <!-- 更新阅读量 -->
     <update id="incrementViewCount">

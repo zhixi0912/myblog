@@ -1,5 +1,7 @@
 package com.blog.mapper;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.blog.commom.model.dto.ArticlePageQueryDTO;
 import com.blog.entity.Article;
 import io.lettuce.core.dynamic.annotation.Param;
@@ -12,7 +14,7 @@ import java.util.List;
 * @createDate 2026-04-17 10:43:46
 * @Entity com.blog.entity.Article
 */
-public interface ArticleMapper {
+public interface ArticleMapper extends BaseMapper<Article> {
 
     int deleteByPrimaryKey(Long id);
 
@@ -65,4 +67,6 @@ public interface ArticleMapper {
      * @return 影响行数
      */
     int incrementCollectCount(@Param("id") Long id);
+
+
 }

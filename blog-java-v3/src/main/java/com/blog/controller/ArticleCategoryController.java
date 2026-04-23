@@ -1,5 +1,6 @@
 package com.blog.controller;
 
+import cn.hutool.core.util.StrUtil;
 import com.blog.commom.enumerate.ResultEnum;
 import com.blog.commom.exception.BusinessException;
 import com.blog.commom.model.PageInfo;
@@ -18,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/article/category")
@@ -76,17 +78,16 @@ public class ArticleCategoryController {
     /**
      * 删除文章分类
      */
-    @DeleteMapping("/delete/{id}")
-    @Operation(summary = "删除文章分类", description = "删除分类（有子分类禁止删除）")
-    public Result<?> deleteCategory(
-            @Parameter(description = "分类ID", required = true)
-            @PathVariable Long id) {
+    @DeleteMapping("/delete")
+    @Operation(summary = "删除文章分类", description = "删除分类（支持批量，有子分类/文章禁止删除）")
+    public Result<?> deleteCategory(@RequestBody String attrGroupIds) {
         try {
-            // 校验删除ID非空
-            if (id == null || id <= 0) {
+            // 校验参数非空
+            if (StrUtil.isBlank(attrGroupIds)) {
                 throw new BusinessException(ResultEnum.PARAM_IS_INVALID);
             }
-            articleCategoryService.deleteCategory(id);
+
+            articleCategoryService.deleteCategory(attrGroupIds);
             return Result.success("删除分类成功");
         } catch (BusinessException e) {
             log.error("删除分类业务异常：{}", e.getMessage(), e);
