@@ -6,10 +6,11 @@ class ArticleAPI {
    *
    * @returns 文章名称、作者、状态
    */
-  static getArticleList() {
+  static getArticleList(queryParams?: ArticleQueryParams) {
     return request<any, ArticleInfo>({
       url: "/api/article/page",
       method: "get",
+      params: queryParams,
     });
   }
 

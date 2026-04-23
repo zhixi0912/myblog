@@ -93,11 +93,16 @@
             />
           </template>
         </el-table-column>
-        <el-table-column label="状态" prop="status" width="120">
+        <el-table-column label="状态" prop="status" width="220">
           <template #default="scope">
-            <el-tag :type="scope.row.status === 1 ? 'success' : 'info'">
-              {{ scope.row.status === 1 ? "启用" : "禁用" }}
-            </el-tag>
+            <el-switch
+              v-model="scope.row.status"
+              :active-value="1"
+              :inactive-value="0"
+              active-text="已发布"
+              inactive-text="草稿"
+              @change="handleStatusChange(scope.row)"
+            />
           </template>
         </el-table-column>
         <el-table-column label="分类" prop="categoryName" width="220" />
@@ -280,7 +285,18 @@ function handleQuery(): void {
   queryParams.pageNum = 1;
   fetchData();
 }
-
+// 切换文章状态（草稿 / 已发布）
+const handleStatusChange = async (row: any) => {
+  try {
+    // 这里调用你后端的更新接口
+    await ArticleAPI.update(row);
+    ElMessage.success("文章发布成功");
+  } catch (err) {
+    // 失败后回显
+    row.status = row.status === "1" ? "0" : "1";
+    ElMessage.error("文章发布失败");
+  }
+};
 /**
  * 重置查询
  */

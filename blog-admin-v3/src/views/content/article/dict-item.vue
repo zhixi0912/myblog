@@ -121,29 +121,37 @@
           </el-select>
         </el-form-item>
 
-        <!-- 状态：新增模式显示下拉框，详情模式显示标签 -->
+        <!-- 状态：开关按钮 -->
         <el-form-item label="状态" prop="status" v-if="editMode || !isDetailMode">
-          <el-select v-model="formData.status" placeholder="请选择状态">
-            <el-option label="草稿" value="0" />
-            <el-option label="已发布" value="1" />
-          </el-select>
+          <el-switch
+            v-model="formData.status"
+            :active-value="1"
+            :inactive-value="0"
+            active-text="已发布"
+            inactive-text="草稿"
+            style="--el-switch-active-color:#409eff;"
+          />
         </el-form-item>
         <el-form-item label="状态" v-else>
-          <el-tag :type="formData.status === 1 ? 'success' : 'info'">
-            {{ formData.status === 1 ? "已发布" : "草稿" }}
+          <el-tag :type="formData.status === '1' ? 'success' : 'info'">
+            {{ formData.status === '1' ? "已发布" : "草稿" }}
           </el-tag>
         </el-form-item>
 
-        <!-- 置顶：新增模式显示下拉框，详情模式显示标签 -->
+        <!-- 置顶：开关按钮 -->
         <el-form-item label="是否置顶" prop="isTop" v-if="editMode || !isDetailMode">
-          <el-select v-model="formData.isTop" placeholder="请选择是否置顶">
-            <el-option label="否" value="0" />
-            <el-option label="是" value="1" />
-          </el-select>
+          <el-switch
+            v-model="formData.isTop"
+            :active-value="1"
+            :inactive-value="0"
+            active-text="是"
+            inactive-text="否"
+            style="--el-switch-active-color:#f56c6c;"
+          />
         </el-form-item>
         <el-form-item label="是否置顶" v-else>
-          <el-tag :type="formData.isTop === 1 ? 'danger' : 'info'">
-            {{ formData.isTop === 1 ? "是" : "否" }}
+          <el-tag :type="formData.isTop === '1' ? 'danger' : 'info'">
+            {{ formData.isTop === '1' ? "是" : "否" }}
           </el-tag>
         </el-form-item>
 
@@ -203,8 +211,8 @@ const formData = ref<ArticleForm>({
   cover: "",
   categoryId: undefined,
   authorId: undefined,
-  status: "0", // 默认已发布
-  isTop: "0", // 默认不置顶
+  status: 0, // 默认已发布
+  isTop: 0, // 默认不置顶
   publishTime: "",
   viewCount: 0,
   likeCount: 0,
