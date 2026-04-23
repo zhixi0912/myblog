@@ -63,20 +63,15 @@
         <!-- 封面 -->
         <el-form-item label="文章封面">
           <div v-if="isDetailMode && !editMode && formData.cover">
-            <!-- <el-image
+            <el-image
               style="width: 120px; height: 120px"
               :src="formData.cover"
               fit="cover"
               preview-teleported
-            /> -->
-            <SingleImageUpload v-model="formData.cover" :disabled="isDetailMode && !editMode" />
+            />
+            
           </div>
-          <el-input
-            v-else
-            v-model="formData.cover"
-            :disabled="isDetailMode && !editMode"
-            placeholder="请输入封面URL"
-          />
+          <SingleImageUpload v-else v-model="formData.cover" :disabled="isDetailMode && !editMode" class="cover-box" />
         </el-form-item>
 
         <!-- 摘要 -->
@@ -323,5 +318,7 @@ onMounted(() => {
 .flex {
   display: flex;
 }
-
+.cover-box {
+  overflow: hidden;
+}
 </style>

@@ -83,6 +83,7 @@
             <el-image
               style="width: 30px; height: 30px"
               :src="scope.row.cover"
+              @error="handleImageError"
               :zoom-rate="1.2"
               :max-scale="7"
               :min-scale="0.2"
@@ -262,7 +263,9 @@ const rules: FormRules = {
   title: [{ required: true, message: "请输入文章标题", trigger: "blur" }],
   summary: [{ required: true, message: "请输入文章摘要", trigger: "blur" }],
 };
-
+const handleImageError = (e: Event) => {
+  console.log('图片加载失败', e);
+};
 /**
  * 加载文章列表数据
  */
