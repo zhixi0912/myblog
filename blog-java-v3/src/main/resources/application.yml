@@ -12,7 +12,16 @@ spring:
 
 
 
-
+aliyun:
+  oss:
+    # 你的Bucket所在地域
+    endpoint: oss-cn-hangzhou.aliyuncs.com
+    # 你的Bucket名称
+    bucketName: rbac-avatar
+    # 访问密钥（从环境变量/配置中心读取更安全）
+    accessKeyId: miss***
+    accessKeySecret: miss***
+    url: https://rbac-avatar.oss-cn-hangzhou.aliyuncs.com/
 
 
 wechat:

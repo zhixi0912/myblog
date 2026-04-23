@@ -63,12 +63,13 @@
         <!-- 封面 -->
         <el-form-item label="文章封面">
           <div v-if="isDetailMode && !editMode && formData.cover">
-            <el-image
+            <!-- <el-image
               style="width: 120px; height: 120px"
               :src="formData.cover"
               fit="cover"
               preview-teleported
-            />
+            /> -->
+            <SingleImageUpload v-model="formData.cover" />
           </div>
           <el-input
             v-else

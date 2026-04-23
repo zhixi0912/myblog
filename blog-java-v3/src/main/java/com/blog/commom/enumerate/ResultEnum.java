@@ -34,7 +34,10 @@ public enum ResultEnum {
     FILE_MAX_SIZE_OVERFLOW(40003, "上传尺寸过大"),
     FILE_ACCEPT_NOT_SUPPORT(40004, "上传文件格式不支持"),
     ACCESS_LIMIT_REACHED(40005, "访问频率超过限制"),
-
+    FILE_EMPTY(40006, "上传文件不能为空"),
+    FILE_UPLOAD_FAIL(40007, "文件上传失败"),
+    FILE_DELETE_FAIL(40008, "文件删除失败"),
+    FILE_DOWNLOAD_FAIL(40009, "文件下载失败"),
 
     /* 数据错误：50001-599999 */
     RESULT_DATA_NONE(50001, "数据未找到"),
