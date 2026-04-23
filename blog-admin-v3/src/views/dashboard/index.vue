@@ -7,18 +7,34 @@
       <div class="flex flex-wrap">
         <!-- 左侧问候语区域 -->
         <div class="flex-1 flex items-start">
-          <div style="width: 80px; height: 80px; overflow: hidden; border-radius: 50%">
+          <div
+            style="
+              width: 80px;
+              height: 80px;
+              overflow: hidden;
+              border-radius: 50%;
+            "
+          >
             <img
               :src="userStore.userInfo.avatar + '?imageView2/1/w/80/h/80'"
               class="w80px h80px rounded-full"
-              style="width: 100%; height: 100%; object-fit: cover; object-position: center"
+              style="
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+              "
             />
           </div>
           <div class="ml-5">
-            <p class="text-base font-semibold text-[--el-text-color-primary] leading-tight">
+            <p
+              class="text-base font-semibold text-[--el-text-color-primary] leading-tight"
+            >
               {{ greetings }}
             </p>
-            <p class="text-sm text-gray">今日天气晴朗，气温在15℃至25℃之间，东南风。</p>
+            <p class="text-sm text-gray">
+              今日天气晴朗，气温在15℃至25℃之间，东南风。
+            </p>
           </div>
         </div>
 
@@ -32,15 +48,24 @@
                 仓库
               </div>
               <div class="mt-3 whitespace-nowrap">
-                <el-link href="https://gitee.com/youlaiorg/vue3-element-admin" target="_blank">
+                <el-link
+                  href="https://gitee.com/youlaiorg/vue3-element-admin"
+                  target="_blank"
+                >
                   <div class="i-svg:gitee text-lg color-#F76560" />
                 </el-link>
                 <el-divider direction="vertical" />
-                <el-link href="https://github.com/youlaitech/vue3-element-admin" target="_blank">
+                <el-link
+                  href="https://github.com/youlaitech/vue3-element-admin"
+                  target="_blank"
+                >
                   <div class="i-svg:github text-lg color-#4080FF" />
                 </el-link>
                 <el-divider direction="vertical" />
-                <el-link href="https://gitcode.com/youlai/vue3-element-admin" target="_blank">
+                <el-link
+                  href="https://gitcode.com/youlai/vue3-element-admin"
+                  target="_blank"
+                >
                   <div class="i-svg:gitcode text-lg color-#FF9A2E" />
                 </el-link>
               </div>
@@ -53,7 +78,10 @@
                 文档
               </div>
               <div class="mt-3 whitespace-nowrap">
-                <el-link href="https://juejin.cn/post/7228990409909108793" target="_blank">
+                <el-link
+                  href="https://juejin.cn/post/7228990409909108793"
+                  target="_blank"
+                >
                   <div class="i-svg:juejin text-lg" />
                 </el-link>
                 <el-divider direction="vertical" />
@@ -64,7 +92,10 @@
                   <div class="i-svg:csdn text-lg" />
                 </el-link>
                 <el-divider direction="vertical" />
-                <el-link href="https://www.cnblogs.com/haoxianrui/p/17331952.html" target="_blank">
+                <el-link
+                  href="https://www.cnblogs.com/haoxianrui/p/17331952.html"
+                  target="_blank"
+                >
                   <div class="i-svg:cnblogs text-lg" />
                 </el-link>
               </div>
@@ -77,7 +108,10 @@
                 视频
               </div>
               <div class="mt-3 whitespace-nowrap">
-                <el-link href="https://www.bilibili.com/video/BV1eFUuYyEFj" target="_blank">
+                <el-link
+                  href="https://www.bilibili.com/video/BV1eFUuYyEFj"
+                  target="_blank"
+                >
                   <div class="i-svg:bilibili text-lg" />
                 </el-link>
               </div>
@@ -89,29 +123,50 @@
         <div class="w-full sm:hidden mt-3">
           <div class="flex justify-end space-x-4 overflow-x-auto">
             <!-- 仓库图标 -->
-            <el-link href="https://gitee.com/youlaiorg/vue3-element-admin" target="_blank">
+            <el-link
+              href="https://gitee.com/youlaiorg/vue3-element-admin"
+              target="_blank"
+            >
               <div class="i-svg:gitee text-lg color-#F76560" />
             </el-link>
-            <el-link href="https://github.com/youlaitech/vue3-element-admin" target="_blank">
+            <el-link
+              href="https://github.com/youlaitech/vue3-element-admin"
+              target="_blank"
+            >
               <div class="i-svg:github text-lg color-#4080FF" />
             </el-link>
-            <el-link href="https://gitcode.com/youlai/vue3-element-admin" target="_blank">
+            <el-link
+              href="https://gitcode.com/youlai/vue3-element-admin"
+              target="_blank"
+            >
               <div class="i-svg:gitcode text-lg color-#FF9A2E" />
             </el-link>
 
             <!-- 文档图标 -->
-            <el-link href="https://juejin.cn/post/7228990409909108793" target="_blank">
+            <el-link
+              href="https://juejin.cn/post/7228990409909108793"
+              target="_blank"
+            >
               <div class="i-svg:juejin text-lg" />
             </el-link>
-            <el-link href="https://youlai.blog.csdn.net/article/details/130191394" target="_blank">
+            <el-link
+              href="https://youlai.blog.csdn.net/article/details/130191394"
+              target="_blank"
+            >
               <div class="i-svg:csdn text-lg" />
             </el-link>
-            <el-link href="https://www.cnblogs.com/haoxianrui/p/17331952.html" target="_blank">
+            <el-link
+              href="https://www.cnblogs.com/haoxianrui/p/17331952.html"
+              target="_blank"
+            >
               <div class="i-svg:cnblogs text-lg" />
             </el-link>
 
             <!-- 视频图标 -->
-            <el-link href="https://www.bilibili.com/video/BV1eFUuYyEFj" target="_blank">
+            <el-link
+              href="https://www.bilibili.com/video/BV1eFUuYyEFj"
+              target="_blank"
+            >
               <div class="i-svg:bilibili text-lg" />
             </el-link>
           </div>
@@ -129,11 +184,19 @@
         >
           <template #header>
             <div class="flex-x-between">
-              <span class="text-xs font-medium text-[--el-text-color-secondary]">在线用户</span>
+              <span
+                class="text-xs font-medium text-[--el-text-color-secondary]"
+              >
+                在线用户
+              </span>
               <el-tag
                 size="small"
                 :type="
-                  isConnected ? 'success' : connectionState === 'CONNECTING' ? 'warning' : 'danger'
+                  isConnected
+                    ? 'success'
+                    : connectionState === 'CONNECTING'
+                      ? 'warning'
+                      : 'danger'
                 "
                 effect="plain"
                 class="inline-flex"
@@ -145,7 +208,9 @@
 
           <div class="mt-2 flex-1 flex items-end">
             <div class="flex items-baseline gap-1.5">
-              <span class="text-xl font-semibold tracking-wide">{{ onlineUserCount }}</span>
+              <span class="text-xl font-semibold tracking-wide">
+                {{ onlineUserCount }}
+              </span>
               <span class="text-xs text-[--el-text-color-secondary]">人</span>
             </div>
           </div>
@@ -165,13 +230,19 @@
               <template #header>
                 <div>
                   <el-skeleton-item variant="h3" style="width: 40%" />
-                  <el-skeleton-item variant="rect" style="float: right; width: 1em; height: 1em" />
+                  <el-skeleton-item
+                    variant="rect"
+                    style="float: right; width: 1em; height: 1em"
+                  />
                 </div>
               </template>
 
               <div class="flex-x-between">
                 <el-skeleton-item variant="text" style="width: 30%" />
-                <el-skeleton-item variant="circle" style="width: 2em; height: 2em" />
+                <el-skeleton-item
+                  variant="circle"
+                  style="width: 2em; height: 2em"
+                />
               </div>
               <div class="mt-5 flex-x-between">
                 <el-skeleton-item variant="text" style="width: 50%" />
@@ -186,7 +257,9 @@
             >
               <template #header>
                 <div class="flex-x-between">
-                  <span class="text-xs font-medium text-[--el-text-color-secondary]">
+                  <span
+                    class="text-xs font-medium text-[--el-text-color-secondary]"
+                  >
                     访客数 UV
                   </span>
                   <el-tag type="success" size="small">日</el-tag>
@@ -200,7 +273,10 @@
                   </span>
                   <span
                     v-if="uvGrowthText !== null"
-                    :class="['text-xs', computeGrowthRateClass(visitOverviewData.uvGrowthRate)]"
+                    :class="[
+                      'text-xs',
+                      computeGrowthRateClass(visitOverviewData.uvGrowthRate),
+                    ]"
                   >
                     <el-icon
                       v-if="
@@ -233,13 +309,19 @@
               <template #header>
                 <div>
                   <el-skeleton-item variant="h3" style="width: 40%" />
-                  <el-skeleton-item variant="rect" style="float: right; width: 1em; height: 1em" />
+                  <el-skeleton-item
+                    variant="rect"
+                    style="float: right; width: 1em; height: 1em"
+                  />
                 </div>
               </template>
 
               <div class="flex-x-between">
                 <el-skeleton-item variant="text" style="width: 30%" />
-                <el-skeleton-item variant="circle" style="width: 2em; height: 2em" />
+                <el-skeleton-item
+                  variant="circle"
+                  style="width: 2em; height: 2em"
+                />
               </div>
               <div class="mt-5 flex-x-between">
                 <el-skeleton-item variant="text" style="width: 50%" />
@@ -254,7 +336,9 @@
             >
               <template #header>
                 <div class="flex-x-between">
-                  <span class="text-xs font-medium text-[--el-text-color-secondary]">
+                  <span
+                    class="text-xs font-medium text-[--el-text-color-secondary]"
+                  >
                     浏览量 PV
                   </span>
                   <el-tag type="primary" size="small">日</el-tag>
@@ -268,7 +352,10 @@
                   </span>
                   <span
                     v-if="pvGrowthText !== null"
-                    :class="['text-xs', computeGrowthRateClass(visitOverviewData.pvGrowthRate)]"
+                    :class="[
+                      'text-xs',
+                      computeGrowthRateClass(visitOverviewData.pvGrowthRate),
+                    ]"
                   >
                     <el-icon
                       v-if="
@@ -349,7 +436,9 @@
                     v-else-if="item.icon"
                     :class="`i-svg:${item.icon} text-lg text-[--el-color-primary]`"
                   />
-                  <el-icon v-else class="text-lg text-[--el-color-primary]"><Menu /></el-icon>
+                  <el-icon v-else class="text-lg text-[--el-color-primary]">
+                    <Menu />
+                  </el-icon>
                 </div>
                 <!-- 标题 -->
                 <span class="text-sm truncate flex-1 leading-tight">
@@ -359,12 +448,22 @@
             </div>
 
             <!-- 空状态 -->
-            <div v-else class="flex flex-col items-center justify-center flex-1 py-16">
-              <el-icon :size="48" class="text-[--el-text-color-placeholder] mb-4">
+            <div
+              v-else
+              class="flex flex-col items-center justify-center flex-1 py-16"
+            >
+              <el-icon
+                :size="48"
+                class="text-[--el-text-color-placeholder] mb-4"
+              >
                 <Clock />
               </el-icon>
-              <p class="text-sm text-[--el-text-color-secondary] mb-2">暂无访问记录</p>
-              <p class="text-xs text-[--el-text-color-placeholder]">访问的页面会自动记录在这里</p>
+              <p class="text-sm text-[--el-text-color-secondary] mb-2">
+                暂无访问记录
+              </p>
+              <p class="text-xs text-[--el-text-color-placeholder]">
+                访问的页面会自动记录在这里
+              </p>
             </div>
           </div>
         </el-card>
@@ -385,7 +484,7 @@ import { useRouter } from "vue-router";
 import LogAPI from "@/api/system/log";
 import type { VisitOverviewDetail, VisitTrendDetail } from "@/api/system/log";
 import { useUserStore } from "@/store/modules/user";
-import { formatGrowthRate } from "@/utils";
+// import { formatGrowthRate } from "@/utils";
 import { useTransition, useDateFormat } from "@vueuse/core";
 import { Clock, Menu } from "@element-plus/icons-vue";
 // import { useOnlineCount, useRecentMenus } from "@/composables";
@@ -503,13 +602,17 @@ const displayTransitionUvCount = computed(() =>
   Math.round(Number((transitionUvCount as any)?.value ?? transitionUvCount))
 );
 const displayTransitionTotalUvCount = computed(() =>
-  Math.round(Number((transitionTotalUvCount as any)?.value ?? transitionTotalUvCount))
+  Math.round(
+    Number((transitionTotalUvCount as any)?.value ?? transitionTotalUvCount)
+  )
 );
 const displayTransitionPvCount = computed(() =>
   Math.round(Number((transitionPvCount as any)?.value ?? transitionPvCount))
 );
 const displayTransitionTotalPvCount = computed(() =>
-  Math.round(Number((transitionTotalPvCount as any)?.value ?? transitionTotalPvCount))
+  Math.round(
+    Number((transitionTotalPvCount as any)?.value ?? transitionTotalPvCount)
+  )
 );
 
 // 访问趋势日期范围（单位：天）

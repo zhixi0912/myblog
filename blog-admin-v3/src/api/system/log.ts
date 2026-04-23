@@ -1,13 +1,6 @@
 import request from "@/utils/request";
-import type {
-  LogQueryParams,
-  LogItem,
-  VisitTrendQueryParams,
-  VisitTrendDetail,
-  VisitOverviewDetail,
-} from "./types";
 
-const LOG_BASE_URL = "/api/v1/logs";
+const LOG_BASE_URL = "/api/logs";
 
 const LogAPI = {
   /** 获取日志分页列表 */
@@ -127,3 +120,18 @@ export interface VisitOverviewDetail {
   pvGrowthRate: number;
 }
 
+/** 访问表单对象 */
+export interface LogForm {
+  /** 今日独立访客数(UV) */
+  todayUvCount: number;
+  /** 累计独立访客数(UV) */
+  totalUvCount: number;
+  /** 独立访客增长率 */
+  uvGrowthRate: number;
+  /** 今日页面浏览量(PV) */
+  todayPvCount: number;
+  /** 累计页面浏览量(PV) */
+  totalPvCount: number;
+  /** 页面浏览量增长率 */
+  pvGrowthRate: number;
+}
