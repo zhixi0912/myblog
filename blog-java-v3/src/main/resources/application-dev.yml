@@ -2,9 +2,18 @@ server:
   port: 8080
   servlet:
     context-path: /api #配置根目录
+
 spring:
   application:
     name: blog-app
+  servlet:
+    multipart:
+      # 单个文件最大大小（例如设置为10MB，支持单位：B/KB/MB/GB）
+      max-file-size: 500KB
+      # 单次请求所有文件总大小（例如设置为50MB）
+      max-request-size: 1MB
+      # 可选：文件写入磁盘的阈值（默认0，即所有文件都写入磁盘）
+      file-size-threshold: 0
 
   datasource:
     #druid数据源配置

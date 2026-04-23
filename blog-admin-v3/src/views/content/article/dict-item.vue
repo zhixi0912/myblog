@@ -69,7 +69,7 @@
               fit="cover"
               preview-teleported
             /> -->
-            <SingleImageUpload v-model="formData.cover" />
+            <SingleImageUpload v-model="formData.cover" :disabled="isDetailMode && !editMode" />
           </div>
           <el-input
             v-else
@@ -92,13 +92,14 @@
 
         <!-- 内容 -->
         <el-form-item label="文章内容" prop="content">
-          <el-input
+          <!-- <el-input
             v-model="formData.content"
             :disabled="isDetailMode && !editMode"
             type="textarea"
             :rows="8"
             placeholder="请输入文章内容"
-          />
+          /> -->
+          <WangEditor v-model="formData.content" height="400px" :disabled="isDetailMode && !editMode" />
         </el-form-item>
 
         <!-- 分类：改造为下拉选择框 -->
@@ -202,8 +203,8 @@ const formData = ref<ArticleForm>({
   cover: "",
   categoryId: undefined,
   authorId: undefined,
-  status: 1, // 默认已发布
-  isTop: 0, // 默认不置顶
+  status: "0", // 默认已发布
+  isTop: "0", // 默认不置顶
   publishTime: "",
   viewCount: 0,
   likeCount: 0,
@@ -314,4 +315,5 @@ onMounted(() => {
 .flex {
   display: flex;
 }
+
 </style>

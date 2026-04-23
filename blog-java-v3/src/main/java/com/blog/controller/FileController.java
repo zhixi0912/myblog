@@ -24,7 +24,7 @@ import java.nio.charset.StandardCharsets;
  * 文件管理控制器（适配全局Result返回）
  */
 @RestController
-@RequestMapping("/api/files")
+@RequestMapping("/files")
 @RequiredArgsConstructor
 @Slf4j
 @Tag(name = "文件管理接口")
