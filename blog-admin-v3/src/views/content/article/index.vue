@@ -53,7 +53,13 @@
           show-overflow-tooltip
         >
           <template #default="scope">
-            <span @click="openDictData(scope.row)">{{ scope.row.title }}</span>
+            <el-button
+              type="primary"
+              link
+              @click="openDictData(scope.row)"
+            >
+              {{ scope.row.title }}
+            </el-button>
           </template>
         </el-table-column>
         <el-table-column
@@ -61,7 +67,17 @@
           prop="summary"
           width="220"
           show-overflow-tooltip
-        />
+        >
+        <template #default="scope">
+            <el-button
+              type="primary"
+              link
+              @click="openDictData(scope.row)"
+            >
+              {{ scope.row.summary }}
+            </el-button>
+          </template>
+        </el-table-column>
         <el-table-column label="文章封面" prop="cover" width="220">
           <template #default="scope">
             <el-image
@@ -84,8 +100,8 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="分类" prop="categoryId" width="220" />
-        <el-table-column label="作者" prop="authorId" width="220" />
+        <el-table-column label="分类" prop="categoryName" width="220" />
+        <el-table-column label="作者" prop="authorName" width="220" />
         <el-table-column label="浏览量" prop="viewCount" width="120" />
         <el-table-column label="评论数" prop="commentCount" width="120" />
         <el-table-column label="点赞数" prop="likeCount" width="120" />
@@ -113,7 +129,7 @@
               link
               size="small"
               icon="edit"
-              @click.stop="handleEditClick(scope.row.id)"
+              @click.stop="handleEditClick(scope.row)"
             >
               编辑
             </el-button>
@@ -285,22 +301,31 @@ function handleSelectionChange(selection: ArticleItem[]): void {
  * 新增按钮点击事件
  */
 function handleCreateClick(): void {
-  resetForm();
-  dialogState.visible = true;
-  dialogState.title = "新增文章";
+  // resetForm();
+  // dialogState.visible = true;
+  // dialogState.title = "新增文章";
+  router.push('/content/detail');
 }
 
 /**
  * 编辑按钮点击事件
  * @param id 文章ID
  */
-function handleEditClick(id: string): void {
-  resetForm();
-  dialogState.visible = true;
-  dialogState.title = "修改文章";
-  ArticleAPI.getArticleDetail(id).then((data) => {
-    Object.assign(formData, data);
-  });
+function handleEditClick(row: object): void {
+   try {
+    const route = router.resolve({
+      name: "Detail",
+      query: { id: row.id, title: `【${row.title}】文章数据` },
+    });
+    if (route.matched.length === 0) {
+      ElMessage.error("路由未注册，请刷新页面后重试");
+      return;
+    }
+    router.push(route);
+  } catch (error) {
+    console.error("路由跳转失败:", error);
+    ElMessage.error("页面跳转失败，请刷新页面后重试");
+  }
 }
 
 function resetForm(): void {

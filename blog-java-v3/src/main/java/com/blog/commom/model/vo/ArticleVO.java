@@ -21,7 +21,7 @@ public class ArticleVO {
     private String cover;
 
     @Schema(description = "分类ID")
-    private Long categoryId;
+    private String categoryId;
 
     @Schema(description = "分类名称（补充字段）")
     private String categoryName;

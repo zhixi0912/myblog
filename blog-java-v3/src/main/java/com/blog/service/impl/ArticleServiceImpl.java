@@ -1,6 +1,10 @@
 package com.blog.service.impl;
 
 import com.blog.commom.util.UserHolder;
+import com.blog.entity.Admin;
+import com.blog.entity.ArticleCategory;
+import com.blog.mapper.AdministratorMapper;
+import com.blog.mapper.ArticleCategoryMapper;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 
@@ -28,6 +32,12 @@ public class ArticleServiceImpl implements ArticleService {
 
     @Resource
     private ArticleMapper articleMapper;
+
+    @Resource
+    private AdministratorMapper administratorMapper;
+
+    @Resource
+    private ArticleCategoryMapper articleCategoryMapper;
 
     @Override
     public void addArticle(ArticleDTO dto) {
@@ -195,16 +205,42 @@ public class ArticleServiceImpl implements ArticleService {
     private ArticleVO convertToVO(Article article) {
         ArticleVO vo = new ArticleVO();
         BeanUtils.copyProperties(article, vo);
-
+        if (article.getCategoryId() != null) {
+            // 有值：Long转String（无精度丢失）
+            vo.setCategoryId(article.getCategoryId().toString());
+        } else {
+            // 无值：兜底为空字符串（而非null，前端更好处理）
+            vo.setCategoryId("");
+            // 或保留null：vo.setCategoryId(null);
+        }
+        if (article.getCategoryId() != null) {
+            // 从分类表查询分类名称
+            ArticleCategory category = articleCategoryMapper.selectById(article.getCategoryId());
+            if (category != null) {
+                vo.setCategoryName(category.getName()); // 赋值真实分类名称
+            } else {
+                vo.setCategoryName("未分类"); // 兜底，不再是"未知分类"
+            }
+        } else {
+            vo.setCategoryName("未分类"); // 无分类ID时的兜底值
+        }
+        if (article.getAuthorId() != null) {
+            // 检查adminMapper的selectById是否能正确查询（重点！）
+            Admin admin = administratorMapper.selectById(article.getAuthorId());
+            if (admin != null) {
+                // 确认数据库中nickname字段有值（截图中是「超级管理员」）
+                vo.setAuthorName(admin.getNickname());
+            } else {
+                vo.setAuthorName("未知作者");
+            }
+        } else {
+            vo.setAuthorName("未知作者");
+        }
         // 补充状态名称
         vo.setStatusName(article.getStatus() == 1 ? "已发布" : "草稿");
 
         // 补充置顶名称
         vo.setIsTopName(article.getIsTop() == 1 ? "是" : "否");
-
-        // 补充分类名称/作者名称（需关联分类/用户表，此处先占位，实际需对接对应Mapper）
-        vo.setCategoryName("未知分类"); // 实际需调用CategoryMapper查询
-        vo.setAuthorName("未知作者");   // 实际需调用UserMapper查询
 
         return vo;
     }
