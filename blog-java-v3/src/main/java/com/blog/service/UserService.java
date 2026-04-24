@@ -3,7 +3,9 @@ package com.blog.service;
 import com.blog.commom.model.PageInfo;
 import com.blog.commom.model.dto.LoginDTO;
 import com.blog.commom.model.dto.UserQueryDTO;
+import com.blog.commom.model.dto.UserRegisterDTO;
 import com.blog.commom.model.dto.UserSmsLoginDTO;
+import com.blog.commom.model.vo.TokenVO;
 import com.blog.commom.model.vo.UserLoginVO;
 import com.blog.commom.model.vo.UserVO;
 import com.blog.commom.result.Result;
@@ -26,7 +28,7 @@ public interface UserService extends IService<User> {
      * @param userSmsLoginDTO 用户手机号登录表单
      * @return 用户信息返回
      */
-     UserLoginVO smsLogin(UserSmsLoginDTO userSmsLoginDTO);
+    TokenVO smsLogin(UserSmsLoginDTO userSmsLoginDTO);
 
 
     Result loginByWechat(LoginDTO dto);
@@ -36,4 +38,10 @@ public interface UserService extends IService<User> {
     boolean deleteUsers(String idsStr);
 
     UserVO getUserDetail(Long id);
+
+    // 新增：手机号/邮箱+密码登录方法
+    TokenVO loginByAccount(LoginDTO dto);
+
+    // 新增：用户注册方法（如果还没加）
+    Result register(UserRegisterDTO dto);
 }

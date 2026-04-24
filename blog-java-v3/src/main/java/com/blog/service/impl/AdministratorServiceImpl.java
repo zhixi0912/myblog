@@ -4,6 +4,7 @@ import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.blog.commom.model.dto.LoginDTO;
 import com.blog.commom.model.vo.AdminVO;
+import com.blog.commom.model.vo.TokenVO;
 import com.blog.commom.result.Result;
 import com.blog.commom.util.JwtUtils;
 import com.blog.commom.util.PasswordUtil;
@@ -15,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -49,7 +51,7 @@ public class AdministratorServiceImpl extends ServiceImpl<AdministratorMapper, A
             return Result.error("账号不存在");
         }
 
-        // 密码匹配（使用你已有的PasswordUtil）
+        // 密码匹配
         if (!PasswordUtil.matches(dto.getPassword(), admin.getPassword())) {
             return Result.error("密码错误");
         }
@@ -58,32 +60,32 @@ public class AdministratorServiceImpl extends ServiceImpl<AdministratorMapper, A
             return Result.error("账号已禁用");
         }
 
-        // ============ 核心：生成JWT Token ============
-        // 1. 构建Token负载（存储管理员ID，和短信登录逻辑一致）
+        // ============ 核心改造：生成Token并计算过期时间 ============
+        // 1. 构建Token负载
         Map<String, Object> claims = Map.of("adminId", admin.getId());
-        // 2. 生成Token（主题设为"admin"区分管理员/普通用户）
+        // 2. 生成Token（主题设为"admin"）
         String token = jwtUtils.generateToken(claims, "admin");
 
-        // 把管理员信息存入 Redis（和你拦截器读取的 key 完全对应）
+        // 3. 计算过期时间（秒）：JWT过期时间 - 当前时间
+        Date expirationDate = jwtUtils.parseToken(token).getExpiration();
+        long expiresIn = (expirationDate.getTime() - System.currentTimeMillis()) / 1000;
+
+        // 4. 管理员信息存入Redis（保留原有逻辑，不影响返回结果）
         stringRedisTemplate.opsForValue().set(
-                "login:admin:" + admin.getId(),    // key
-                JSON.toJSONString(admin),          // 用户信息
-                30, TimeUnit.MINUTES               // 30分钟过期
+                "login:admin:" + admin.getId(),
+                JSON.toJSONString(admin),
+                30, TimeUnit.MINUTES
         );
-        // 3. 构建返回VO（过滤password，只返回必要信息+Token）
-        AdminVO loginVO = AdminVO.builder()
+
+        // 5. 构建仅包含token相关的返回VO
+        TokenVO tokenVO = TokenVO.builder()
                 .token(token)
-                .id(admin.getId())
-                .username(admin.getUsername())
-                .nickname(admin.getNickname())
-                .avatar(admin.getAvatar())
-                .adminType(admin.getAdminType())
-                .status(admin.getStatus())
-                .createTime(admin.getCreateTime())
+                .tokenType("Bearer") // 固定为Bearer（符合JWT规范）
+                .expiresIn(expiresIn)
                 .build();
 
-        // 返回VO（不再直接返回Admin实体，避免敏感字段）
-        return Result.success(loginVO);
+        // 返回精简后的VO
+        return Result.success(tokenVO);
     }
 
     // 新增管理员时加密密码（保留原有逻辑）

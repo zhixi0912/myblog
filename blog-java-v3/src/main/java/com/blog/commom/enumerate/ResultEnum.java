@@ -63,9 +63,13 @@ public enum ResultEnum {
 
     PERMISSION_TOKEN_INVALID(70006, "无效token"),
 
-    PERMISSION_SIGNATURE_ERROR(70007, "签名失败");
+    PERMISSION_SIGNATURE_ERROR(70007, "签名失败"),
 
 
+    USER_PHONE_EXIST(80001, "手机号已注册"),
+    USER_EMAIL_EXIST(80002, "邮箱已注册"),
+    USER_ACCOUNT_FORMAT_ERROR(80003, "账号格式错误（请输入手机号/邮箱）"),
+    USER_OPENID_EXIST(80004, "该微信已绑定其他账号");
     // 状态码
     int code;
     // 提示信息

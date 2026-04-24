@@ -22,6 +22,10 @@ public class PasswordUtil {
      * @return 是否匹配
      */
     public static boolean matches(String rawPassword, String encodedPassword) {
+        // 新增空值判断：密文为null/空时直接返回false
+        if (encodedPassword == null || encodedPassword.trim().isEmpty()) {
+            return false;
+        }
         return BCrypt.checkpw(rawPassword, encodedPassword);
     }
 }

@@ -41,6 +41,10 @@ public class User implements Serializable {
     @TableField("nickname")
     private String nickname;
 
+    @ApiModelProperty("密码")
+    @TableField("password")
+    private String password;
+
     @ApiModelProperty("头像")
     @TableField("avatar")
     private String avatar;

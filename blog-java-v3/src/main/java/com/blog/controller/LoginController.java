@@ -3,6 +3,7 @@ package com.blog.controller;
 import com.blog.commom.annotation.RepeatSubmit;
 import com.blog.commom.model.dto.LoginDTO;
 import com.blog.commom.model.dto.UserSmsLoginDTO;
+import com.blog.commom.model.vo.TokenVO;
 import com.blog.commom.model.vo.UserLoginVO;
 import com.blog.commom.result.Result;
 import com.blog.commom.util.JwtUtils;
@@ -37,7 +38,6 @@ import java.util.concurrent.TimeUnit;
  * @since 2024-02-03
  */
 @RestController
-//@RequestMapping("/user")
 @CrossOrigin(origins = "*")//允许所有来源的请求跨域
 @Tag(name = "登录模块")
 public class LoginController {
@@ -98,8 +98,9 @@ public class LoginController {
 
     @PostMapping("/login/sms")
     @Operation(summary = "用户短信验证登录")
-    public UserLoginVO smsLogin(@RequestBody @Validated UserSmsLoginDTO userSmsLoginDTO) {
-        return userService.smsLogin(userSmsLoginDTO);
+    public Result smsLogin(@RequestBody @Validated UserSmsLoginDTO userSmsLoginDTO) {
+        TokenVO vo = userService.smsLogin(userSmsLoginDTO);
+        return Result.success(vo);
     }
 
     @GetMapping("/logout")
