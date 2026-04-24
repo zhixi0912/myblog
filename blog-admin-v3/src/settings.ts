@@ -4,7 +4,7 @@ import { ThemeEnum } from "./enums/ThemeEnum";
 import { LanguageEnum } from "./enums/LanguageEnum";
 
 const { pkg } = __APP_INFO__;
-
+const env = import.meta.env;
 const mediaQueryList = window.matchMedia("(prefers-color-scheme: dark)");
 
 const defaultSettings: AppSettings = {
@@ -22,5 +22,17 @@ const defaultSettings: AppSettings = {
   watermarkEnabled: false,
   watermarkContent: pkg.name,
 };
+
+// ============================================
+// 应用配置
+// ============================================
+export const appConfig = {
+  name: pkg.name as string,
+  version: pkg.version as string,
+  title: (env.VITE_APP_TITLE as string) || pkg.name,
+
+  // 功能开关
+  tenantEnabled: env.VITE_APP_TENANT_ENABLED === "true",
+} as const;
 
 export default defaultSettings;

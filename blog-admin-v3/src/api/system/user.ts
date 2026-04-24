@@ -14,6 +14,18 @@ class UserAPI {
   }
 
   /**
+   * 获取获取 登录用户信息
+   *
+   * @returns  访客详情信息，包括状态和内容
+   */
+  static getUserInfo() {
+    return request<any, userInfo>({
+      url: `/api/user/info`,
+      method: "get",
+    });
+  }
+
+  /**
    * 获取获取 访客详情信息
    *
    * @returns  访客详情信息，包括状态和内容
