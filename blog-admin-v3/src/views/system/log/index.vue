@@ -203,7 +203,7 @@ const rules: FormRules = {
  */
 function fetchData(): void {
   loading.value = true;
-  UserAPI.getPage(queryParams)
+  LogAPI.getPage(queryParams)
     .then((data) => {
       tableData.value = data.list;
       total.value = data.total ?? 0;
@@ -254,7 +254,7 @@ function handleEditClick(id: string): void {
   resetForm();
   dialogState.visible = true;
   dialogState.title = "修改字典";
-  UserAPI.getUserDetail(id).then((data) => {
+  LogAPI.getUserDetail(id).then((data) => {
     Object.assign(formData, data);
   });
 }
@@ -277,7 +277,7 @@ function handleSubmit(): void {
       loading.value = true;
       const id = formData.id;
       if (id) {
-        UserAPI.update(id, formData)
+        LogAPI.update(id, formData)
           .then(() => {
             ElMessage.success("修改成功");
             closeDialog();
@@ -285,7 +285,7 @@ function handleSubmit(): void {
           })
           .finally(() => (loading.value = false));
       } else {
-        UserAPI.create(formData)
+        LogAPI.create(formData)
           .then(() => {
             ElMessage.success("新增成功");
             closeDialog();
@@ -322,7 +322,7 @@ function handleDelete(id?: number): void {
     type: "warning",
   }).then(
     () => {
-      UserAPI.deleteByIds(attrGroupIds).then(() => {
+      LogAPI.deleteByIds(attrGroupIds).then(() => {
         ElMessage.success("删除成功");
         handleResetQuery();
       });

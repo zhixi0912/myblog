@@ -108,6 +108,61 @@ export const constantRoutes: RouteRecordRaw[] = [
           keepAlive: true,
         },
       },
+      {
+        path: "board",
+        component: () => import("@/views/content/board/index.vue"),
+        name: "Board",
+        meta: {
+          title: "留言管理",
+          icon: "tree",
+          affix: true,
+          keepAlive: true,
+        },
+      },
+      {
+        path: "comment",
+        component: () => import("@/views/content/comment/index.vue"),
+        name: "Comment",
+        meta: {
+          title: "评论管理",
+          icon: "tree",
+          affix: true,
+          keepAlive: true,
+        },
+      },
+      {
+        path: "like",
+        component: () => import("@/views/content/like/index.vue"),
+        name: "Like",
+        meta: {
+          title: "点赞管理",
+          icon: "tree",
+          affix: true,
+          keepAlive: true,
+        },
+      },
+      {
+        path: "collect",
+        component: () => import("@/views/content/collect/index.vue"),
+        name: "Collect",
+        meta: {
+          title: "收藏管理",
+          icon: "tree",
+          affix: true,
+          keepAlive: true,
+        },
+      },
+      {
+        path: "share",
+        component: () => import("@/views/content/share/index.vue"),
+        name: "Share",
+        meta: {
+          title: "分享管理",
+          icon: "tree",
+          affix: true,
+          keepAlive: true,
+        },
+      },
     ],
   },
   {
@@ -133,6 +188,26 @@ export const constantRoutes: RouteRecordRaw[] = [
         name: "User",
         meta: {
           title: "用户管理",
+          icon: "homepage",
+          keepAlive: true,
+        },
+      },
+      {
+        path: "record",
+        component: () => import("@/views/system/record/index.vue"),
+        name: "Record",
+        meta: {
+          title: "访问记录",
+          icon: "homepage",
+          keepAlive: true,
+        },
+      },
+      {
+        path: "log",
+        component: () => import("@/views/system/log/index.vue"),
+        name: "Log",
+        meta: {
+          title: "操作日志",
           icon: "homepage",
           keepAlive: true,
         },
