@@ -1,7 +1,7 @@
 <template>
   <div class="relative p-5">
     <!-- github 角标 -->
-    <github-corner class="absolute top-0 right-0 z-1 border-0" />
+    <!-- <github-corner class="absolute top-0 right-0 z-1 border-0" /> -->
 
     <el-card shadow="never">
       <div class="flex flex-wrap">
@@ -484,7 +484,7 @@ import { useRouter } from "vue-router";
 import LogAPI from "@/api/system/log";
 import type { VisitOverviewDetail, VisitTrendDetail } from "@/api/system/log";
 import { useUserStore } from "@/store/modules/user";
-// import { formatGrowthRate } from "@/utils";
+import { formatGrowthRate } from "@/utils";
 import { useTransition, useDateFormat } from "@vueuse/core";
 import { Clock, Menu } from "@element-plus/icons-vue";
 // import { useOnlineCount, useRecentMenus } from "@/composables";
@@ -492,15 +492,18 @@ import { Clock, Menu } from "@element-plus/icons-vue";
 const router = useRouter();
 
 // 在线用户数量组件相关
-// const { onlineUserCount, lastUpdateTime, isConnected, connectionState } = useOnlineCount();
-
+// const { onlineUserCount, lastUpdateTime, isConnected, connectionState } =
+//   useOnlineCount();
+const isConnected = ref();
+const connectionState = ref("CONNECTING");
+const onlineUserCount = ref(1);
 // 最近访问菜单
 // const { recentMenus, clearRecentMenus } = useRecentMenus();
-
+const recentMenus = ref([]);
 // 格式化时间戳
 const formattedTime = computed(() => {
-  if (!lastUpdateTime.value) return "--";
-  return useDateFormat(lastUpdateTime, "HH:mm:ss").value;
+  // if (!lastUpdateTime.value) return "--";
+  return useDateFormat(new Date(), "HH:mm:ss").value;
 });
 
 const sseStatusText = computed(() => {
@@ -511,13 +514,26 @@ const sseStatusText = computed(() => {
 });
 
 const userStore = useUserStore();
-
+userStore.userInfo = {
+  avatar:
+    "https://foruda.gitee.com/images/1723603502796844527/03cdca2a_716974.gif",
+  deptName: "有来技术",
+  gender: 1,
+  nickname: "系统管理员",
+  perms: [],
+  roleNames: ["系统管理员"],
+  roles: ["ADMIN"],
+  userId: "2",
+  username: "admin",
+};
+// console.log("userStore-->", userStore);
 // 当前时间（用于计算问候语）
 const currentDate = new Date();
 
 // 问候语：根据当前小时返回不同问候语
 const greetings = computed(() => {
   const hours = currentDate.getHours();
+
   const nickname = userStore.userInfo.nickname;
   if (hours >= 6 && hours < 8) {
     return "晨起披衣出草堂，轩窗已自喜微凉🌅！";
@@ -624,13 +640,21 @@ const visitTrendChartOptions = ref({});
  * 获取访客统计数据
  */
 const fetchVisitOverviewData = () => {
-  LogAPI.getVisitOverview()
-    .then((data) => {
-      visitOverviewData.value = data;
-    })
-    .finally(() => {
-      visitOverviewLoading.value = false;
-    });
+  // LogAPI.getVisitOverview()
+  //   .then((data) => {
+  //     visitOverviewData.value = data;
+  //   })
+  //   .finally(() => {
+  visitOverviewLoading.value = false;
+  //   });
+  visitOverviewData.value = {
+    pvGrowthRate: 14.02,
+    todayPvCount: 721,
+    todayUvCount: 108,
+    totalPvCount: 14014,
+    totalUvCount: 1254,
+    uvGrowthRate: 11.0,
+  };
 };
 
 /**
@@ -641,13 +665,27 @@ const fetchVisitTrendData = () => {
     .subtract(visitTrendDateRange.value - 1, "day")
     .toDate();
   const endDate = new Date();
+  const dataList = {
+    dates: [
+      "2026-04-18",
+      "2026-04-19",
+      "2026-04-20",
+      "2026-04-21",
+      "2026-04-22",
+      "2026-04-23",
+      "2026-04-24",
+    ],
+    pvList: [293, 321, 653, 725, 1742, 1545, 887],
+    uvList: [31, 33, 72, 85, 218, 187, 126],
+  };
 
-  LogAPI.getVisitTrend({
-    startDate: dayjs(startDate).format("YYYY-MM-DD"),
-    endDate: dayjs(endDate).format("YYYY-MM-DD"),
-  }).then((data) => {
-    updateVisitTrendChartOptions(data);
-  });
+  // LogAPI.getVisitTrend({
+  //   startDate: dayjs(startDate).format("YYYY-MM-DD"),
+  //   endDate: dayjs(endDate).format("YYYY-MM-DD"),
+  // }).then((data) => {
+  //   updateVisitTrendChartOptions(data);
+  // });
+  updateVisitTrendChartOptions(dataList);
 };
 
 /**

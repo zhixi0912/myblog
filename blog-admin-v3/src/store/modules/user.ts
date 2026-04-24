@@ -2,7 +2,7 @@ import AuthAPI, { type LoginData } from "@/api/auth";
 import UserAPI, { type UserInfo } from "@/api/user";
 import { resetRouter } from "@/router";
 import { store } from "@/store";
-import { TOKEN_KEY } from "@/enums/CacheEnum";
+import { TOKEN_KEY, USER_KEY } from "@/enums/CacheEnum";
 
 export const useUserStore = defineStore("user", () => {
   const user = ref<UserInfo>({
@@ -20,15 +20,15 @@ export const useUserStore = defineStore("user", () => {
     return new Promise<void>((resolve, reject) => {
       AuthAPI.login(loginData)
         .then((res) => {
+          // console.log("res---->", res);
           const token = res.data?.token || res.token; // 加个容错判断
-
           if (!token) {
             console.error("API 响应中未包含 Token", res);
             return reject(new Error("登录失败：未获取到Token"));
           }
-      
+          localStorage.setItem(USER_KEY, JSON.stringify(res));
           localStorage.setItem(TOKEN_KEY, token); // Bearer eyJhbGciOiJIUzI1NiJ9.xxx.xxx
-  
+          Object.assign(user.value, { ...res });
           resolve();
         })
         .catch((error) => {

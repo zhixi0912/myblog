@@ -39,3 +39,11 @@ export function isExternal(path: string) {
   const isExternal = /^(https?:|http?:|mailto:|tel:)/.test(path);
   return isExternal;
 }
+
+// 数据格式化
+export {
+  formatGrowthRate,
+  formatFileSize,
+  formatNumber,
+  formatCurrency,
+} from "./format";
