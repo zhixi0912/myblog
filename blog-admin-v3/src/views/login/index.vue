@@ -20,9 +20,9 @@
           <span class="auth-feature__dot" />
           Enterprise Ready
         </div>
-        <h1 class="auth-feature__title">企业级管理系统</h1>
+        <h1 class="auth-feature__title">知兮博客管理系统</h1>
         <p class="auth-feature__subtitle">
-          提供安全、高效、可扩展的管理解决方案，助力企业数字化转型与业务增长。
+          提供安全、高效、可扩展的博客展示方案。
         </p>
         <ul class="auth-feature__highlights">
           <li>
@@ -31,7 +31,7 @@
           </li>
           <li>
             <span>✓</span>
-            支持多租户模式与租户隔离
+            支持多用户模式与访客隔离
           </li>
           <li>
             <span>✓</span>
