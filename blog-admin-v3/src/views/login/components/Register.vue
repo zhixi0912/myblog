@@ -4,7 +4,10 @@
     <el-form ref="formRef" :model="model" :rules="rules" size="large">
       <!-- 用户名 -->
       <el-form-item prop="username">
-        <el-input v-model.trim="model.username" :placeholder="t('login.username')">
+        <el-input
+          v-model.trim="model.username"
+          :placeholder="t('login.username')"
+        >
           <template #prefix>
             <el-icon><User /></el-icon>
           </template>
@@ -12,7 +15,11 @@
       </el-form-item>
 
       <!-- 密码 -->
-      <el-tooltip :visible="isCapsLock" :content="t('login.capsLock')" placement="right">
+      <el-tooltip
+        :visible="isCapsLock"
+        :content="t('login.capsLock')"
+        placement="right"
+      >
         <el-form-item prop="password">
           <el-input
             v-model.trim="model.password"
@@ -29,7 +36,11 @@
         </el-form-item>
       </el-tooltip>
 
-      <el-tooltip :visible="isCapsLock" :content="t('login.capsLock')" placement="right">
+      <el-tooltip
+        :visible="isCapsLock"
+        :content="t('login.capsLock')"
+        placement="right"
+      >
         <el-form-item prop="confirmPassword">
           <el-input
             v-model.trim="model.confirmPassword"
@@ -47,10 +58,10 @@
       </el-tooltip>
 
       <!-- 验证码 -->
-      <el-form-item prop="captchaCode">
+      <el-form-item prop="captcha">
         <div flex items-center gap-10px>
           <el-input
-            v-model.trim="model.captchaCode"
+            v-model.trim="model.captcha"
             :placeholder="t('login.captchaCode')"
             clearable
             class="flex-1"
@@ -61,7 +72,9 @@
             </template>
           </el-input>
           <div cursor-pointer h-44px w-140px flex-center @click="getCaptcha">
-            <el-icon v-if="codeLoading" class="is-loading" size="20"><Loading /></el-icon>
+            <el-icon v-if="codeLoading" class="is-loading" size="20">
+              <Loading />
+            </el-icon>
             <img
               v-else-if="captchaBase64"
               border-rd-4px
@@ -81,20 +94,29 @@
       <el-form-item>
         <div class="flex-y-center w-full gap-10px">
           <el-checkbox v-model="isRead">{{ t("login.agree") }}</el-checkbox>
-          <el-link type="primary" underline="never">{{ t("login.userAgreement") }}</el-link>
+          <el-link type="primary" underline="never">
+            {{ t("login.userAgreement") }}
+          </el-link>
         </div>
       </el-form-item>
 
       <!-- 注册按钮 -->
       <el-form-item>
-        <el-button :loading="loading" type="success" class="w-full" @click="submit">
+        <el-button
+          :loading="loading"
+          type="success"
+          class="w-full"
+          @click="submit"
+        >
           {{ t("login.register") }}
         </el-button>
       </el-form-item>
     </el-form>
     <div flex-center gap-10px>
       <el-text size="default">{{ t("login.haveAccount") }}</el-text>
-      <el-link type="primary" underline="never" @click="toLogin">{{ t("login.login") }}</el-link>
+      <el-link type="primary" underline="never" @click="toLogin">
+        {{ t("login.login") }}
+      </el-link>
     </div>
   </div>
 </template>
@@ -127,7 +149,7 @@ const model = ref<Model>({
   password: "123456",
   confirmPassword: "",
   captchaId: "",
-  captchaCode: "",
+  captcha: "",
   rememberMe: false,
 });
 
@@ -171,7 +193,7 @@ const rules = computed(() => {
         message: t("login.message.password.inconformity"),
       },
     ],
-    captchaCode: [
+    captcha: [
       {
         required: true,
         trigger: "blur",
@@ -188,7 +210,7 @@ function getCaptcha() {
   AuthAPI.getCaptcha()
     .then((data) => {
       model.value.captchaId = data.captchaId;
-      captchaBase64.value = data.captchaBase64;
+      captchaBase64.value = data.captchaImage;
     })
     .finally(() => (codeLoading.value = false));
 }
