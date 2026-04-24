@@ -29,7 +29,8 @@ public class LoginDTO {
     @NotBlank(message = "密码不能为空", groups = PasswordLogin.class)
     @Size(min = 6, max = 18, message = "密码长度需在6-18位", groups = PasswordLogin.class)
     // 可选：密码复杂度校验（企业级建议）
-    @Pattern(regexp = "^(?=.*[a-zA-Z])(?=.*\\d).{6,18}$", message = "密码需包含字母和数字", groups = PasswordLogin.class)
+//    @Pattern(regexp = "^(?=.*[a-zA-Z])(?=.*\\d).{6,18}$", message = "密码需包含字母和数字", groups = PasswordLogin.class)
+    @Pattern(regexp = "^(?=.*\\d).{6,18}$", message = "密码需包含数字", groups = PasswordLogin.class)
     private String password;
 
     // ====================== 微信登录字段 ======================
