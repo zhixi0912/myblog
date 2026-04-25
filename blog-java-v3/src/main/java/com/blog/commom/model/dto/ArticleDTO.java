@@ -41,7 +41,4 @@ public class ArticleDTO {
 
     @Schema(description = "是否置顶 0-否 1-是", defaultValue = "0")
     private Integer isTop = 0;
-
-    @Schema(description = "发布时间（状态为已发布时必填）")
-    private Date publishTime;
 }

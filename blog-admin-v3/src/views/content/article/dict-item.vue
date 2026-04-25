@@ -34,11 +34,7 @@
         </div>
 
         <div class="page-toolbar__right">
-          <el-button
-            type="primary"
-            icon="DArrowLeft"
-            @click="handleBlock"
-          >
+          <el-button type="primary" icon="DArrowLeft" @click="handleBlock">
             返回文章列表
           </el-button>
         </div>
@@ -69,9 +65,13 @@
               fit="cover"
               preview-teleported
             />
-            
           </div>
-          <SingleImageUpload v-else v-model="formData.cover" :disabled="isDetailMode && !editMode" class="cover-box" />
+          <SingleImageUpload
+            v-else
+            v-model="formData.cover"
+            :disabled="isDetailMode && !editMode"
+            class="cover-box"
+          />
         </el-form-item>
 
         <!-- 摘要 -->
@@ -94,7 +94,11 @@
             :rows="8"
             placeholder="请输入文章内容"
           /> -->
-          <WangEditor v-model="formData.content" height="400px" :disabled="isDetailMode && !editMode" />
+          <WangEditor
+            v-model="formData.content"
+            height="400px"
+            :disabled="isDetailMode && !editMode"
+          />
         </el-form-item>
 
         <!-- 分类：改造为下拉选择框 -->
@@ -117,49 +121,50 @@
         </el-form-item>
 
         <!-- 状态：开关按钮 -->
-        <el-form-item label="状态" prop="status" v-if="editMode || !isDetailMode">
+        <el-form-item
+          label="状态"
+          prop="status"
+          v-if="editMode || !isDetailMode"
+        >
           <el-switch
             v-model="formData.status"
             :active-value="1"
             :inactive-value="0"
             active-text="已发布"
             inactive-text="草稿"
-            style="--el-switch-active-color:#409eff;"
+            style="--el-switch-active-color: #409eff"
           />
         </el-form-item>
         <el-form-item label="状态" v-else>
           <el-tag :type="formData.status === '1' ? 'success' : 'info'">
-            {{ formData.status === '1' ? "已发布" : "草稿" }}
+            {{ formData.status === "1" ? "已发布" : "草稿" }}
           </el-tag>
         </el-form-item>
 
         <!-- 置顶：开关按钮 -->
-        <el-form-item label="是否置顶" prop="isTop" v-if="editMode || !isDetailMode">
+        <el-form-item
+          label="是否置顶"
+          prop="isTop"
+          v-if="editMode || !isDetailMode"
+        >
           <el-switch
             v-model="formData.isTop"
             :active-value="1"
             :inactive-value="0"
             active-text="是"
             inactive-text="否"
-            style="--el-switch-active-color:#f56c6c;"
+            style="--el-switch-active-color: #f56c6c"
           />
         </el-form-item>
         <el-form-item label="是否置顶" v-else>
           <el-tag :type="formData.isTop === '1' ? 'danger' : 'info'">
-            {{ formData.isTop === '1' ? "是" : "否" }}
+            {{ formData.isTop === "1" ? "是" : "否" }}
           </el-tag>
         </el-form-item>
 
         <!-- 发布时间：新增模式可编辑，详情模式不可编辑 -->
         <el-form-item label="发布时间" prop="publishTime">
-          <el-date-picker
-            v-model="formData.publishTime"
-            :disabled="isDetailMode && !editMode"
-            type="datetime"
-            placeholder="选择发布时间"
-            format="YYYY-MM-DD HH:mm:ss"
-            value-format="YYYY-MM-DD HH:mm:ss"
-          />
+          <div>{{ formData.publishTime || "本文章还没有发布" }}</div>
         </el-form-item>
 
         <!-- 统计信息：仅详情模式显示 -->
@@ -208,7 +213,6 @@ const formData = ref<ArticleForm>({
   authorId: undefined,
   status: 0, // 默认已发布
   isTop: 0, // 默认不置顶
-  publishTime: "",
   viewCount: 0,
   likeCount: 0,
   collectCount: 0,
@@ -219,10 +223,11 @@ const formData = ref<ArticleForm>({
 const rules: FormRules = {
   title: [{ required: true, message: "请输入文章标题", trigger: "blur" }],
   content: [{ required: true, message: "请输入文章内容", trigger: "blur" }],
-  categoryId: [{ required: true, message: "请选择文章分类", trigger: "change" }],
+  categoryId: [
+    { required: true, message: "请选择文章分类", trigger: "change" },
+  ],
   status: [{ required: true, message: "请选择文章状态", trigger: "change" }],
   isTop: [{ required: true, message: "请选择是否置顶", trigger: "change" }],
-  publishTime: [{ required: true, message: "请选择发布时间", trigger: "change" }],
 };
 
 /**

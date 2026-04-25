@@ -67,6 +67,9 @@ public class ArticleServiceImpl implements ArticleService {
         article.setCreateTime(new Date());
         article.setUpdateTime(new Date());
 
+        if (dto.getStatus() != null && dto.getStatus() == 1) {
+            article.setPublishTime(new Date());
+        }
         // 3. 保存
         articleMapper.insertSelective(article);
     }
@@ -79,15 +82,15 @@ public class ArticleServiceImpl implements ArticleService {
             throw new BusinessException(ResultEnum.RESULT_DATA_NONE);
         }
 
-        // 2. 校验已发布状态
-        if (dto.getStatus() == 1 && dto.getPublishTime() == null) {
-            throw new BusinessException(ResultEnum.PARAM_NOT_COMPLETE.getCode(), "已发布状态必须填写发布时间");
-        }
-
-        // 3. 封装更新实体
         Article article = new Article();
         BeanUtils.copyProperties(dto, article);
         article.setUpdateTime(new Date());
+
+        if (dto.getStatus() != null && dto.getStatus() == 1) {
+            if (existArticle.getPublishTime() == null) {
+                article.setPublishTime(new Date());
+            }
+        }
 
         // 4. 更新
         articleMapper.updateByPrimaryKeySelective(article);
