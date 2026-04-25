@@ -2,13 +2,41 @@
   <div class="page-container">
     <el-card class="page-search" shadow="never">
       <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-        <el-form-item label="关键字" prop="keywords">
+        <el-form-item label="关键字" prop="title">
           <el-input
-            v-model="queryParams.keywords"
+            v-model="queryParams.title"
             placeholder="文章标题"
             clearable
             @keyup.enter="handleQuery"
           />
+        </el-form-item>
+        <el-form-item label="状态" prop="status">
+          <el-select
+            v-model="queryParams.status"
+            placeholder="全部"
+            clearable
+            style="width: 100px"
+            @change="handleQuery"
+          >
+            <el-option label="已发布" :value="1" />
+            <el-option label="草稿" :value="0" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="状态" prop="status">
+          <el-select
+            v-model="queryParams.categoryId"
+            placeholder="分类"
+            clearable
+            style="width: 140px"
+            @change="handleQuery"
+          >
+            <el-option
+              v-for="item in categoryList"
+              :label="item.name"
+              :value="item.id"
+              :key="item.id"
+            />
+          </el-select>
         </el-form-item>
 
         <el-form-item>
@@ -53,11 +81,7 @@
           show-overflow-tooltip
         >
           <template #default="scope">
-            <el-button
-              type="primary"
-              link
-              @click="openDictData(scope.row)"
-            >
+            <el-button type="primary" link @click="openDictData(scope.row)">
               {{ scope.row.title }}
             </el-button>
           </template>
@@ -68,12 +92,8 @@
           width="220"
           show-overflow-tooltip
         >
-        <template #default="scope">
-            <el-button
-              type="primary"
-              link
-              @click="openDictData(scope.row)"
-            >
+          <template #default="scope">
+            <el-button type="primary" link @click="openDictData(scope.row)">
               {{ scope.row.summary }}
             </el-button>
           </template>
@@ -223,6 +243,7 @@ defineOptions({
 });
 
 import ArticleAPI from "@/api/content/article";
+import categoryAPI from "@/api/content/category";
 import type {
   ArticleQueryParams,
   ArticleItem,
@@ -264,8 +285,10 @@ const rules: FormRules = {
   summary: [{ required: true, message: "请输入文章摘要", trigger: "blur" }],
 };
 const handleImageError = (e: Event) => {
-  console.log('图片加载失败', e);
+  console.log("图片加载失败", e);
 };
+// 分类列表
+const categoryList = ref<Array<{ id: string | number; name: string }>>([]);
 /**
  * 加载文章列表数据
  */
@@ -282,18 +305,42 @@ function fetchData(): void {
 }
 
 /**
+ * 查询所有文章分类
+ */
+function getCategory(): void {
+  loading.value = true;
+  categoryAPI
+    .getCategoryList()
+    .then((res) => {
+      // 从接口返回的data.list中获取分类数据
+      categoryList.value = res.list || [];
+    })
+    .catch((error) => {
+      ElMessage.error("加载分类列表失败");
+      console.error("分类列表加载失败：", error);
+    })
+    .finally(() => {
+      loading.value = false;
+    });
+}
+
+/**
  * 查询按钮点击事件
  */
 function handleQuery(): void {
   queryParams.pageNum = 1;
   fetchData();
+  getCategory();
 }
 // 切换文章状态（草稿 / 已发布）
 const handleStatusChange = async (row: any) => {
   try {
     // 这里调用你后端的更新接口
     await ArticleAPI.update(row);
-    ElMessage.success("文章发布成功");
+    console.log("row--->", row.status);
+    row.status === 1
+      ? ElMessage.success("文章发布成功")
+      : ElMessage.success("文章撤为草稿成功");
   } catch (err) {
     // 失败后回显
     row.status = row.status === "1" ? "0" : "1";
@@ -323,7 +370,7 @@ function handleCreateClick(): void {
   // resetForm();
   // dialogState.visible = true;
   // dialogState.title = "新增文章";
-  router.push('/content/detail');
+  router.push("/content/detail");
 }
 
 /**
@@ -331,7 +378,7 @@ function handleCreateClick(): void {
  * @param id 文章ID
  */
 function handleEditClick(row: object): void {
-   try {
+  try {
     const route = router.resolve({
       name: "Detail",
       query: { id: row.id, title: `【${row.title}】文章数据` },

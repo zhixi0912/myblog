@@ -164,7 +164,9 @@
 
         <!-- 发布时间：新增模式可编辑，详情模式不可编辑 -->
         <el-form-item label="发布时间" prop="publishTime">
-          <div>{{ formData.publishTime || "本文章还没有发布" }}</div>
+          <div class="black color-op-10">
+            {{ formData.publishTime || "本文章还没有发布" }}
+          </div>
         </el-form-item>
 
         <!-- 统计信息：仅详情模式显示 -->
