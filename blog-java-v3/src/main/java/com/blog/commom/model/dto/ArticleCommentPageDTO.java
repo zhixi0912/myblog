@@ -12,7 +12,7 @@ public class ArticleCommentPageDTO {
     @Schema(description = "页大小", defaultValue = "10")
     private Integer pageSize = 10;
 
-    @Schema(description = "文章ID（必传）")
+    @Schema(description = "文章ID")
     private Long articleId;
 
     @Schema(description = "用户ID")

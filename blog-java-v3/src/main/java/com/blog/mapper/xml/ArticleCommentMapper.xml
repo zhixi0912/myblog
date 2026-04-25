@@ -104,19 +104,15 @@
     <!-- 分页查询评论 -->
     <select id="selectCommentPage" resultType="com.blog.entity.ArticleComment">
         SELECT
-        <include refid="Base_Column_List"/>
-        FROM article_comment
+        c.*,
+        a.title AS articleTitle  <!-- 关联查询文章标题 -->
+        FROM article_comment c
+        LEFT JOIN article a ON c.article_id = a.id  <!-- 关联文章表 -->
         WHERE 1=1
-        <if test="dto.articleId != null">
-            AND article_id = #{dto.articleId}
-        </if>
-        <if test="dto.userId != null">
-            AND user_id = #{dto.userId}
-        </if>
-        <if test="dto.status != null">
-            AND status = #{dto.status}
-        </if>
-        ORDER BY create_time DESC
+        <if test="dto.articleId != null"> AND c.article_id = #{dto.articleId} </if>
+        <if test="dto.userId != null"> AND c.user_id = #{dto.userId} </if>
+        <if test="dto.status != null"> AND c.status = #{dto.status} </if>
+        ORDER BY c.create_time DESC
         LIMIT #{start}, #{pageSize}
     </select>
 

@@ -48,10 +48,10 @@ public class ArticleCommentServiceImpl implements ArticleCommentService {
         int pageSize = dto.getPageSize() == null || dto.getPageSize() <= 0 ? 10 : dto.getPageSize();
         int start = (pageNum - 1) * pageSize;
 
-        // 校验必传参数
-        if (dto.getArticleId() == null) {
-            throw new BusinessException(ResultEnum.PARAM_NOT_COMPLETE, "文章ID不能为空");
-        }
+//        // 校验必传参数
+//        if (dto.getArticleId() == null) {
+//            throw new BusinessException(ResultEnum.PARAM_NOT_COMPLETE, "文章ID不能为空");
+//        }
 
         // 查询数据
         List<ArticleComment> list = commentMapper.selectCommentPage(dto, start, pageSize);

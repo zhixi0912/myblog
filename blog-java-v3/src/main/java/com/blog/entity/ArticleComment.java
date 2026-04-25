@@ -51,4 +51,6 @@ public class ArticleComment {
      * 更新时间
      */
     private Date updateTime;
+
+    private String articleTitle;
 }
