@@ -15,13 +15,13 @@ class ShareAPI {
   }
 
   /**
-   * 获取获取分享详情信息
+   * 根据文章获取分享数量
    *
    * @returns 分享详情信息，包括状态和内容
    */
   static getDetail(id: string) {
     return request<any, ShareInfo>({
-      url: `/api/share/detail/${id}`,
+      url: `/api/share/count/${id}`,
       method: "get",
     });
   }
@@ -57,11 +57,11 @@ class ShareAPI {
    *
    * @returns 分享用户昵称、头像信息，包括角色和权限
    */
-  static deleteByIds(ids: Array<number>) {
+  static deleteByIds(id: number) {
     return request<any, ShareResult>({
-      url: `/api/share/delete`,
-      method: "delete",
-      data: ids,
+      url: `/api/share/cancel?`,
+      method: "post",
+      data: id,
     });
   }
 }
