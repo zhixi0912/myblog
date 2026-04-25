@@ -1,5 +1,7 @@
 package com.blog.mapper;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.blog.entity.ArticleLike;
 import io.lettuce.core.dynamic.annotation.Param;
 
@@ -31,4 +33,6 @@ public interface ArticleLikeMapper {
 
     // 查询文章点赞数
     Long selectLikeCountByArticleId(@Param("articleId") Long articleId);
+
+    IPage<ArticleLike> selectPage(Page<ArticleLike> page, @Param("articleId") Long articleId);
 }
