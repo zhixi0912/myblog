@@ -8,7 +8,7 @@
           <el-card class="user-card">
             <div class="user-info">
               <div class="avatar-wrapper">
-                <el-avatar :src="userStore.user.avatar" :size="100" />
+                <el-avatar :src="userStore.userInfo.avatar" :size="100" />
                 <el-button
                   type="info"
                   class="avatar-edit-btn"
@@ -27,13 +27,21 @@
               </div>
               <div class="user-name">
                 <span class="nickname">{{ userProfile.nickname }}</span>
-                <el-icon class="edit-icon" @click="handleOpenDialog(DialogType.ACCOUNT)">
+                <el-icon
+                  class="edit-icon"
+                  @click="handleOpenDialog(DialogType.ACCOUNT)"
+                >
                   <Edit />
                 </el-icon>
               </div>
               <div class="user-role">{{ userProfile.roleNames }}</div>
 
-              <el-descriptions :column="1" size="small" border class="profile-desc">
+              <el-descriptions
+                :column="1"
+                size="small"
+                border
+                class="profile-desc"
+              >
                 <el-descriptions-item>
                   <template #label>
                     <div class="cell-item">
@@ -42,10 +50,15 @@
                     </div>
                   </template>
                   <span>{{ userProfile.username }}</span>
-                  <el-icon v-if="userProfile.gender === 1" class="gender-icon male">
+                  <el-icon
+                    v-if="userProfile.gender === 1"
+                    class="gender-icon male"
+                  >
                     <Male />
                   </el-icon>
-                  <el-icon v-else class="gender-icon female"><Female /></el-icon>
+                  <el-icon v-else class="gender-icon female">
+                    <Female />
+                  </el-icon>
                 </el-descriptions-item>
                 <el-descriptions-item>
                   <template #label>
@@ -114,10 +127,16 @@
                   </div>
                   <div class="security-content">
                     <div class="security-title">账户密码</div>
-                    <div class="security-desc">定期修改密码有助于保护账户安全</div>
+                    <div class="security-desc">
+                      定期修改密码有助于保护账户安全
+                    </div>
                   </div>
                 </div>
-                <el-button type="primary" link @click="handleOpenDialog(DialogType.PASSWORD)">
+                <el-button
+                  type="primary"
+                  link
+                  @click="handleOpenDialog(DialogType.PASSWORD)"
+                >
                   修改
                 </el-button>
               </div>
@@ -179,10 +198,20 @@
                   >
                     更换
                   </el-button>
-                  <el-button v-if="userProfile.email" type="danger" link @click="handleUnbindEmail">
+                  <el-button
+                    v-if="userProfile.email"
+                    type="danger"
+                    link
+                    @click="handleUnbindEmail"
+                  >
                     解绑
                   </el-button>
-                  <el-button v-else type="primary" link @click="handleOpenDialog(DialogType.EMAIL)">
+                  <el-button
+                    v-else
+                    type="primary"
+                    link
+                    @click="handleOpenDialog(DialogType.EMAIL)"
+                  >
                     绑定
                   </el-button>
                 </div>
@@ -194,7 +223,11 @@
     </el-row>
 
     <!-- 弹窗 -->
-    <el-dialog v-model="dialogState.visible" :title="dialogState.title" :width="500">
+    <el-dialog
+      v-model="dialogState.visible"
+      :title="dialogState.title"
+      :width="500"
+    >
       <!-- 账号资料 -->
       <el-form
         v-if="dialogState.type === DialogType.ACCOUNT"
@@ -219,13 +252,25 @@
         :label-width="100"
       >
         <el-form-item label="原密码" prop="oldPassword">
-          <el-input v-model="passwordChangeForm.oldPassword" type="password" show-password />
+          <el-input
+            v-model="passwordChangeForm.oldPassword"
+            type="password"
+            show-password
+          />
         </el-form-item>
         <el-form-item label="新密码" prop="newPassword">
-          <el-input v-model="passwordChangeForm.newPassword" type="password" show-password />
+          <el-input
+            v-model="passwordChangeForm.newPassword"
+            type="password"
+            show-password
+          />
         </el-form-item>
         <el-form-item label="确认密码" prop="confirmPassword">
-          <el-input v-model="passwordChangeForm.confirmPassword" type="password" show-password />
+          <el-input
+            v-model="passwordChangeForm.confirmPassword"
+            type="password"
+            show-password
+          />
         </el-form-item>
       </el-form>
 
@@ -243,8 +288,15 @@
         <el-form-item label="验证码" prop="code">
           <el-input v-model="mobileUpdateForm.code" style="width: 250px">
             <template #append>
-              <el-button :disabled="mobileCountdown > 0" @click="handleSendMobileCode">
-                {{ mobileCountdown > 0 ? `${mobileCountdown}s后重新发送` : "发送验证码" }}
+              <el-button
+                :disabled="mobileCountdown > 0"
+                @click="handleSendMobileCode"
+              >
+                {{
+                  mobileCountdown > 0
+                    ? `${mobileCountdown}s后重新发送`
+                    : "发送验证码"
+                }}
               </el-button>
             </template>
           </el-input>
@@ -273,8 +325,15 @@
         <el-form-item label="验证码" prop="code">
           <el-input v-model="emailUpdateForm.code" style="width: 250px">
             <template #append>
-              <el-button :disabled="emailCountdown > 0" @click="handleSendEmailCode">
-                {{ emailCountdown > 0 ? `${emailCountdown}s后重新发送` : "发送验证码" }}
+              <el-button
+                :disabled="emailCountdown > 0"
+                @click="handleSendEmailCode"
+              >
+                {{
+                  emailCountdown > 0
+                    ? `${emailCountdown}s后重新发送`
+                    : "发送验证码"
+                }}
               </el-button>
             </template>
           </el-input>
@@ -360,7 +419,11 @@ const passwordChangeRules = {
   confirmPassword: [
     { required: true, message: "请再次输入新密码", trigger: "blur" },
     {
-      validator: (_rule: any, value: string, callback: (error?: Error) => void) => {
+      validator: (
+        _rule: any,
+        value: string,
+        callback: (error?: Error) => void
+      ) => {
         if (value !== passwordChangeForm.newPassword) {
           callback(new Error("两次输入的密码不一致"));
           return;
@@ -439,7 +502,9 @@ const handleOpenDialog = (type: DialogType) => {
       dialogState.title = "修改密码";
       break;
     case DialogType.MOBILE:
-      dialogState.title = userProfile.value.mobile ? "更换手机号" : "绑定手机号";
+      dialogState.title = userProfile.value.mobile
+        ? "更换手机号"
+        : "绑定手机号";
       mobileUpdateForm.mobile = "";
       mobileUpdateForm.code = "";
       mobileUpdateForm.password = "";
@@ -456,14 +521,18 @@ const handleOpenDialog = (type: DialogType) => {
 async function handleUnbindMobile() {
   if (!userProfile.value.mobile) return;
   try {
-    const result = await ElMessageBox.prompt("请输入当前密码以解绑手机号", "解绑手机号", {
-      type: "warning",
-      confirmButtonText: "确定",
-      cancelButtonText: "取消",
-      inputType: "password",
-      inputPlaceholder: "当前密码",
-      inputValidator: (val) => !!val || "请输入当前密码",
-    });
+    const result = await ElMessageBox.prompt(
+      "请输入当前密码以解绑手机号",
+      "解绑手机号",
+      {
+        type: "warning",
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        inputType: "password",
+        inputPlaceholder: "当前密码",
+        inputValidator: (val) => !!val || "请输入当前密码",
+      }
+    );
     const value = (result as any).value;
     // await UserAPI.unbindMobile({ password: value });
     ElMessage.success("手机号解绑成功");
@@ -476,14 +545,18 @@ async function handleUnbindMobile() {
 async function handleUnbindEmail() {
   if (!userProfile.value.email) return;
   try {
-    const result = await ElMessageBox.prompt("请输入当前密码以解绑邮箱", "解绑邮箱", {
-      type: "warning",
-      confirmButtonText: "确定",
-      cancelButtonText: "取消",
-      inputType: "password",
-      inputPlaceholder: "当前密码",
-      inputValidator: (val) => !!val || "请输入当前密码",
-    });
+    const result = await ElMessageBox.prompt(
+      "请输入当前密码以解绑邮箱",
+      "解绑邮箱",
+      {
+        type: "warning",
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        inputType: "password",
+        inputPlaceholder: "当前密码",
+        inputValidator: (val) => !!val || "请输入当前密码",
+      }
+    );
     const value = (result as any).value;
     // await UserAPI.unbindEmail({ password: value });
     ElMessage.success("邮箱解绑成功");
@@ -545,7 +618,6 @@ const handleSubmit = async () => {
     // if (dialogState.type === DialogType.ACCOUNT) {
     //   const valid = await userProfileFormRef.value?.validate();
     //   if (!valid) return;
-
     //   await UserAPI.updateProfile(userProfileForm);
     //   ElMessage.success("账号资料修改成功");
     //   dialogState.visible = false;
@@ -553,14 +625,12 @@ const handleSubmit = async () => {
     // } else if (dialogState.type === DialogType.PASSWORD) {
     //   const valid = await passwordChangeFormRef.value?.validate();
     //   if (!valid) return;
-
     //   await UserAPI.changePassword(passwordChangeForm);
     //   dialogState.visible = false;
     //   await redirectToLogin("密码已修改，请重新登录");
     // } else if (dialogState.type === DialogType.MOBILE) {
     //   const valid = await mobileBindingFormRef.value?.validate();
     //   if (!valid) return;
-
     //   await UserAPI.bindOrChangeMobile(mobileUpdateForm);
     //   ElMessage.success(userProfile.value.mobile ? "手机号更换成功" : "手机号绑定成功");
     //   dialogState.visible = false;
@@ -568,7 +638,6 @@ const handleSubmit = async () => {
     // } else if (dialogState.type === DialogType.EMAIL) {
     //   const valid = await emailBindingFormRef.value?.validate();
     //   if (!valid) return;
-
     //   await UserAPI.bindOrChangeEmail(emailUpdateForm);
     //   ElMessage.success(userProfile.value.email ? "邮箱更换成功" : "邮箱绑定成功");
     //   dialogState.visible = false;

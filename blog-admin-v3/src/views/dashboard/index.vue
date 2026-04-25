@@ -52,7 +52,7 @@
                   href="https://gitee.com/youlaiorg/vue3-element-admin"
                   target="_blank"
                 >
-                  <div class="i-svg:gitee text-lg color-#F76560" />
+                  <div class="Eleme text-lg color-#F76560" />
                 </el-link>
                 <el-divider direction="vertical" />
                 <el-link
@@ -514,19 +514,6 @@ const sseStatusText = computed(() => {
 });
 
 const userStore = useUserStore();
-userStore.userInfo = {
-  avatar:
-    "https://foruda.gitee.com/images/1723603502796844527/03cdca2a_716974.gif",
-  deptName: "有来技术",
-  gender: 1,
-  nickname: "系统管理员",
-  perms: [],
-  roleNames: ["系统管理员"],
-  roles: ["ADMIN"],
-  userId: "2",
-  username: "admin",
-};
-// console.log("userStore-->", userStore);
 // 当前时间（用于计算问候语）
 const currentDate = new Date();
 

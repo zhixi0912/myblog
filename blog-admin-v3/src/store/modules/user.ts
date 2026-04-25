@@ -5,7 +5,7 @@ import { store } from "@/store";
 import { TOKEN_KEY, USER_KEY } from "@/enums/CacheEnum";
 
 export const useUserStore = defineStore("user", () => {
-  const user = ref<UserInfo>({
+  const userInfo = ref<UserInfo>({
     // roles: [],
     // perms: [],
   });
@@ -28,7 +28,7 @@ export const useUserStore = defineStore("user", () => {
           }
           localStorage.setItem(USER_KEY, JSON.stringify(res));
           localStorage.setItem(TOKEN_KEY, token); // Bearer eyJhbGciOiJIUzI1NiJ9.xxx.xxx
-          Object.assign(user.value, { ...res });
+          Object.assign(userInfo.value, { ...res });
           resolve();
         })
         .catch((error) => {
@@ -50,7 +50,7 @@ export const useUserStore = defineStore("user", () => {
             reject("getUserInfo: roles must be a non-null array!");
             return;
           }
-          Object.assign(user.value, { ...data });
+          Object.assign(userInfo.value, { ...data });
           resolve(data);
         })
         .catch((error) => {
@@ -84,7 +84,7 @@ export const useUserStore = defineStore("user", () => {
   }
 
   return {
-    user,
+    userInfo,
     login,
     getUserInfo,
     logout,

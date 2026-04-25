@@ -68,10 +68,10 @@
     <el-dropdown class="nav-action-item" trigger="click">
       <div class="flex-center h100% p10px">
         <img
-          :src="userStore.user.avatar + '?imageView2/1/w/80/h/80'"
+          :src="userStore.userInfo.avatar + '?imageView2/1/w/80/h/80'"
           class="rounded-full mr-10px w24px h24px"
         />
-        <span>{{ userStore.user.nickname }}</span>
+        <span>{{ userStore.userInfo.nickname }}</span>
       </div>
       <template #dropdown>
         <el-dropdown-menu>
@@ -158,7 +158,7 @@ const getFilteredMessages = (type: MessageTypeEnum) => {
 
 /* 个人中心 */
 function profile() {
-  router.push("/profile")
+  router.push("/profile");
 }
 /* 注销 */
 function logout() {

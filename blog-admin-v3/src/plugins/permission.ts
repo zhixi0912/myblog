@@ -24,8 +24,7 @@ export function setupPermission() {
         NProgress.done();
       } else {
         const userStore = useUserStore();
-        const hasRoles =
-          userStore.user.id && userStore.user.id > 0;
+        const hasRoles = userStore.userInfo.id && userStore.userInfo.id > 0;
 
         if (hasRoles) {
           // 如果未匹配到任何路由，跳转到404页面
