@@ -1,7 +1,10 @@
 package com.blog.mapper;
 
+import com.blog.commom.model.dto.ArticleSharePageDTO;
 import com.blog.entity.ArticleShare;
-import io.lettuce.core.dynamic.annotation.Param;
+import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
 
 /**
 * @author 38289
@@ -25,4 +28,14 @@ public interface ArticleShareMapper {
 
     // 查询文章分享数
     Long selectShareCountByArticleId(@Param("articleId") Long articleId);
+
+    // 分页查询
+    List<ArticleShare> selectSharePage(
+            @Param("dto") ArticleSharePageDTO dto,
+            @Param("start") Integer start,
+            @Param("pageSize") Integer pageSize
+    );
+
+    // 查询总数
+    Long selectShareTotal(@Param("dto") ArticleSharePageDTO dto);
 }
