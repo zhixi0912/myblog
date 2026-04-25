@@ -6,7 +6,7 @@ class CommentAPI {
    *
    * @returns 评论名称、作者、状态
    */
-  static getPageList(queryParams?: CommentQueryParams) {
+  static getPage(queryParams?: CommentQueryParams) {
     return request<any, CommentInfo>({
       url: "/api/comment/page",
       method: "get",

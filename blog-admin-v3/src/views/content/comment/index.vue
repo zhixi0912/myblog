@@ -23,9 +23,9 @@
     <el-card class="page-content" shadow="never">
       <div class="page-toolbar">
         <div class="page-toolbar__left">
-          <el-button type="success" icon="plus" @click="handleCreateClick()">
+          <!-- <el-button type="success" icon="plus" @click="handleCreateClick()">
             新增
-          </el-button>
+          </el-button> -->
           <el-button
             type="danger"
             :disabled="ids.length === 0"
@@ -45,40 +45,29 @@
         @selection-change="handleSelectionChange"
       >
         <el-table-column type="selection" width="55" align="center" fixed />
-        <el-table-column label="昵称" prop="nickname" width="220" />
-        <el-table-column label="微信openid" prop="openid" width="220" />
+        <el-table-column
+          label="文章标题"
+          prop="articleTitle"
+          width="220"
+          show-overflow-tooltip
+        />
+        <el-table-column
+          label="评论内容"
+          prop="content"
+          width="220"
+          show-overflow-tooltip
+        />
         <el-table-column label="状态" prop="status" width="220">
           <template #default="scope">
-            <el-tag :type="scope.row.status === 1 ? 'success' : 'info'">
-              {{ scope.row.status === 1 ? "启用" : "禁用" }}
-            </el-tag>
+            <el-tag v-if="scope.row.status === 1" type="success">已通过</el-tag>
+            <el-tag v-if="scope.row.status === 2" type="danger">已拒绝</el-tag>
+            <el-tag v-if="scope.row.status === 0" type="info">待审核</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="性别" prop="gender" width="220" />
-        <el-table-column label="电话" prop="phone" width="220" />
-        <el-table-column label="邮箱" prop="email" width="220" />
-        <el-table-column label="个人简介" prop="intro" width="220" />
         <el-table-column label="创建时间" prop="createTime" width="220" />
-        <el-table-column
-          label="最后登录时间"
-          prop="lastLoginTime"
-          width="220"
-        />
-        <el-table-column label="最后登录IP" prop="lastLoginIp" width="220" />
+        <el-table-column label="审核时间" prop="updateTime" width="220" />
         <el-table-column fixed="right" label="操作" align="center" width="220">
           <template #default="scope">
-            <el-button
-              type="primary"
-              link
-              size="small"
-              @click.stop="openDictData(scope.row)"
-            >
-              <template #icon>
-                <Collection />
-              </template>
-              字典数据
-            </el-button>
-
             <el-button
               type="primary"
               link
@@ -158,8 +147,12 @@ defineOptions({
   inheritAttrs: false,
 });
 
-import LogAPI from "@/api/system/log";
-import type { LogQueryParams, LogItem, LogForm } from "@/api/system/log";
+import CommentAPI from "@/api/content/comment";
+import type {
+  CommentQueryParams,
+  CommentItem,
+  CommentForm,
+} from "@/api/content/comment";
 import type { FormInstance, FormRules } from "element-plus";
 import router from "@/router";
 
@@ -203,7 +196,7 @@ const rules: FormRules = {
  */
 function fetchData(): void {
   loading.value = true;
-  LogAPI.getPage(queryParams)
+  CommentAPI.getPage(queryParams)
     .then((data) => {
       tableData.value = data.list;
       total.value = data.total ?? 0;
@@ -254,7 +247,7 @@ function handleEditClick(id: string): void {
   resetForm();
   dialogState.visible = true;
   dialogState.title = "修改字典";
-  LogAPI.getUserDetail(id).then((data) => {
+  CommentAPI.getUserDetail(id).then((data) => {
     Object.assign(formData, data);
   });
 }
@@ -277,7 +270,7 @@ function handleSubmit(): void {
       loading.value = true;
       const id = formData.id;
       if (id) {
-        LogAPI.update(id, formData)
+        CommentAPI.update(id, formData)
           .then(() => {
             ElMessage.success("修改成功");
             closeDialog();
@@ -285,7 +278,7 @@ function handleSubmit(): void {
           })
           .finally(() => (loading.value = false));
       } else {
-        LogAPI.create(formData)
+        CommentAPI.create(formData)
           .then(() => {
             ElMessage.success("新增成功");
             closeDialog();
@@ -322,7 +315,7 @@ function handleDelete(id?: number): void {
     type: "warning",
   }).then(
     () => {
-      LogAPI.deleteByIds(attrGroupIds).then(() => {
+      CommentAPI.deleteByIds(attrGroupIds).then(() => {
         ElMessage.success("删除成功");
         handleResetQuery();
       });
