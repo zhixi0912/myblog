@@ -6,6 +6,7 @@ import com.blog.commom.model.PageInfo;
 import com.blog.commom.model.dto.ArticleCommentDTO;
 import com.blog.commom.model.dto.ArticleCommentPageDTO;
 import com.blog.commom.model.dto.CommentAuditDTO;
+import com.blog.commom.model.dto.CommentUpdateDTO;
 import com.blog.entity.ArticleComment;
 import com.blog.mapper.ArticleCommentMapper;
 import com.blog.service.ArticleCommentService;
@@ -14,6 +15,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import jakarta.annotation.Resource;
+
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
@@ -76,31 +79,26 @@ public class ArticleCommentServiceImpl implements ArticleCommentService {
     }
 
     @Override
-    public void auditComment(CommentAuditDTO dto) {
-        // 校验参数
-        if (dto.getId() == null || dto.getStatus() == null || (dto.getStatus() != 1 && dto.getStatus() != 2)) {
+    public void auditComment(CommentUpdateDTO dto) {
+        String idsStr = dto.getIds();
+        Integer status = dto.getStatus();
+
+        // 校验状态
+        if (status == null || (status != 1 && status != 2)) {
             throw new BusinessException(ResultEnum.PARAM_IS_INVALID);
         }
 
-        // 校验评论存在
-        ArticleComment comment = commentMapper.selectByPrimaryKey(dto.getId());
-        if (comment == null) {
-            throw new BusinessException(ResultEnum.RESULT_DATA_NONE);
-        }
+        // 切割ID
+        List<Long> ids = Arrays.stream(idsStr.split(","))
+                .map(String::trim)
+                .map(Long::valueOf)
+                .toList();
 
-        // 更新审核状态
-        ArticleComment update = new ArticleComment();
-        update.setId(dto.getId());
-        update.setStatus(dto.getStatus());
-        update.setUpdateTime(new Date());
-        commentMapper.updateByPrimaryKeySelective(update);
-    }
-
-    @Override
-    public void batchAuditComment(List<Long> ids, Integer status) {
-        if (ids == null || ids.isEmpty() || status == null || (status != 1 && status != 2)) {
+        if (ids.isEmpty()) {
             throw new BusinessException(ResultEnum.PARAM_IS_INVALID);
         }
+
+        // 批量更新
         commentMapper.batchAuditComment(ids, status);
     }
 

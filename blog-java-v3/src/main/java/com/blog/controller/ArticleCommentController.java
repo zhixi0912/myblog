@@ -6,6 +6,7 @@ import com.blog.commom.model.PageInfo;
 import com.blog.commom.model.dto.ArticleCommentDTO;
 import com.blog.commom.model.dto.ArticleCommentPageDTO;
 import com.blog.commom.model.dto.CommentAuditDTO;
+import com.blog.commom.model.dto.CommentUpdateDTO;
 import com.blog.commom.result.Result;
 import com.blog.entity.ArticleComment;
 import com.blog.service.ArticleCommentService;
@@ -60,8 +61,8 @@ public class ArticleCommentController {
     }
 
     @PostMapping("/audit")
-    @Operation(summary = "审核评论", description = "审核单条评论（1-通过 2-拒绝）")
-    public Result<?> auditComment(@Valid @RequestBody CommentAuditDTO dto) {
+    @Operation(summary = "审核评论（单条/批量）", description = "ids传入逗号分隔字符串，status：1-通过 2-拒绝")
+    public Result<?> auditComment(@Valid @RequestBody CommentUpdateDTO dto) {
         try {
             commentService.auditComment(dto);
             String msg = dto.getStatus() == 1 ? "评论审核通过" : "评论审核拒绝";
@@ -71,22 +72,6 @@ public class ArticleCommentController {
             return Result.error(e.getCode(), e.getMessage());
         } catch (Exception e) {
             log.error("审核评论系统异常", e);
-            return Result.error(ResultEnum.FAIL.getCode(), ResultEnum.FAIL.getMessage());
-        }
-    }
-
-    @PostMapping("/batch-audit")
-    @Operation(summary = "批量审核评论", description = "批量审核评论（1-通过 2-拒绝）")
-    public Result<?> batchAuditComment(@RequestParam List<Long> ids, @RequestParam Integer status) {
-        try {
-            commentService.batchAuditComment(ids, status);
-            String msg = status == 1 ? "评论批量审核通过" : "评论批量审核拒绝";
-            return Result.success(msg);
-        } catch (BusinessException e) {
-            log.error("批量审核评论异常：{}", e.getMessage(), e);
-            return Result.error(e.getCode(), e.getMessage());
-        } catch (Exception e) {
-            log.error("批量审核评论系统异常", e);
             return Result.error(ResultEnum.FAIL.getCode(), ResultEnum.FAIL.getMessage());
         }
     }

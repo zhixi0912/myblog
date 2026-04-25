@@ -2,15 +2,27 @@
   <div class="page-container">
     <el-card class="page-search" shadow="never">
       <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-        <el-form-item label="关键字" prop="keywords">
+        <el-form-item label="关键字" prop="content">
           <el-input
-            v-model="queryParams.keywords"
-            placeholder="日志信息"
+            v-model="queryParams.content"
+            placeholder="评论信息"
             clearable
             @keyup.enter="handleQuery"
           />
         </el-form-item>
-
+        <el-form-item label="状态" prop="status">
+          <el-select
+            v-model="queryParams.status"
+            placeholder="全部"
+            clearable
+            style="width: 100px"
+            @change="handleQuery"
+          >
+            <el-option label="待审核" :value="0" />
+            <el-option label="已通过" :value="1" />
+            <el-option label="已拒绝" :value="2" />
+          </el-select>
+        </el-form-item>
         <el-form-item>
           <el-button type="primary" icon="search" @click="handleQuery">
             搜索
@@ -23,9 +35,14 @@
     <el-card class="page-content" shadow="never">
       <div class="page-toolbar">
         <div class="page-toolbar__left">
-          <!-- <el-button type="success" icon="plus" @click="handleCreateClick()">
-            新增
-          </el-button> -->
+          <el-button
+            type="success"
+            icon="plus"
+            :disabled="ids.length === 0"
+            @click="handleAudit()"
+          >
+            审核
+          </el-button>
           <el-button
             type="danger"
             :disabled="ids.length === 0"
@@ -64,7 +81,7 @@
             <el-tag v-if="scope.row.status === 0" type="info">待审核</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="创建时间" prop="createTime" width="220" />
+        <el-table-column label="发布时间" prop="createTime" width="220" />
         <el-table-column label="审核时间" prop="updateTime" width="220" />
         <el-table-column fixed="right" label="操作" align="center" width="220">
           <template #default="scope">
@@ -73,9 +90,9 @@
               link
               size="small"
               icon="edit"
-              @click.stop="handleEditClick(scope.row.id)"
+              @click.stop="handleAudit(scope.row)"
             >
-              编辑
+              审核
             </el-button>
             <el-button
               type="danger"
@@ -111,23 +128,11 @@
         :rules="rules"
         label-width="80px"
       >
-        <el-form-item label="昵称" prop="nickname">
-          <el-input v-model="formData.nickname" placeholder="请输入昵称" />
-        </el-form-item>
-
         <el-form-item label="状态">
           <el-radio-group v-model="formData.status">
-            <el-radio :value="1">启用</el-radio>
-            <el-radio :value="0">禁用</el-radio>
+            <el-radio :value="1">通过</el-radio>
+            <el-radio :value="2">拒绝</el-radio>
           </el-radio-group>
-        </el-form-item>
-
-        <el-form-item label="简介">
-          <el-input
-            v-model="formData.intro"
-            type="textarea"
-            placeholder="请输入简介"
-          />
         </el-form-item>
       </el-form>
 
@@ -184,15 +189,10 @@ const formData = reactive<userForm>({
 });
 
 // 验证规则
-const rules: FormRules = {
-  username: [{ required: true, message: "请输入日志名", trigger: "blur" }],
-  nickname: [{ required: true, message: "请输入昵称", trigger: "blur" }],
-  phone: [{ required: true, message: "请输入电话", trigger: "blur" }],
-  email: [{ required: true, message: "请输入邮箱", trigger: "blur" }],
-};
+const rules: FormRules = {};
 
 /**
- * 加载字典列表数据
+ * 加载评论列表数据
  */
 function fetchData(): void {
   loading.value = true;
@@ -236,20 +236,19 @@ function handleSelectionChange(selection: userItem[]): void {
 function handleCreateClick(): void {
   resetForm();
   dialogState.visible = true;
-  dialogState.title = "新增字典";
+  dialogState.title = "新增评论";
 }
 
 /**
- * 编辑按钮点击事件
- * @param id 字典ID
+ * 审核按钮点击事件
+ * @param row 评论信息
  */
-function handleEditClick(id: string): void {
+function handleAudit(row: object): void {
   resetForm();
   dialogState.visible = true;
-  dialogState.title = "修改字典";
-  CommentAPI.getUserDetail(id).then((data) => {
-    Object.assign(formData, data);
-  });
+  dialogState.title = "审核评论";
+  formData.id = row.id;
+  formData.status = 1;
 }
 
 function resetForm(): void {
@@ -265,28 +264,17 @@ function resetForm(): void {
  * 提交表单
  */
 function handleSubmit(): void {
-  dataFormRef.value?.validate((isValid) => {
-    if (isValid) {
-      loading.value = true;
-      const id = formData.id;
-      if (id) {
-        CommentAPI.update(id, formData)
-          .then(() => {
-            ElMessage.success("修改成功");
-            closeDialog();
-            handleQuery();
-          })
-          .finally(() => (loading.value = false));
-      } else {
-        CommentAPI.create(formData)
-          .then(() => {
-            ElMessage.success("新增成功");
-            closeDialog();
-            handleQuery();
-          })
-          .finally(() => (loading.value = false));
-      }
-    }
+  const attrGroupIds = [formData.id || ids.value].join(",");
+  const params = {
+    ids: attrGroupIds,
+    status: formData.status,
+  };
+  let str = "";
+  formData.status === 1 ? (str = "审核成功") : (str = "已拒绝");
+  CommentAPI.audit(params).then(() => {
+    ElMessage.success("评论" + str);
+    closeDialog();
+    handleResetQuery();
   });
 }
 
@@ -300,8 +288,8 @@ function closeDialog(): void {
 }
 
 /**
- * 删除字典
- * @param id 字典ID
+ * 删除评论
+ * @param id 评论ID
  */
 function handleDelete(id?: number): void {
   const attrGroupIds = [id || ids.value].join(",");
@@ -327,14 +315,14 @@ function handleDelete(id?: number): void {
 }
 
 /**
- * 打开字典数据页面
- * @param row 字典数据
+ * 打开评论数据页面
+ * @param row 评论数据
  */
 function openDictData(row: userItem): void {
   try {
     const route = router.resolve({
       name: "DictItem",
-      query: { dictCode: row.dictCode, title: `【${row.name}】字典数据` },
+      query: { dictCode: row.dictCode, title: `【${row.name}】评论数据` },
     });
     if (route.matched.length === 0) {
       ElMessage.error("路由未注册，请刷新页面后重试");

@@ -53,6 +53,19 @@ class CommentAPI {
   }
 
   /**
+   * 修改评论
+   *
+   * @returns 评论昵称、头像信息，包括角色和权限
+   */
+  static audit(data: CommentInfo) {
+    return request<any, CommentResult>({
+      url: "/api/comment/audit",
+      method: "post",
+      data: data,
+    });
+  }
+
+  /**
    * 删除评论
    *
    * @returns 评论昵称、头像信息，包括角色和权限

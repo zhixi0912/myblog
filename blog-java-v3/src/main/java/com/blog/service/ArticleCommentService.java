@@ -1,5 +1,6 @@
 package com.blog.service;
 
+import com.blog.commom.model.dto.CommentUpdateDTO;
 import com.blog.entity.ArticleComment;
 import com.blog.commom.model.PageInfo;
 import com.blog.commom.model.dto.ArticleCommentDTO;
@@ -15,11 +16,10 @@ public interface ArticleCommentService {
     /** 分页查询评论 */
     PageInfo<ArticleComment, ArticleCommentPageDTO> pageComment(ArticleCommentPageDTO dto);
 
-    /** 审核评论 */
-    void auditComment(CommentAuditDTO dto);
-
-    /** 批量审核评论 */
-    void batchAuditComment(List<Long> ids, Integer status);
+    /**
+     * 统一审核评论（单条/批量）
+     */
+    void auditComment(CommentUpdateDTO dto);
 
     /** 删除评论 */
     void deleteComment(Long id);
