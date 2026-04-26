@@ -96,6 +96,11 @@ public class LoginController {
         }
     }
 
+    /**
+     * 短信验证码登录
+     * @param userSmsLoginDTO
+     * @return
+     */
     @PostMapping("/login/sms")
     @Operation(summary = "用户短信验证登录")
     public Result smsLogin(@RequestBody @Validated UserSmsLoginDTO userSmsLoginDTO) {
