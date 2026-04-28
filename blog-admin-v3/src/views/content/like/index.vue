@@ -5,7 +5,7 @@
         <el-form-item label="关键字" prop="keywords">
           <el-input
             v-model="queryParams.keywords"
-            placeholder="日志信息"
+            placeholder="点赞信息"
             clearable
             @keyup.enter="handleQuery"
           />
@@ -192,7 +192,7 @@ const formData = reactive<userForm>({
 
 // 验证规则
 const rules: FormRules = {
-  username: [{ required: true, message: "请输入日志名", trigger: "blur" }],
+  username: [{ required: true, message: "请输入点赞名", trigger: "blur" }],
   nickname: [{ required: true, message: "请输入昵称", trigger: "blur" }],
   phone: [{ required: true, message: "请输入电话", trigger: "blur" }],
   email: [{ required: true, message: "请输入邮箱", trigger: "blur" }],
