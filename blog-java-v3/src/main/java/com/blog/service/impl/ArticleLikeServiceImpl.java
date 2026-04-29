@@ -21,14 +21,11 @@ public class ArticleLikeServiceImpl implements ArticleLikeService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public boolean likeOrUnlike(Long articleId, Long userId) {
-        // 1. 查询是否已点赞
         ArticleLike like = articleLikeMapper.selectByArticleAndUser(articleId, userId);
         if (like != null) {
-            // 已点赞 → 取消
             articleLikeMapper.deleteByArticleAndUser(articleId, userId);
             return false;
         } else {
-            // 未点赞 → 添加
             ArticleLike insert = new ArticleLike();
             insert.setArticleId(articleId);
             insert.setUserId(userId);
@@ -47,10 +44,5 @@ public class ArticleLikeServiceImpl implements ArticleLikeService {
     @Override
     public Long getLikeCount(Long articleId) {
         return articleLikeMapper.selectLikeCountByArticleId(articleId);
-    }
-
-    @Override
-    public boolean isLike(Long articleId, Long userId) {
-        return articleLikeMapper.selectByArticleAndUser(articleId, userId) != null;
     }
 }

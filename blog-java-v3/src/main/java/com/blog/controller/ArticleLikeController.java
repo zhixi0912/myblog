@@ -37,11 +37,4 @@ public class ArticleLikeController {
     public Result<Long> count(@PathVariable Long articleId) {
         return Result.success(articleLikeService.getLikeCount(articleId));
     }
-
-    @Operation(summary = "查询是否点赞")
-    @GetMapping("/isLike/{articleId}")
-    public Result<Boolean> isLike(@PathVariable Long articleId,
-                                  @RequestParam Long userId) {
-        return Result.success(articleLikeService.isLike(articleId, userId));
-    }
 }
