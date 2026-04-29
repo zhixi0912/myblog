@@ -6,7 +6,7 @@ class CollectAPI {
    *
    * @returns 收藏名称、作者、状态
    */
-  static getPageList(queryParams?: CollectQueryParams) {
+  static getPage(queryParams?: CollectQueryParams) {
     return request<any, CollectInfo>({
       url: "/api/collect/page",
       method: "get",

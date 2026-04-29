@@ -5,7 +5,7 @@
         <el-form-item label="关键字" prop="keywords">
           <el-input
             v-model="queryParams.keywords"
-            placeholder="日志信息"
+            placeholder="文章标题"
             clearable
             @keyup.enter="handleQuery"
           />
@@ -45,26 +45,13 @@
         @selection-change="handleSelectionChange"
       >
         <el-table-column type="selection" width="55" align="center" fixed />
-        <el-table-column label="昵称" prop="nickname" width="220" />
-        <el-table-column label="微信openid" prop="openid" width="220" />
-        <el-table-column label="状态" prop="status" width="220">
-          <template #default="scope">
-            <el-tag :type="scope.row.status === 1 ? 'success' : 'info'">
-              {{ scope.row.status === 1 ? "启用" : "禁用" }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column label="性别" prop="gender" width="220" />
-        <el-table-column label="电话" prop="phone" width="220" />
-        <el-table-column label="邮箱" prop="email" width="220" />
-        <el-table-column label="个人简介" prop="intro" width="220" />
-        <el-table-column label="创建时间" prop="createTime" width="220" />
         <el-table-column
-          label="最后登录时间"
-          prop="lastLoginTime"
-          width="220"
+          label="文章标题"
+          prop="articleTitle"
+          show-overflow-tooltip
         />
-        <el-table-column label="最后登录IP" prop="lastLoginIp" width="220" />
+        <el-table-column label="点赞用户ID" prop="openid" width="220" />
+        <el-table-column label="创建时间" prop="createTime" width="220" />
         <el-table-column fixed="right" label="操作" align="center" width="220">
           <template #default="scope">
             <el-button
@@ -153,12 +140,13 @@
 </template>
 
 <script setup lang="ts">
+//文章收藏
 defineOptions({
-  name: "Dict",
+  name: "Collect",
   inheritAttrs: false,
 });
 
-import LogAPI from "@/api/system/log";
+import CollectAPI from "@/api/content/collect";
 import type { LogQueryParams, LogItem, LogForm } from "@/api/system/log";
 import type { FormInstance, FormRules } from "element-plus";
 import router from "@/router";
@@ -203,7 +191,7 @@ const rules: FormRules = {
  */
 function fetchData(): void {
   loading.value = true;
-  LogAPI.getPage(queryParams)
+  CollectAPI.getPage(queryParams)
     .then((data) => {
       tableData.value = data.list;
       total.value = data.total ?? 0;
@@ -254,7 +242,7 @@ function handleEditClick(id: string): void {
   resetForm();
   dialogState.visible = true;
   dialogState.title = "修改字典";
-  LogAPI.getUserDetail(id).then((data) => {
+  CollectAPI.getUserDetail(id).then((data) => {
     Object.assign(formData, data);
   });
 }
@@ -277,7 +265,7 @@ function handleSubmit(): void {
       loading.value = true;
       const id = formData.id;
       if (id) {
-        LogAPI.update(id, formData)
+        CollectAPI.update(id, formData)
           .then(() => {
             ElMessage.success("修改成功");
             closeDialog();
@@ -285,7 +273,7 @@ function handleSubmit(): void {
           })
           .finally(() => (loading.value = false));
       } else {
-        LogAPI.create(formData)
+        CollectAPI.create(formData)
           .then(() => {
             ElMessage.success("新增成功");
             closeDialog();
@@ -322,7 +310,7 @@ function handleDelete(id?: number): void {
     type: "warning",
   }).then(
     () => {
-      LogAPI.deleteByIds(attrGroupIds).then(() => {
+      CollectAPI.deleteByIds(attrGroupIds).then(() => {
         ElMessage.success("删除成功");
         handleResetQuery();
       });
