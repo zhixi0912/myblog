@@ -74,7 +74,7 @@
               <template #icon>
                 <Collection />
               </template>
-              字典数据
+              留言数据
             </el-button>
 
             <el-button
@@ -197,7 +197,7 @@ const rules: FormRules = {
 };
 
 /**
- * 加载字典列表数据
+ * 加载留言列表数据
  */
 function fetchData(): void {
   loading.value = true;
@@ -241,17 +241,17 @@ function handleSelectionChange(selection: userItem[]): void {
 function handleCreateClick(): void {
   resetForm();
   dialogState.visible = true;
-  dialogState.title = "新增字典";
+  dialogState.title = "新增留言";
 }
 
 /**
  * 编辑按钮点击事件
- * @param id 字典ID
+ * @param id 留言ID
  */
 function handleEditClick(id: string): void {
   resetForm();
   dialogState.visible = true;
-  dialogState.title = "修改字典";
+  dialogState.title = "修改留言";
   BoardAPI.getUserDetail(id).then((data) => {
     Object.assign(formData, data);
   });
@@ -305,8 +305,8 @@ function closeDialog(): void {
 }
 
 /**
- * 删除字典
- * @param id 字典ID
+ * 删除留言
+ * @param id 留言ID
  */
 function handleDelete(id?: number): void {
   const attrGroupIds = [id || ids.value].join(",");
@@ -332,14 +332,14 @@ function handleDelete(id?: number): void {
 }
 
 /**
- * 打开字典数据页面
- * @param row 字典数据
+ * 打开留言数据页面
+ * @param row 留言数据
  */
 function openDictData(row: userItem): void {
   try {
     const route = router.resolve({
       name: "DictItem",
-      query: { dictCode: row.dictCode, title: `【${row.name}】字典数据` },
+      query: { dictCode: row.dictCode, title: `【${row.name}】留言数据` },
     });
     if (route.matched.length === 0) {
       ElMessage.error("路由未注册，请刷新页面后重试");
