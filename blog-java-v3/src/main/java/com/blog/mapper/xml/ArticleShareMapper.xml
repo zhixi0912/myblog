@@ -1,111 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE mapper
-        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.blog.mapper.ArticleShareMapper">
 
     <resultMap id="BaseResultMap" type="com.blog.entity.ArticleShare">
-            <id property="id" column="id" />
-            <result property="articleId" column="article_id" />
-            <result property="userId" column="user_id" />
-            <result property="platform" column="platform" />
-            <result property="createTime" column="create_time" />
+        <id property="id" column="id"/>
+        <result property="articleId" column="article_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="platform" column="platform"/>
+        <result property="createTime" column="create_time"/>
     </resultMap>
 
     <sql id="Base_Column_List">
         id,article_id,user_id,platform,create_time
     </sql>
 
-    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
-        select
-        <include refid="Base_Column_List" />
-        from article_share
-        where  id = #{id} 
-    </select>
-
-    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
-        delete from article_share
-        where  id = #{id} 
-    </delete>
-    <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.blog.entity.ArticleShare" useGeneratedKeys="true">
-        insert into article_share
-        ( id,article_id,user_id,platform,create_time)
-        values (#{id},#{articleId},#{userId},#{platform},#{createTime})
-    </insert>
-    <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.blog.entity.ArticleShare" useGeneratedKeys="true">
+    <insert id="insertSelective" useGeneratedKeys="true" keyProperty="id">
         insert into article_share
         <trim prefix="(" suffix=")" suffixOverrides=",">
-                <if test="id != null">id,</if>
-                <if test="articleId != null">article_id,</if>
-                <if test="userId != null">user_id,</if>
-                <if test="platform != null">platform,</if>
-                <if test="createTime != null">create_time,</if>
+            <if test="articleId != null">article_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="platform != null">platform,</if>
+            <if test="createTime != null">create_time,</if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
-                <if test="id != null">#{id},</if>
-                <if test="articleId != null">#{articleId},</if>
-                <if test="userId != null">#{userId},</if>
-                <if test="platform != null">#{platform},</if>
-                <if test="createTime != null">#{createTime},</if>
+            <if test="articleId != null">#{articleId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="platform != null">#{platform},</if>
+            <if test="createTime != null">#{createTime},</if>
         </trim>
     </insert>
-    <update id="updateByPrimaryKeySelective" parameterType="com.blog.entity.ArticleShare">
-        update article_share
-        <set>
-                <if test="articleId != null">
-                    article_id = #{articleId},
-                </if>
-                <if test="userId != null">
-                    user_id = #{userId},
-                </if>
-                <if test="platform != null">
-                    platform = #{platform},
-                </if>
-                <if test="createTime != null">
-                    create_time = #{createTime},
-                </if>
-        </set>
-        where   id = #{id} 
-    </update>
-    <update id="updateByPrimaryKey" parameterType="com.blog.entity.ArticleShare">
-        update article_share
-        set 
-            article_id =  #{articleId},
-            user_id =  #{userId},
-            platform =  #{platform},
-            create_time =  #{createTime}
-        where   id = #{id} 
-    </update>
-    <!-- 查询文章分享数 -->
-    <select id="selectShareCountByArticleId" resultType="java.lang.Long">
-        SELECT COUNT(1) FROM article_share WHERE article_id = #{articleId}
-    </select>
 
-    <!-- 分页查询分享记录 -->
+    <delete id="deleteByPrimaryKey">
+        delete from article_share where id = #{id}
+    </delete>
+
     <select id="selectSharePage" resultMap="BaseResultMap">
-        SELECT
-        <include refid="Base_Column_List"/>
-        FROM article_share
-        WHERE 1=1
-        <if test="dto.articleId != null"> AND article_id = #{dto.articleId} </if>
-        <if test="dto.userId != null"> AND user_id = #{dto.userId} </if>
-        <if test="dto.platform != null and dto.platform != ''"> AND platform = #{dto.platform} </if>
-        ORDER BY create_time DESC
-        LIMIT #{start}, #{pageSize}
+        select <include refid="Base_Column_List"/>
+        from article_share
+        where article_id = #{articleId}
+        order by create_time desc
+        limit #{start}, #{pageSize}
     </select>
 
-    <!-- 查询总数 -->
-    <select id="selectShareTotal" resultType="java.lang.Long">
-        SELECT COUNT(1)
-        FROM article_share
-        WHERE 1=1
-        <if test="dto.articleId != null"> AND article_id = #{dto.articleId} </if>
-        <if test="dto.userId != null"> AND user_id = #{dto.userId} </if>
-        <if test="dto.platform != null and dto.platform != ''"> AND platform = #{dto.platform} </if>
-    </select>
-
-    <!-- 按文章ID统计 -->
     <select id="selectShareCountByArticleId" resultType="java.lang.Long">
-        SELECT COUNT(1) FROM article_share WHERE article_id = #{articleId}
+        select count(1) from article_share where article_id = #{articleId}
     </select>
+
 </mapper>
