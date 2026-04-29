@@ -120,14 +120,15 @@
         :rules="rules"
         label-width="80px"
       >
-        <el-form-item label="昵称" prop="nickname">
-          <el-input v-model="formData.nickname" placeholder="请输入昵称" />
+        <el-form-item label="留言内容" prop="content">
+          <el-input v-model="formData.content" placeholder="请输入留言内容" />
         </el-form-item>
 
         <el-form-item label="状态">
           <el-radio-group v-model="formData.status">
-            <el-radio :value="1">启用</el-radio>
-            <el-radio :value="0">禁用</el-radio>
+            <el-radio :value="2">已拒绝</el-radio>
+            <el-radio :value="1">已通过</el-radio>
+            <el-radio :value="0">待审核</el-radio>
           </el-radio-group>
         </el-form-item>
 
