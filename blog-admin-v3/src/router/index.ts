@@ -130,39 +130,39 @@ export const constantRoutes: RouteRecordRaw[] = [
           keepAlive: true,
         },
       },
-      {
-        path: "like",
-        component: () => import("@/views/content/like/index.vue"),
-        name: "Like",
-        meta: {
-          title: "点赞管理",
-          icon: "tree",
-          affix: true,
-          keepAlive: true,
-        },
-      },
-      {
-        path: "collect",
-        component: () => import("@/views/content/collect/index.vue"),
-        name: "Collect",
-        meta: {
-          title: "收藏管理",
-          icon: "tree",
-          affix: true,
-          keepAlive: true,
-        },
-      },
-      {
-        path: "share",
-        component: () => import("@/views/content/share/index.vue"),
-        name: "Share",
-        meta: {
-          title: "分享管理",
-          icon: "tree",
-          affix: true,
-          keepAlive: true,
-        },
-      },
+      // {
+      //   path: "like",
+      //   component: () => import("@/views/content/like/index.vue"),
+      //   name: "Like",
+      //   meta: {
+      //     title: "点赞管理",
+      //     icon: "tree",
+      //     affix: true,
+      //     keepAlive: true,
+      //   },
+      // },
+      // {
+      //   path: "collect",
+      //   component: () => import("@/views/content/collect/index.vue"),
+      //   name: "Collect",
+      //   meta: {
+      //     title: "收藏管理",
+      //     icon: "tree",
+      //     affix: true,
+      //     keepAlive: true,
+      //   },
+      // },
+      // {
+      //   path: "share",
+      //   component: () => import("@/views/content/share/index.vue"),
+      //   name: "Share",
+      //   meta: {
+      //     title: "分享管理",
+      //     icon: "tree",
+      //     affix: true,
+      //     keepAlive: true,
+      //   },
+      // },
     ],
   },
   {
