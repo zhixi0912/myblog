@@ -42,4 +42,8 @@ public interface ArticleCollectMapper {
 
     // 查询用户收藏总数
     Long selectCollectTotalByUserId(@Param("userId") Long userId);
+
+    int updateCollectCount(@Param("articleId") Long articleId, @Param("collectCount") Long collectCount);
+
+
 }
