@@ -6,9 +6,9 @@ class BoardAPI {
    *
    * @returns 留言名称、作者、状态
    */
-  static getPageList(queryParams?: BoardQueryParams) {
+  static getPage(queryParams?: BoardQueryParams) {
     return request<any, BoardInfo>({
-      url: "/api/board/page",
+      url: "/api/message/page",
       method: "get",
       params: queryParams,
     });
@@ -21,7 +21,7 @@ class BoardAPI {
    */
   static getDetail(id: string) {
     return request<any, BoardInfo>({
-      url: `/api/board/detail/${id}`,
+      url: `/api/message/detail/${id}`,
       method: "get",
     });
   }
@@ -33,7 +33,7 @@ class BoardAPI {
    */
   static create(data: BoardInfo) {
     return request<any, BoardResult>({
-      url: "/api/board/add",
+      url: "/api/message/add",
       method: "post",
       data: data,
     });
@@ -46,7 +46,7 @@ class BoardAPI {
    */
   static update(data: BoardInfo) {
     return request<any, BoardResult>({
-      url: "/api/board/edit",
+      url: "/api/message/edit",
       method: "post",
       data: data,
     });
@@ -59,7 +59,7 @@ class BoardAPI {
    */
   static deleteByIds(ids: Array<number>) {
     return request<any, BoardResult>({
-      url: `/api/board/delete`,
+      url: `/api/message/delete`,
       method: "delete",
       data: ids,
     });
