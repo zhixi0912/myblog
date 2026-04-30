@@ -653,15 +653,7 @@ const fetchVisitTrendData = () => {
     .toDate();
   const endDate = new Date();
   const dataList = {
-    dates: [
-      "2026-04-18",
-      "2026-04-19",
-      "2026-04-20",
-      "2026-04-21",
-      "2026-04-22",
-      "2026-04-23",
-      "2026-04-24",
-    ],
+    dates: getLast7Days(),
     pvList: [293, 321, 653, 725, 1742, 1545, 887],
     uvList: [31, 33, 72, 85, 218, 187, 126],
   };
@@ -674,7 +666,30 @@ const fetchVisitTrendData = () => {
   // });
   updateVisitTrendChartOptions(dataList);
 };
+/**
+ * 获取最近7天日期，格式：YYYY-MM-DD
+ * @returns {string[]} 最近7天数组，从今天往前推
+ */
+function getLast7Days() {
+  const days = [];
+  const today = new Date();
 
+  for (let i = 0; i < 7; i++) {
+    const date = new Date(today);
+    // 往前推 i 天
+    date.setDate(today.getDate() - i);
+
+    // 格式化年月日
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    days.push(`${year}-${month}-${day}`);
+  }
+
+  // 倒序一下：从 7 天前 → 今天
+  return days.reverse();
+}
 /**
  * 更新访问趋势图表的配置项
  *
