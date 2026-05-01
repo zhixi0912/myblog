@@ -648,14 +648,14 @@ const fetchVisitOverviewData = () => {
  * 获取访问趋势数据，并更新图表配置
  */
 const fetchVisitTrendData = () => {
-  const startDate = dayjs()
-    .subtract(visitTrendDateRange.value - 1, "day")
-    .toDate();
-  const endDate = new Date();
+  // const startDate = dayjs()
+  //   .subtract(visitTrendDateRange.value - 1, "day")
+  //   .toDate();
+  // const endDate = new Date();
   const dataList = {
     dates: getLast7Days(),
-    pvList: [293, 321, 653, 725, 1742, 1545, 887],
-    uvList: [31, 33, 72, 85, 218, 187, 126],
+    pvList: random(0, 2000),
+    uvList: [1, 200],
   };
 
   // LogAPI.getVisitTrend({
@@ -690,6 +690,12 @@ function getLast7Days() {
   // 倒序一下：从 7 天前 → 今天
   return days.reverse();
 }
+
+// min~max 随机整数
+function random(min: Number, max: Number) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
 /**
  * 更新访问趋势图表的配置项
  *
