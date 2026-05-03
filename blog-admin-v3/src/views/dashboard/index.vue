@@ -652,6 +652,7 @@ const fetchVisitTrendData = () => {
   //   .subtract(visitTrendDateRange.value - 1, "day")
   //   .toDate();
   // const endDate = new Date();
+  //模拟访问数据
   const dataList = {
     dates: getLast7Days(),
     pvList: random(0, 2000),
