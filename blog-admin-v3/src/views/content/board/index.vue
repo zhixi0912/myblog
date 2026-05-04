@@ -23,9 +23,9 @@
     <el-card class="page-content" shadow="never">
       <div class="page-toolbar">
         <div class="page-toolbar__left">
-          <el-button type="success" icon="plus" @click="handleCreateClick()">
+          <!-- <el-button type="success" icon="plus" @click="handleCreateClick()">
             新增
-          </el-button>
+          </el-button> -->
           <el-button
             type="danger"
             :disabled="ids.length === 0"
