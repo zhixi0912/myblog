@@ -148,8 +148,9 @@
 </template>
 
 <script setup lang="ts">
+//分类信息
 defineOptions({
-  name: "Dict",
+  name: "Category",
   inheritAttrs: false,
 });
 
