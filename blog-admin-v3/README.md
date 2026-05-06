@@ -40,18 +40,11 @@
 
 
 
-## 项目预览
-
-![明亮模式](https://foruda.gitee.com/images/1709651876583793739/0ba1ee1c_716974.png)
-
-![暗黑模式](https://foruda.gitee.com/images/1709651875494206224/2a2b0b53_716974.png)
-
-![接口文档](https://foruda.gitee.com/images/1687755822857820115/96054330_716974.png)
 
 ## 项目地址
 
-| 项目 | Gitee                                                        | Github                                                       | 
-| ---- | ------------------------------------------------------------ | ------------------------------------------------------------ | 
+| 项目 | Gitee                                                        | Github                                                       |
+| ---- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | 前端 | [vue3-element-admin](https://gitee.com/youlaiorg/vue3-element-admin) | [vue3-element-admin](https://github.com/youlaitech/vue3-element-admin) | [vue3-element-admin](https://gitcode.net/youlai/vue3-element-admin) |
 | 精简版 | [vue3-element-admin-thin](https://gitee.com/cshaptx4869/vue3-element-admin-thin) | [vue3-element-admin-thin](https://github.com/youlaitech/vue3-element-admin-thin) |
 | 后端 | [youlai-boot](https://gitee.com/youlaiorg/youlai-boot)       | [youlai-boot](https://github.com/haoxianrui/youlai-boot.git) |
@@ -108,7 +101,7 @@ server {
 	# 反向代理配置
 	location /prod-api/ {
             # vapi.youlai.tech 替换后端API地址，注意保留后面的斜杠 /
-            proxy_pass http://vapi.youlai.tech/; 
+            proxy_pass http://vapi.youlai.tech/;
 	}
 }
 ```
