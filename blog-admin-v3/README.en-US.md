@@ -151,7 +151,7 @@ Execute `pnpm run commit` to invoke interactive git commit and complete the info
 
 ![](https://foruda.gitee.com/images/1687755823165218215/c1705416_716974.png)
 
-## Community 🚀
+
 
 > **Follow "Youlai Tech" WeChat Official Account to get the QR code for the community.**
 >
