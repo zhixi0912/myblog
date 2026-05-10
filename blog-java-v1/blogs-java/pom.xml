@@ -1,0 +1,32 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>2.6.1</version>
+  </parent>
+<!--添加控制器-->
+  <groupId>com.blogs</groupId>
+  <artifactId>blogs-java</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>blogs-java</name>
+
+  <modules>
+    <module>blogs-common</module>
+    <module>blogs-web</module>
+    <module>blogs-admin</module>
+  </modules>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+<!--  <dependencyManagement></dependencyManagement>-->
+<!--  教程地址： https://www.bilibili.com/video/BV1Ss4y1Z7hR/?p=2&spm_id_from=pageDriver&vd_source=b8f57d66e5bb7047dca088cb7ab5bf25-->
+<!--开发资料1-->
+
+<!--  https://www.bilibili.com/video/BV1PQ4y1P7hZ?spm_id_from=333.788.videopod.episodes&vd_source=b8f57d66e5bb7047dca088cb7ab5bf25-->
+<!--  https://github.com/markerhub/vueblog/blob/master/vueblog-java/src/main/resources/vueblog.sql-->
+</project>
