@@ -1,0 +1,292 @@
+import type { App } from "vue";
+import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
+
+export const Layout = () => import("@/layout/index.vue");
+
+// 静态路由
+export const constantRoutes: RouteRecordRaw[] = [
+  {
+    path: "/redirect",
+    component: Layout,
+    meta: { hidden: true },
+    children: [
+      {
+        path: "/redirect/:path(.*)",
+        component: () => import("@/views/redirect/index.vue"),
+      },
+    ],
+  },
+
+  {
+    path: "/login",
+    component: () => import("@/views/login/index.vue"),
+    meta: { hidden: true },
+  },
+
+  {
+    path: "/",
+    name: "/",
+    component: Layout,
+    redirect: "/dashboard",
+    children: [
+      {
+        path: "dashboard",
+        component: () => import("@/views/dashboard/index.vue"),
+        // 用于 keep-alive 功能，需要与 SFC 中自动推导或显式声明的组件名称一致
+        // 参考文档: https://cn.vuejs.org/guide/built-ins/keep-alive.html#include-exclude
+        name: "Dashboard",
+        meta: {
+          title: "dashboard",
+          icon: "homepage",
+          // affix: true,
+          // keepAlive: true,
+        },
+      },
+      {
+        path: "profile",
+        component: () => import("@/views/profile/index.vue"),
+        name: "Profile",
+        meta: {
+          title: "个人中心",
+          icon: "homepage",
+          affix: true,
+          keepAlive: true,
+          hidden: true,
+        },
+      },
+
+      {
+        path: "401",
+        component: () => import("@/views/error-page/401.vue"),
+        meta: { hidden: true },
+      },
+      {
+        path: "404",
+        component: () => import("@/views/error-page/404.vue"),
+        meta: { hidden: true },
+      },
+    ],
+  },
+  {
+    path: "/content",
+    name: "Content",
+    component: Layout,
+    redirect: "/content/article",
+    meta: { title: "内容管理", icon: "cascader" },
+    children: [
+      {
+        path: "article",
+        component: () => import("@/views/content/article/index.vue"),
+        name: "Article",
+        meta: {
+          title: "文章管理",
+          icon: "document",
+          affix: true,
+          keepAlive: true,
+        },
+      },
+      {
+        path: "detail",
+        component: () => import("@/views/content/article/dict-item.vue"),
+        name: "Detail",
+        meta: {
+          title: "文章内容",
+          icon: "document",
+          affix: true,
+          keepAlive: true,
+          hidden: true,
+        },
+      },
+      {
+        path: "category",
+        component: () => import("@/views/content/category/index.vue"),
+        name: "Category",
+        meta: {
+          title: "分类管理",
+          icon: "tree",
+          affix: true,
+          keepAlive: true,
+        },
+      },
+      {
+        path: "board",
+        component: () => import("@/views/content/board/index.vue"),
+        name: "Board",
+        meta: {
+          title: "留言管理",
+          icon: "tree",
+          affix: true,
+          keepAlive: true,
+        },
+      },
+      {
+        path: "comment",
+        component: () => import("@/views/content/comment/index.vue"),
+        name: "Comment",
+        meta: {
+          title: "评论管理",
+          icon: "tree",
+          affix: true,
+          keepAlive: true,
+        },
+      },
+      // {
+      //   path: "like",
+      //   component: () => import("@/views/content/like/index.vue"),
+      //   name: "Like",
+      //   meta: {
+      //     title: "点赞管理",
+      //     icon: "tree",
+      //     affix: true,
+      //     keepAlive: true,
+      //   },
+      // },
+      // {
+      //   path: "collect",
+      //   component: () => import("@/views/content/collect/index.vue"),
+      //   name: "Collect",
+      //   meta: {
+      //     title: "收藏管理",
+      //     icon: "tree",
+      //     affix: true,
+      //     keepAlive: true,
+      //   },
+      // },
+      // {
+      //   path: "share",
+      //   component: () => import("@/views/content/share/index.vue"),
+      //   name: "Share",
+      //   meta: {
+      //     title: "分享管理",
+      //     icon: "tree",
+      //     affix: true,
+      //     keepAlive: true,
+      //   },
+      // },
+    ],
+  },
+  {
+    path: "/system",
+    name: "System",
+    component: Layout,
+    redirect: "/system/admin",
+    meta: { title: "平台管理", icon: "system" },
+    children: [
+      {
+        path: "admin",
+        component: () => import("@/views/system/admin/index.vue"),
+        name: "Admin",
+        meta: {
+          title: "管理员管理",
+          icon: "user",
+          keepAlive: true,
+        },
+      },
+      {
+        path: "user",
+        component: () => import("@/views/system/user/index.vue"),
+        name: "User",
+        meta: {
+          title: "用户管理",
+          icon: "homepage",
+          keepAlive: true,
+        },
+      },
+      {
+        path: "record",
+        component: () => import("@/views/system/record/index.vue"),
+        name: "Record",
+        meta: {
+          title: "访问记录",
+          icon: "homepage",
+          keepAlive: true,
+        },
+      },
+      {
+        path: "log",
+        component: () => import("@/views/system/log/index.vue"),
+        name: "Log",
+        meta: {
+          title: "操作日志",
+          icon: "homepage",
+          keepAlive: true,
+        },
+      },
+    ],
+  },
+  // 外部链接
+  // {
+  //   path: "/external-link",
+  //   component: Layout,
+  //   children: [ {
+  //       component: () => import("@/views/external-link/index.vue"),
+  //       path: "https://www.cnblogs.com/haoxianrui/",
+  //       meta: { title: "外部链接", icon: "link" },
+  //     },
+  //   ],
+  // },
+  // 多级嵌套路由
+  /* {
+         path: '/nested',
+         component: Layout,
+         redirect: '/nested/level1/level2',
+         name: 'Nested',
+         meta: {title: '多级菜单', icon: 'nested'},
+         children: [
+             {
+                 path: 'level1',
+                 component: () => import('@/views/nested/level1/index.vue'),
+                 name: 'Level1',
+                 meta: {title: '菜单一级'},
+                 redirect: '/nested/level1/level2',
+                 children: [
+                     {
+                         path: 'level2',
+                         component: () => import('@/views/nested/level1/level2/index.vue'),
+                         name: 'Level2',
+                         meta: {title: '菜单二级'},
+                         redirect: '/nested/level1/level2/level3',
+                         children: [
+                             {
+                                 path: 'level3-1',
+                                 component: () => import('@/views/nested/level1/level2/level3/index1.vue'),
+                                 name: 'Level3-1',
+                                 meta: {title: '菜单三级-1'}
+                             },
+                             {
+                                 path: 'level3-2',
+                                 component: () => import('@/views/nested/level1/level2/level3/index2.vue'),
+                                 name: 'Level3-2',
+                                 meta: {title: '菜单三级-2'}
+                             }
+                         ]
+                     }
+                 ]
+             },
+         ]
+     }*/
+];
+
+/**
+ * 创建路由
+ */
+const router = createRouter({
+  history: createWebHashHistory(),
+  routes: constantRoutes,
+  // 刷新时，滚动条位置还原
+  scrollBehavior: () => ({ left: 0, top: 0 }),
+});
+
+// 全局注册 router
+export function setupRouter(app: App<Element>) {
+  app.use(router);
+}
+
+/**
+ * 重置路由
+ */
+export function resetRouter() {
+  router.replace({ path: "/login" });
+}
+
+export default router;

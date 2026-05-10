@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.blog.mapper.ArticleMapper">
+
+    <resultMap id="BaseResultMap" type="com.blog.entity.Article">
+            <id property="id" column="id" />
+            <result property="title" column="title" />
+            <result property="summary" column="summary" />
+            <result property="content" column="content" />
+            <result property="cover" column="cover" />
+            <result property="categoryId" column="category_id" />
+            <result property="authorId" column="author_id" />
+            <result property="viewCount" column="view_count" />
+            <result property="commentCount" column="comment_count" />
+            <result property="likeCount" column="like_count" />
+            <result property="collectCount" column="collect_count" />
+            <result property="shareCount" column="share_count" />
+            <result property="status" column="status" />
+            <result property="isTop" column="is_top" />
+            <result property="publishTime" column="publish_time" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,title,summary,content,cover,category_id,
+        author_id,view_count,comment_count,like_count,collect_count,
+        share_count,status,is_top,publish_time,create_time,
+        update_time
+    </sql>
+
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List" />
+        from article
+        where  id = #{id} 
+    </select>
+
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        delete from article
+        where  id = #{id} 
+    </delete>
+    <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.blog.entity.Article" useGeneratedKeys="true">
+        insert into article
+        ( id,title,summary,content,cover,category_id,
+        author_id,view_count,comment_count,like_count,collect_count,
+        share_count,status,is_top,publish_time,create_time,
+        update_time)
+        values (#{id},#{title},#{summary},#{content},#{cover},#{categoryId},
+        #{authorId},#{viewCount},#{commentCount},#{likeCount},#{collectCount},
+        #{shareCount},#{status},#{isTop},#{publishTime},#{createTime},
+        #{updateTime})
+    </insert>
+    <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.blog.entity.Article" useGeneratedKeys="true">
+        insert into article
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+                <if test="id != null">id,</if>
+                <if test="title != null">title,</if>
+                <if test="summary != null">summary,</if>
+                <if test="content != null">content,</if>
+                <if test="cover != null">cover,</if>
+                <if test="categoryId != null">category_id,</if>
+                <if test="authorId != null">author_id,</if>
+                <if test="viewCount != null">view_count,</if>
+                <if test="commentCount != null">comment_count,</if>
+                <if test="likeCount != null">like_count,</if>
+                <if test="collectCount != null">collect_count,</if>
+                <if test="shareCount != null">share_count,</if>
+                <if test="status != null">status,</if>
+                <if test="isTop != null">is_top,</if>
+                <if test="publishTime != null">publish_time,</if>
+                <if test="createTime != null">create_time,</if>
+                <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+                <if test="id != null">#{id},</if>
+                <if test="title != null">#{title},</if>
+                <if test="summary != null">#{summary},</if>
+                <if test="content != null">#{content},</if>
+                <if test="cover != null">#{cover},</if>
+                <if test="categoryId != null">#{categoryId},</if>
+                <if test="authorId != null">#{authorId},</if>
+                <if test="viewCount != null">#{viewCount},</if>
+                <if test="commentCount != null">#{commentCount},</if>
+                <if test="likeCount != null">#{likeCount},</if>
+                <if test="collectCount != null">#{collectCount},</if>
+                <if test="shareCount != null">#{shareCount},</if>
+                <if test="status != null">#{status},</if>
+                <if test="isTop != null">#{isTop},</if>
+                <if test="publishTime != null">#{publishTime},</if>
+                <if test="createTime != null">#{createTime},</if>
+                <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.blog.entity.Article">
+        update article
+        <set>
+                <if test="title != null">
+                    title = #{title},
+                </if>
+                <if test="summary != null">
+                    summary = #{summary},
+                </if>
+                <if test="content != null">
+                    content = #{content},
+                </if>
+                <if test="cover != null">
+                    cover = #{cover},
+                </if>
+                <if test="categoryId != null">
+                    category_id = #{categoryId},
+                </if>
+                <if test="authorId != null">
+                    author_id = #{authorId},
+                </if>
+                <if test="viewCount != null">
+                    view_count = #{viewCount},
+                </if>
+                <if test="commentCount != null">
+                    comment_count = #{commentCount},
+                </if>
+                <if test="likeCount != null">
+                    like_count = #{likeCount},
+                </if>
+                <if test="collectCount != null">
+                    collect_count = #{collectCount},
+                </if>
+                <if test="shareCount != null">
+                    share_count = #{shareCount},
+                </if>
+                <if test="status != null">
+                    status = #{status},
+                </if>
+                <if test="isTop != null">
+                    is_top = #{isTop},
+                </if>
+                <if test="publishTime != null">
+                    publish_time = #{publishTime},
+                </if>
+                <if test="createTime != null">
+                    create_time = #{createTime},
+                </if>
+                <if test="updateTime != null">
+                    update_time = #{updateTime},
+                </if>
+        </set>
+        where   id = #{id} 
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.blog.entity.Article">
+        update article
+        set 
+            title =  #{title},
+            summary =  #{summary},
+            content =  #{content},
+            cover =  #{cover},
+            category_id =  #{categoryId},
+            author_id =  #{authorId},
+            view_count =  #{viewCount},
+            comment_count =  #{commentCount},
+            like_count =  #{likeCount},
+            collect_count =  #{collectCount},
+            share_count =  #{shareCount},
+            status =  #{status},
+            is_top =  #{isTop},
+            publish_time =  #{publishTime},
+            create_time =  #{createTime},
+            update_time =  #{updateTime}
+        where   id = #{id} 
+    </update>
+
+    <!-- 分页查询文章列表 -->
+    <select id="selectArticlePage" resultType="com.blog.entity.Article">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM article
+        WHERE 1=1
+        <!-- 标题模糊查询 -->
+        <if test="dto.title != null and dto.title != ''">
+            AND title LIKE CONCAT('%', #{dto.title}, '%')
+        </if>
+        <!-- 分类ID筛选 -->
+        <if test="dto.categoryId != null">
+            AND category_id = #{dto.categoryId}
+        </if>
+        <!-- 状态筛选 -->
+        <if test="dto.status != null">
+            AND status = #{dto.status}
+        </if>
+        <!-- 置顶筛选 -->
+        <if test="dto.isTop != null">
+            AND is_top = #{dto.isTop}
+        </if>
+        <!-- 作者ID筛选 -->
+        <if test="dto.authorId != null">
+            AND author_id = #{dto.authorId}
+        </if>
+        <!-- 排序：置顶优先 > 发布时间倒序 -->
+        ORDER BY is_top DESC, publish_time DESC, create_time DESC
+        <!-- 原生分页 -->
+        LIMIT #{start}, #{pageSize}
+    </select>
+
+    <!-- 查询文章总数 -->
+    <select id="selectArticleTotal" resultType="java.lang.Long">
+        SELECT COUNT(1)
+        FROM article
+        WHERE 1=1
+        <if test="title != null and title != ''">
+            AND title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        <if test="categoryId != null">
+            AND category_id = #{categoryId}
+        </if>
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+        <if test="isTop != null">
+            AND is_top = #{isTop}
+        </if>
+        <if test="authorId != null">
+            AND author_id = #{authorId}
+        </if>
+    </select>
+    <select id="selectCount" parameterType="com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper" resultType="java.lang.Long">
+        SELECT COUNT(*) FROM article
+        <where>
+            ${ew.sqlSegment}
+        </where>
+    </select>
+
+    <!-- 更新阅读量 -->
+    <update id="incrementViewCount">
+        UPDATE article
+        SET view_count = view_count + 1
+        WHERE id = #{id}
+    </update>
+
+    <!-- 更新点赞数 -->
+    <update id="incrementLikeCount">
+        UPDATE article
+        SET like_count = like_count + 1
+        WHERE id = #{id}
+    </update>
+
+    <!-- 更新收藏数 -->
+    <update id="incrementCollectCount">
+        UPDATE article
+        SET collect_count = collect_count + 1
+        WHERE id = #{id}
+    </update>
+</mapper>

@@ -1,0 +1,35 @@
+package com.blog.controller;
+
+import com.blog.entity.PersonalInfo;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+
+
+
+/**
+ * @author blogpro
+ */
+@RestController
+@RequestMapping("/test/desensitization")
+@Tag(name = "脱敏测试接口", description = "脱敏测试接口")
+public class DesensitizationTestController {
+    @GetMapping("/get-info")
+    @Operation(summary = "获取脱敏信息")
+    public PersonalInfo getInt() {
+
+
+        return PersonalInfo.builder()
+                .name("知兮")
+                .phone("13812345678")
+                .email("blog@qq.com")
+                .idCard("110101199003073321")
+                .address("上海市静安区长宁路128号")
+                .password("1234567890")
+                .bankCard("62220210001234567890")
+                .build();
+    }
+}

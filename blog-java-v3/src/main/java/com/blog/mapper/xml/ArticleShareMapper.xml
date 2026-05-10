@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.blog.mapper.ArticleShareMapper">
+
+    <resultMap id="BaseResultMap" type="com.blog.entity.ArticleShare">
+        <id property="id" column="id"/>
+        <result property="articleId" column="article_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="platform" column="platform"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,article_id,user_id,platform,create_time
+    </sql>
+
+    <insert id="insertSelective" useGeneratedKeys="true" keyProperty="id">
+        insert into article_share
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="articleId != null">article_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="platform != null">platform,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="articleId != null">#{articleId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="platform != null">#{platform},</if>
+            <if test="createTime != null">#{createTime},</if>
+        </trim>
+    </insert>
+
+    <delete id="deleteByPrimaryKey">
+        delete from article_share where id = #{id}
+    </delete>
+
+    <select id="selectSharePage" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from article_share
+        where article_id = #{articleId}
+        order by create_time desc
+        limit #{start}, #{pageSize}
+    </select>
+
+    <select id="selectShareCountByArticleId" resultType="java.lang.Long">
+        select count(1) from article_share where article_id = #{articleId}
+    </select>
+
+</mapper>
